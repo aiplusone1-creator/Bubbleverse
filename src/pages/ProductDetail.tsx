@@ -87,8 +87,6 @@ const DELIVERY_COUNTRIES: readonly {
   labelEn: string;
 }[] = [
   { id: 'EG', labelAr: 'مصر', labelEn: 'Egypt' },
-  { id: 'SA', labelAr: 'السعودية', labelEn: 'Saudi Arabia' },
-  { id: 'AE', labelAr: 'الإمارات', labelEn: 'UAE' },
 ] as const;
 
 const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
@@ -855,8 +853,8 @@ export default function ProductDetail() {
                   <span className="flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                     {language === 'ar'
-                      ? 'توصيل سريع لمصر والسعودية والإمارات'
-                      : 'Fast Egypt, Saudi & UAE Delivery'}
+                      ? 'توصيل سريع داخل مصر'
+                      : 'Fast Delivery Across Egypt'}
                   </span>
                 </div>
               </div>
@@ -1741,8 +1739,8 @@ export default function ProductDetail() {
                 <span className="flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0" />
                   {language === 'ar'
-                    ? 'دفع آمن عبر إنستاباي، فودافون كاش، مدى وأبل باي'
-                    : 'Trusted local payments across Egypt, Saudi & UAE'}
+                    ? 'دفع آمن عبر إنستاباي وفودافون كاش وأبل باي'
+                    : 'Trusted local payments across Egypt'}
                 </span>
                 <span className="flex items-center gap-2">
                   <Heart className="w-5 h-5 text-pink-400 shrink-0" />

@@ -1267,8 +1267,8 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
 
                     <p className="text-xs text-slate-300 pt-3 border-t border-white/10 leading-relaxed">
                       {language === 'ar'
-                        ? 'طرق الدفع المتاحة: إنستاباي وفودافون كاش (مصر) • مدى وإس تي سي باي (السعودية) • أبل باي وتابي وتحويل بنكي (الإمارات). وهتستلم كود تتبّع فوري لطلبك.'
-                        : 'Payments: InstaPay & Vodafone Cash (Egypt) • Mada & STC Pay (Saudi) • Apple Pay, Tabby & Bank Transfer (UAE). Instant tracking code included.'}
+                        ? 'طرق الدفع المتاحة داخل مصر: إنستاباي وفودافون كاش وأبل باي والبطاقات البنكية. وهتستلم كود تتبّع فوري لطلبك.'
+                        : 'Payments in Egypt: InstaPay, Vodafone Cash, Apple Pay & bank cards. Instant tracking code included.'}
                     </p>
                   </div>
                 </div>

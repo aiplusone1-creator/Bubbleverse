@@ -66,22 +66,6 @@ const COUNTRIES: {
     currencyAr: 'ج.م',
     currencyEn: 'EGP',
   },
-  {
-    code: 'SA',
-    flag: '🇸🇦',
-    nameAr: 'السعودية',
-    nameEn: 'Saudi Arabia',
-    currencyAr: 'ر.س',
-    currencyEn: 'SAR',
-  },
-  {
-    code: 'AE',
-    flag: '🇦🇪',
-    nameAr: 'الإمارات',
-    nameEn: 'UAE',
-    currencyAr: 'د.إ',
-    currencyEn: 'AED',
-  },
 ];
 
 const BULK_TIERS: {
@@ -526,10 +510,10 @@ export default function SchoolsPortal() {
           },
           {
             num: '03',
-            titleAr: 'تجهيز وتغليف وتوصيل لمصر والخليج',
+            titleAr: 'تجهيز وتغليف وتوصيل داخل مصر',
             titleEn: 'Crafted & Shipped Across MENA',
-            descAr: 'نطبع الكتب ونوصلها في مصر والسعودية والإمارات مع متابعة كاملة.',
-            descEn: 'Printed, wrapped, and delivered across Egypt, Saudi Arabia, and the UAE.',
+            descAr: 'نطبع الكتب ونوصلها داخل مصر مع متابعة كاملة.',
+            descEn: 'Printed, wrapped, and delivered across Egypt.',
           },
         ];
 
@@ -554,8 +538,8 @@ export default function SchoolsPortal() {
               <Building2 className="w-4 h-4 text-cyan-300 shrink-0" />
               <span>
                 {text(
-                  'B2B Partnerships • Egypt, Saudi Arabia & UAE • No Account Required',
-                  'بوابة الشراكات والمؤسسات • مصر والسعودية والإمارات • عرض سعر فوري بدون تسجيل دخول'
+                  'B2B Partnerships • Egypt • No Account Required',
+                  'بوابة الشراكات والمؤسسات • مصر • عرض سعر فوري بدون تسجيل دخول'
                 )}
               </span>
             </div>
@@ -745,9 +729,9 @@ export default function SchoolsPortal() {
               {/* Country Selector */}
               <div className="space-y-2.5">
                 <span className="block text-xs sm:text-sm font-semibold text-foreground/85">
-                  {text('1. Select Country & Currency', '1. اختر الدولة والعملة')}
+                  {text('1. Delivery Country & Currency', '1. دولة التوصيل والعملة')}
                 </span>
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:max-w-xs gap-2.5">
                   {COUNTRIES.map((item) => {
                     const active = country === item.code;
                     return (
@@ -1287,13 +1271,7 @@ export default function SchoolsPortal() {
                         dir="ltr"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder={
-                          country === 'EG'
-                            ? '+20 100 000 0000'
-                            : country === 'SA'
-                            ? '+966 50 000 0000'
-                            : '+971 50 000 0000'
-                        }
+                        placeholder="+20 100 000 0000"
                         className="h-12 rounded-xl bg-slate-950/80 border-white/15 text-sm font-numeric text-left"
                       />
                     </label>

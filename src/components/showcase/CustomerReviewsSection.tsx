@@ -23,7 +23,6 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 const EN_PARENT_NAME_FALLBACKS: Record<string, string> = {
   'rev-1': 'Um Seif El-Din',
-  'rev-2': 'Abu Fahad Al-Otaibi',
   'rev-3': 'Dr. Marwa El-Sherif',
 };
 
@@ -69,16 +68,12 @@ export default function CustomerReviewsSection({
     ? [
         'فودافون كاش',
         'إنستاباي',
-        'مدى',
-        'إس تي سي باي',
         'آبل باي',
         'فيزا وماستركارد',
       ]
     : [
         'Vodafone Cash',
         'InstaPay',
-        'Mada',
-        'STC Pay',
         'Apple Pay',
         'Visa & Mastercard',
       ];
@@ -125,14 +120,14 @@ export default function CustomerReviewsSection({
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
             {isAr
-              ? 'رسائل حقيقية ومواقف دافئة من عائلات استلمت قصص أطفالها في مصر والسعودية.'
-              : 'Heartwarming notes and unboxing moments from families across Egypt and Saudi Arabia.'}
+              ? 'رسائل حقيقية ومواقف دافئة من عائلات استلمت قصص أطفالها في مصر.'
+              : 'Heartwarming notes and unboxing moments from families across Egypt.'}
           </p>
         </motion.div>
 
         {/* Parent Testimonial Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 xl:gap-8">
-          {config.reviews.map((rev: CustomerReviewConfig, index: number) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 xl:gap-8 max-w-4xl mx-auto">
+          {config.reviews.filter((rev: CustomerReviewConfig) => rev.id !== 'rev-2').map((rev: CustomerReviewConfig, index: number) => {
             const parentName = getLocalizedParentName(rev, isAr);
             const city = isAr
               ? sanitizeArabicText(rev.cityAr || rev.city)
@@ -231,8 +226,8 @@ export default function CustomerReviewsSection({
         <div className="glass-card rounded-3xl p-6 text-center space-y-4 border-white/10">
           <p className="text-xs sm:text-sm text-slate-300 font-semibold">
             {isAr
-              ? 'طرق دفع محلية وآمنة في مصر والسعودية'
-              : 'Trusted Local Payment Options Across Egypt & Saudi Arabia'}
+              ? 'طرق دفع محلية وآمنة داخل مصر'
+              : 'Trusted Local Payment Options Across Egypt'}
           </p>
 
           <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3">

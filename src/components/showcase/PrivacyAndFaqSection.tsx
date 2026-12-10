@@ -119,13 +119,13 @@ const FAQ_ITEMS: FaqEntry[] = [
     icon: Truck,
     badgeAr: 'سرعة التوصيل',
     badgeEn: 'Fast Delivery',
-    questionAr: 'الكتاب بيوصل في قد إيه داخل مصر والسعودية والإمارات؟',
+    questionAr: 'الكتاب بيوصل في قد إيه داخل مصر؟',
     questionEn:
-      'How fast is delivery in Egypt, Saudi Arabia, and the UAE?',
+      'How fast is delivery within Egypt?',
     answerAr:
-      'بدل الانتظار لأسابيع طويلة مع الشحن الخارجي، بنطبع ونجهّز الطلبات إقليمياً بسرعة وجودة عالية: النسخة الرقمية بتوصلك خلال 1–2 يوم عمل بعد موافقتك على المسودة، والكتاب المطبوع بغلاف مقوى بيوصلك خلال 3–5 أيام عمل داخل مصر، و4–7 أيام عمل في السعودية والإمارات (4–6 أيام للإمارات و5–7 أيام للسعودية).',
+      'بدل الانتظار لأسابيع طويلة مع الشحن الخارجي، بنطبع ونجهّز الطلبات محلياً بسرعة وجودة عالية: النسخة الرقمية بتوصلك خلال 1–2 يوم عمل بعد موافقتك على المسودة، والكتاب المطبوع بغلاف مقوى بيوصلك خلال 3–5 أيام عمل داخل مصر.',
     answerEn:
-      'Instead of waiting weeks for overseas fulfillment, we print and ship regionally: Digital PDF editions arrive within 1–2 business days after draft approval, while luxury hardcover books deliver in 3–5 business days across Egypt and 4–7 business days across the GCC (4–6 days in the UAE, 5–7 days in Saudi Arabia).',
+      'Instead of waiting weeks for overseas fulfillment, we print and ship locally: Digital PDF editions arrive within 1–2 business days after draft approval, while luxury hardcover books deliver in 3–5 business days across Egypt.',
   },
   {
     id: 'faq-payment',
@@ -136,9 +136,9 @@ const FAQ_ITEMS: FaqEntry[] = [
     questionEn:
       'Why is there a 50% deposit for printed books, and which payment methods are supported?',
     answerAr:
-      'لأن كل كتاب يُرسم ويُطبع خصيصاً باسم وملامح طفلك فقط ولا يمكن إعادة بيعه لحد تاني، عربون الـ 50% بيحجز جلسة الرسم المخصصة ودورك في الطباعة مع الاحتفاظ بحقك الكامل في مراجعة المسودة قبل التنفيذ، والباقي عند تأكيد الطباعة أو الاستلام. ندعم إنستاباي (InstaPay) وفودافون كاش في مصر، ومدى وSTC Pay وApple Pay والبطاقات البنكية في الخليج ومصر.',
+      'لأن كل كتاب يُرسم ويُطبع خصيصاً باسم وملامح طفلك فقط ولا يمكن إعادة بيعه لحد تاني، عربون الـ 50% بيحجز جلسة الرسم المخصصة ودورك في الطباعة مع الاحتفاظ بحقك الكامل في مراجعة المسودة قبل التنفيذ، والباقي عند تأكيد الطباعة أو الاستلام. ندعم إنستاباي (InstaPay) وفودافون كاش وApple Pay والبطاقات البنكية داخل مصر.',
     answerEn:
-      "Because every hardcover book is custom-illustrated and individually printed with your child's name and likeness, it can never be resold. The 50% deposit reserves your dedicated illustration session and print slot while keeping your 100% pre-print review protection, with the remaining balance settled at print confirmation or delivery. We support InstaPay, Vodafone Cash, Mada, STC Pay, Apple Pay, and major cards.",
+      "Because every hardcover book is custom-illustrated and individually printed with your child's name and likeness, it can never be resold. The 50% deposit reserves your dedicated illustration session and print slot while keeping your 100% pre-print review protection, with the remaining balance settled at print confirmation or delivery. We support InstaPay, Vodafone Cash, Apple Pay, and major cards within Egypt.",
   },
   {
     id: 'faq-approval',
@@ -315,29 +315,23 @@ export default function PrivacyAndFaqSection() {
                 <div className="space-y-1">
                   <h3 className="text-sm sm:text-base font-bold font-editorial text-white">
                     {isAr
-                      ? 'توصيل إقليمي سريع بدون أسابيع انتظار'
-                      : 'Fast Regional Delivery — No Weeks-Long Wait'}
+                      ? 'توصيل سريع داخل مصر بدون أسابيع انتظار'
+                      : 'Fast Delivery in Egypt — No Weeks-Long Wait'}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     {isAr ? (
                       <>
-                        طباعة وشحن محلي وإقليمي خلال{' '}
+                        طباعة وشحن محلي داخل مصر خلال{' '}
                         <span className="font-numeric font-semibold text-purple-200" dir="ltr">
                           3–5
                         </span>{' '}
-                        أيام عمل في مصر و{' '}
-                        <span className="font-numeric font-semibold text-purple-200" dir="ltr">
-                          4–7
-                        </span>{' '}
-                        أيام عمل في السعودية والإمارات بعد موافقتك.
+أيام عمل بعد موافقتك على المسودة.
                       </>
                     ) : (
                       <>
-                        Regional print &amp; courier delivery in{' '}
+                        Local print &amp; courier delivery in Egypt in{' '}
                         <span className="font-numeric font-semibold text-purple-200">3–5</span>{' '}
-                        business days in Egypt and{' '}
-                        <span className="font-numeric font-semibold text-purple-200">4–7</span>{' '}
-                        business days across KSA &amp; UAE after your approval.
+business days after your draft approval.
                       </>
                     )}
                   </p>
@@ -405,8 +399,8 @@ export default function PrivacyAndFaqSection() {
                 <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0" aria-hidden="true" />
                 <span>
                   {isAr
-                    ? 'عربي • إنجليزي • ثنائي اللغة لمصر والخليج'
-                    : 'Arabic • English • Bilingual editions for Egypt & GCC'}
+                    ? 'عربي • إنجليزي • نسخ ثنائية اللغة'
+                    : 'Arabic • English • Bilingual editions'}
                 </span>
               </div>
             </div>

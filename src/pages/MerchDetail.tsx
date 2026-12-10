@@ -55,8 +55,6 @@ const DELIVERY_COUNTRIES: readonly {
   labelEn: string;
 }[] = [
   { id: 'EG', labelAr: 'مصر', labelEn: 'Egypt' },
-  { id: 'SA', labelAr: 'السعودية', labelEn: 'Saudi Arabia' },
-  { id: 'AE', labelAr: 'الإمارات', labelEn: 'UAE' },
 ] as const;
 
 const CHILD_SAFE_HIGHLIGHTS = [
@@ -1033,8 +1031,8 @@ export default function MerchDetail() {
                     <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
                     <span>
                       {language === 'ar'
-                        ? 'دفع آمن في مصر والسعودية والإمارات'
-                        : 'Trusted payments in Egypt, KSA & UAE'}
+                        ? 'دفع آمن داخل مصر'
+                        : 'Trusted payments across Egypt'}
                     </span>
                   </span>
                   <span className="flex items-center gap-1.5">
