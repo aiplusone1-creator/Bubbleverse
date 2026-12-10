@@ -319,7 +319,7 @@ export function MerchStore() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Truck className="w-4 h-4 text-purple-400 shrink-0" aria-hidden="true" />
-                  <span>{isAr ? 'توصيل لمصر والسعودية والإمارات' : 'Egypt, Saudi & UAE shipping'}</span>
+                  <span>{isAr ? 'توصيل داخل مصر' : 'Shipping across Egypt'}</span>
                 </span>
               </div>
             </motion.div>

@@ -189,8 +189,8 @@ export default function Stories() {
               <span className="inline-flex items-center gap-2">
                 <Truck className="w-5 h-5 text-purple-400 shrink-0" />
                 {language === 'ar'
-                  ? 'توصيل سريع لمصر والسعودية والإمارات'
-                  : 'Fast delivery in Egypt, Saudi & UAE'}
+                  ? 'توصيل سريع داخل مصر'
+                  : 'Fast delivery across Egypt'}
               </span>
             </div>
           </motion.div>
@@ -375,8 +375,8 @@ export default function Stories() {
               </div>
               <p className="text-xs sm:text-sm font-semibold text-foreground leading-relaxed">
                 {language === 'ar'
-                  ? 'اطلب كتابين ووفّر 15% • 3 كتب ووفّر 25% + شحن مجاني لمصر والسعودية والإمارات'
-                  : 'Order 2 books & save 15% • 3+ books & save 25% + free shipping to Egypt, Saudi Arabia & UAE'}
+                  ? 'اطلب كتابين ووفّر 15% • 3 كتب ووفّر 25% + شحن مجاني داخل مصر'
+                  : 'Order 2 books & save 15% • 3+ books & save 25% + free shipping across Egypt'}
               </p>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-background/60 border border-white/15 text-[11px] sm:text-xs font-semibold text-cyan-300 whitespace-nowrap">

@@ -239,7 +239,7 @@ export default function B2BSection() {
                       type="tel"
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
-                      placeholder="+201000000000 / +966500000000"
+                      placeholder="+201000000000"
                     />
                   </label>
                 </div>
@@ -252,7 +252,6 @@ export default function B2BSection() {
                       onChange={(val) => setCountry(val as OrderCountry)}
                       options={[
                         { value: 'EG', label: text('Egypt (EGP)', 'مصر (ج.م)') },
-                        { value: 'SA', label: text('Saudi Arabia (SAR)', 'السعودية (ر.س)') },
                       ]}
                       triggerClassName="h-10 text-xs sm:text-sm"
                     />

@@ -130,7 +130,8 @@ export default function GuestCheckoutModal() {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [country, setCountry] = useState<CurrencyCountry>('EG');
+  // Delivery and payment are Egypt-only; country is fixed to EG.
+  const country: CurrencyCountry = 'EG';
   const [city, setCity] = useState('');
   const [address, setAddress] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
@@ -236,23 +237,10 @@ export default function GuestCheckoutModal() {
 
   const paymentHintDisplay = useMemo(() => {
     const eg = liveStoreConfig.egyptPaymentDetails;
-    const sa = liveStoreConfig.saudiPaymentDetails;
-    const ae = liveStoreConfig.uaePaymentDetails;
-
-    if (country === 'EG') {
-      return language === 'ar'
-        ? `مصر: إنستاباي (${eg.instapayUsername}) + فودافون كاش (${eg.vodafoneCashNumber}) — عربون ${depositPercent}% يحمي التجهيز والشحن المخصّص.`
-        : `Egypt: InstaPay (${eg.instapayUsername}) + Vodafone Cash (${eg.vodafoneCashNumber}) — ${depositPercent}% deposit secures custom production & shipping.`;
-    }
-    if (country === 'SA') {
-      return language === 'ar'
-        ? `السعودية: إس تي سي باي (${sa.stcPayNumber}) + مدى / تحويل بنكي — جاهز لدعم تابي وتمارا (Tabby / Tamara).`
-        : `Saudi Arabia: STC Pay (${sa.stcPayNumber}) + Mada / Bank Transfer — Tabby & Tamara installment-ready.`;
-    }
     return language === 'ar'
-      ? `الإمارات: أبل باي (Apple Pay) / بطاقة بنكية / تحويل بنكي${ae?.bankIban ? ` (${ae.bankIban})` : ''} — جاهز لدعم تابي وتمارا (Tabby / Tamara).`
-      : `UAE: Apple Pay / Card / Bank Transfer${ae?.bankIban ? ` (${ae.bankIban})` : ''} — Tabby & Tamara installment-ready.`;
-  }, [country, depositPercent, language, liveStoreConfig]);
+      ? `مصر: إنستاباي (${eg.instapayUsername}) + فودافون كاش (${eg.vodafoneCashNumber}) — عربون ${depositPercent}% يحمي التجهيز والشحن المخصّص.`
+      : `Egypt: InstaPay (${eg.instapayUsername}) + Vodafone Cash (${eg.vodafoneCashNumber}) — ${depositPercent}% deposit secures custom production & shipping.`;
+  }, [depositPercent, language, liveStoreConfig]);
 
   const handleApplyInlinePromo = () => {
     const cleaned = promoInput.trim();
@@ -407,7 +395,7 @@ export default function GuestCheckoutModal() {
           ? 'wizard'
           : 'catalog';
 
-      // Audit Fix #3: Always save canonical ISO currency code ('EGP' | 'SAR' | 'AED')
+      // Always save canonical ISO currency code (EGP; Egypt-only checkout)
       const savedOrder = saveOrder({
         reference: refCode,
         customerName: fullName.trim(),
@@ -485,17 +473,9 @@ export default function GuestCheckoutModal() {
       const countryNameEn = currencyMeta.countryEn;
 
       const paymentHint =
-        country === 'EG'
-          ? language === 'ar'
-            ? `إنستاباي (${storeConfig.egyptPaymentDetails.instapayUsername}) أو فودافون كاش (${storeConfig.egyptPaymentDetails.vodafoneCashNumber})`
-            : `InstaPay (${storeConfig.egyptPaymentDetails.instapayUsername}) or Vodafone Cash (${storeConfig.egyptPaymentDetails.vodafoneCashNumber})`
-          : country === 'SA'
-          ? language === 'ar'
-            ? `إس تي سي باي (${storeConfig.saudiPaymentDetails.stcPayNumber}) أو مدى / التحويل البنكي (Tabby / Tamara ready)`
-            : `STC Pay (${storeConfig.saudiPaymentDetails.stcPayNumber}) or Mada / Bank Transfer (Tabby / Tamara ready)`
-          : language === 'ar'
-          ? `أبل باي (Apple Pay) / بطاقة بنكية / التحويل البنكي${storeConfig.uaePaymentDetails?.bankIban ? ` (${storeConfig.uaePaymentDetails.bankIban})` : ''} (Tabby / Tamara ready)`
-          : `Apple Pay / Card / Bank Transfer${storeConfig.uaePaymentDetails?.bankIban ? ` (${storeConfig.uaePaymentDetails.bankIban})` : ''} (Tabby / Tamara ready)`;
+        language === 'ar'
+          ? `إنستاباي (${storeConfig.egyptPaymentDetails.instapayUsername}) أو فودافون كاش (${storeConfig.egyptPaymentDetails.vodafoneCashNumber})`
+          : `InstaPay (${storeConfig.egyptPaymentDetails.instapayUsername}) or Vodafone Cash (${storeConfig.egyptPaymentDetails.vodafoneCashNumber})`;
 
       const giftLinesAr = isGiftOrder
         ? `*طلب هدية:* نعم${giftRecipientName.trim() ? ` (المُهدى إليه: ${giftRecipientName.trim()})` : ''}\n` +
@@ -621,25 +601,10 @@ export default function GuestCheckoutModal() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isCheckoutOpen, handleClose]);
 
-  const phonePlaceholder =
-    country === 'EG'
-      ? '+20 10...'
-      : country === 'SA'
-      ? '+966 5...'
-      : '+971 5...';
+  const phonePlaceholder = '+20 10...';
 
   const cityPlaceholder =
-    country === 'EG'
-      ? language === 'ar'
-        ? 'مثال: القاهرة أو الإسكندرية'
-        : 'e.g. Cairo or Alexandria'
-      : country === 'SA'
-      ? language === 'ar'
-        ? 'مثال: الرياض أو جدة'
-        : 'e.g. Riyadh or Jeddah'
-      : language === 'ar'
-      ? 'مثال: دبي أو أبوظبي'
-      : 'e.g. Dubai or Abu Dhabi';
+    language === 'ar' ? 'مثال: القاهرة أو الإسكندرية' : 'e.g. Cairo or Alexandria';
 
   return (
     <AnimatePresence>
@@ -794,12 +759,7 @@ export default function GuestCheckoutModal() {
                         );
                       }
 
-                      const baseUnit =
-                        country === 'EG'
-                          ? it.priceEgp
-                          : country === 'SA'
-                          ? it.priceSar
-                          : it.priceAed ?? deriveAedFromSar(it.priceSar);
+                      const baseUnit = it.priceEgp;
                       const addonUnit = isMerch ? 0 : calculateAddonTotal(it, country);
                       const lineTotal = (baseUnit + addonUnit) * it.quantity;
                       const addonsList = summarizeItemAddons(it, language);
@@ -872,19 +832,19 @@ export default function GuestCheckoutModal() {
                 {/* Checkout Form */}
                 <form onSubmit={handlePlaceOrder} noValidate className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {/* 3-Country Selector (EG / SA / AE) */}
+                    {/* Egypt-only delivery & payment */}
                     <div className="space-y-2 sm:col-span-2">
                       <span className="text-xs font-semibold text-slate-200 flex items-center gap-2">
                         <Truck className="w-5 h-5 text-purple-400 shrink-0" />
                         <span>
                           {language === 'ar'
-                            ? 'دولة التوصيل والعملة (مصر / السعودية / الإمارات)'
-                            : 'Delivery & Payment Country (EG / SA / AE)'}
+                            ? 'التوصيل والدفع داخل مصر بس (جنيه مصري)'
+                            : 'Delivery & Payment in Egypt Only (EGP)'}
                         </span>
                       </span>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        {(['EG', 'SA', 'AE'] as const).map((code) => {
+                      <div className="grid grid-cols-1 sm:max-w-xs gap-2.5">
+                        {(['EG'] as const).map((code) => {
                           const meta = getCurrencyMeta(code);
                           const isSelected = country === code;
                           return (
@@ -892,7 +852,6 @@ export default function GuestCheckoutModal() {
                               key={code}
                               type="button"
                               aria-pressed={isSelected}
-                              onClick={() => setCountry(code)}
                               className={`min-h-[44px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                                 isSelected
                                   ? 'bg-purple-600/25 border-purple-400 text-white shadow-md'

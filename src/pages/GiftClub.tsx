@@ -1158,7 +1158,7 @@ export default function GiftClub() {
                           dir="ltr"
                           value={certWhatsapp}
                           onChange={(e) => setCertWhatsapp(e.target.value)}
-                          placeholder="+20 / +966 / +971"
+                          placeholder="+20 10 0000 0000"
                           className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-500"
                         />
                       </div>
@@ -1492,7 +1492,7 @@ export default function GiftClub() {
                             setClubWhatsapp(e.target.value);
                             if (clubError) setClubError('');
                           }}
-                          placeholder="+20 / +966 / +971"
+                          placeholder="+20 10 0000 0000"
                           className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-500"
                           required
                         />
@@ -1656,7 +1656,7 @@ export default function GiftClub() {
                         dir="ltr"
                         value={refWhatsapp}
                         onChange={(e) => setRefWhatsapp(e.target.value)}
-                        placeholder="+20 / +966 / +971"
+                        placeholder="+20 10 0000 0000"
                         className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-500"
                       />
                     </div>
