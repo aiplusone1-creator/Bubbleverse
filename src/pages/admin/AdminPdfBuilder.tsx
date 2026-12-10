@@ -12,7 +12,6 @@ import {
   Eye,
   FileCheck2,
   FileOutput,
-  FileText,
   FolderOpen,
   GripVertical,
   Image as ImageIcon,
@@ -1006,15 +1005,6 @@ export default function AdminPdfBuilder() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href="/docs/BUBBLEVERSE_FIRST_STORY_PLAYBOOK.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-11 px-4 rounded-full bg-white/5 hover:bg-white/10 border border-cyan-400/25 text-xs font-semibold text-cyan-200 transition-colors"
-              >
-                <FileText className="w-4 h-4 text-cyan-300" aria-hidden="true" />
-                <span>{isAr ? 'دليل أول قصة PDF' : 'First Story Playbook PDF'}</span>
-              </a>
 
               <Link
                 to="/admin/studio"

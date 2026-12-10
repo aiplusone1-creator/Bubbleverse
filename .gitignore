@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Environment files: never commit real values; .env.example holds names only.
+.env
+.env.*
+!.env.example
+
+# Internal documents and print-ready PDFs must never be web-served from public/
+# or committed here. Keep them in private storage outside this repository.
+public/**/*.pdf
+/private-docs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

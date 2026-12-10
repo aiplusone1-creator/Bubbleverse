@@ -2202,16 +2202,6 @@ export default function AdminStudio() {
                 )}
               </button>
 
-              <a
-                href="/docs/BUBBLEVERSE_FIRST_STORY_PLAYBOOK.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition-colors"
-              >
-                <BookOpen className="w-4 h-4 text-cyan-300 shrink-0" aria-hidden="true" />
-                <span>{isAr ? 'دليل PDF' : 'Playbook PDF'}</span>
-              </a>
-
               <Link
                 to="/admin/integrations"
                 className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
