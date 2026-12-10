@@ -45,8 +45,8 @@ function formatBooksCountAr(count: number): string {
 
 function buildGwpBannerCopy(config: GwpConfigRecord, isAr: boolean): string {
   const valueText = isAr
-    ? `${config.retailValueEgp} ج.م • ${config.retailValueSar} ر.س • ${config.retailValueAed} د.إ`
-    : `${config.retailValueEgp} EGP • ${config.retailValueSar} SAR • ${config.retailValueAed} AED`;
+    ? `${config.retailValueEgp} ج.م`
+    : `${config.retailValueEgp} EGP`;
 
   if (config.triggerMode === 'min_books') {
     return isAr
@@ -56,13 +56,13 @@ function buildGwpBannerCopy(config: GwpConfigRecord, isAr: boolean): string {
 
   if (config.triggerMode === 'min_subtotal') {
     return isAr
-      ? `هدية مجانية! احصل على كورة Bub القطيفة (بقيمة ${valueText}) مجاناً مع أي طلب بقيمة ${config.minSubtotalEgp} ج.م (${config.minSubtotalSar} ر.س / ${config.minSubtotalAed} د.إ) أو أكثر!`
-      : `FREE Gift! Get the Official Bub Plush Ball (worth ${valueText}) FREE on any order of ${config.minSubtotalEgp} EGP (${config.minSubtotalSar} SAR / ${config.minSubtotalAed} AED) or more!`;
+      ? `هدية مجانية! احصل على كورة Bub القطيفة (بقيمة ${valueText}) مجاناً مع أي طلب بقيمة ${config.minSubtotalEgp} ج.م أو أكثر!`
+      : `FREE Gift! Get the Official Bub Plush Ball (worth ${valueText}) FREE on any order of ${config.minSubtotalEgp} EGP or more!`;
   }
 
   return isAr
-    ? `هدية مجانية! احصل على كورة Bub القطيفة (بقيمة ${valueText}) مجاناً مع طلب ${formatBooksCountAr(config.minBooks)} أو أي طلب فوق ${config.minSubtotalEgp} ج.م (${config.minSubtotalSar} ر.س / د.إ)!`
-    : `FREE Gift! Get the Official Bub Plush Ball (worth ${valueText}) FREE with ${config.minBooks}+ books or any order over ${config.minSubtotalEgp} EGP (${config.minSubtotalSar} SAR / AED)!`;
+    ? `هدية مجانية! احصل على كورة Bub القطيفة (بقيمة ${valueText}) مجاناً مع طلب ${formatBooksCountAr(config.minBooks)} أو أي طلب فوق ${config.minSubtotalEgp} ج.م!`
+    : `FREE Gift! Get the Official Bub Plush Ball (worth ${valueText}) FREE with ${config.minBooks}+ books or any order over ${config.minSubtotalEgp} EGP!`;
 }
 
 function getStockStatus(product: MerchProduct, isAr: boolean) {
@@ -668,7 +668,7 @@ export function MerchStore() {
                           </p>
                         </div>
 
-                        {/* 3-Currency Pricing (EGP • SAR • AED) with Optional Compare-At */}
+                        {/* EGP pricing with optional compare-at */}
                         <div className="pt-1.5 space-y-1 border-t border-white/10">
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <span className="text-[11px] font-medium text-muted-foreground">
@@ -693,21 +693,6 @@ export function MerchStore() {
                                 {isAr ? `${product.priceEgp} ج.م` : `${product.priceEgp} EGP`}
                               </span>
                             </div>
-                          </div>
-
-                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 font-numeric">
-                            <span>
-                              {isAr
-                                ? `${product.priceSar} ر.س • ${product.priceAed} د.إ`
-                                : `${product.priceSar} SAR • ${product.priceAed} AED`}
-                            </span>
-                            {hasCompareAt && product.compareAtSar && (
-                              <span className="text-[11px] text-slate-400 line-through">
-                                {isAr
-                                  ? `${product.compareAtSar} ر.س • ${product.compareAtAed ?? product.compareAtSar} د.إ`
-                                  : `${product.compareAtSar} SAR • ${product.compareAtAed ?? product.compareAtSar} AED`}
-                              </span>
-                            )}
                           </div>
                         </div>
                       </div>

@@ -7,12 +7,9 @@ import HeroSection from '../components/HeroSection';
 import CharacterControlShowcase from '../components/showcase/CharacterControlShowcase';
 import StoriesByAgeGender from '../components/showcase/StoriesByAgeGender';
 import FeatureCards from '../components/FeatureCards';
-import BubBrandShowcaseSection from '../components/merch/BubBrandShowcaseSection';
 import CustomerReviewsSection from '../components/showcase/CustomerReviewsSection';
-import NourStoryFeature from '../components/showcase/NourStoryFeature';
-import CareerAdventuresBanner from '../components/showcase/CareerAdventuresBanner';
+import WarmReadingSection from '../components/showcase/WarmReadingSection';
 import PrivacyAndFaqSection from '../components/showcase/PrivacyAndFaqSection';
-import GrowthRetentionSection from '../components/growth/GrowthRetentionSection';
 import Footer from '../components/Footer';
 import StoryWizard from '../components/StoryWizard';
 import { useMascotVisibility } from '@/hooks/useMascotVisibility';
@@ -60,29 +57,24 @@ const Index = () => {
             >
               {/* 1. Hero Funnel */}
               <HeroSection onStartCreating={openWizard} />
-              <NourStoryFeature />
 
               {/* 2. Before / After Real Photo -> Storybook Hero */}
               <CharacterControlShowcase />
 
               {/* 3. Featured Stories by Age / Gender + Career Adventures */}
               <StoriesByAgeGender />
-              <CareerAdventuresBanner />
 
               {/* 4. How It Works (3 Steps) + 100% Draft Review Guarantee */}
               <FeatureCards />
 
-              {/* 5. Bubbleverse Kids Brand & Official Bub Plush Spotlight */}
-              <BubBrandShowcaseSection />
+              {/* 5. Warm light moment: reading the story together */}
+              <WarmReadingSection />
 
               {/* 6. Parent Testimonials + Closing Conversion CTA */}
               <CustomerReviewsSection onStartCreating={openWizard} />
 
               {/* 7. Zero-Retention Child Photo Privacy Shield & FAQ */}
               <PrivacyAndFaqSection />
-
-              {/* 8. Birthday Club, Viral Referral & Free Hero Certificate */}
-              <GrowthRetentionSection />
 
               <Footer showMascot={showMascot} onToggleMascot={setShowMascot} />
             </motion.div>

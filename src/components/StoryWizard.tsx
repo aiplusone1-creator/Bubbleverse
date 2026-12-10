@@ -405,15 +405,9 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
   );
 
   const addonTotalEgp = calculateAddonTotal(addonFlags, 'EG');
-  const addonTotalSar = calculateAddonTotal(addonFlags, 'SA');
-  const addonTotalAed = calculateAddonTotal(addonFlags, 'AE');
 
   const totalEgp = tierInfo.priceEgp + addonTotalEgp;
-  const totalSar = tierInfo.priceSar + addonTotalSar;
-  const totalAed = tierInfo.priceAed + addonTotalAed;
   const depositEgp = Math.round(totalEgp * depositRatio);
-  const depositSar = Math.round(totalSar * depositRatio);
-  const depositAed = Math.round(totalAed * depositRatio);
 
   const selectedAddonsCount = [
     hasColoringAddon,
@@ -980,11 +974,6 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                             <span className="text-base font-extrabold text-cyan-300 block">
                               {language === 'ar' ? `${info.priceEgp} ج.م` : `${info.priceEgp} EGP`}
                             </span>
-                            <span className="text-xs text-slate-300 block">
-                              {language === 'ar'
-                                ? `${info.priceSar} ر.س • ${info.priceAed} د.إ`
-                                : `${info.priceSar} SAR • ${info.priceAed} AED`}
-                            </span>
                           </div>
                         </button>
                       );
@@ -1166,8 +1155,8 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                             </span>
                             <span className="text-xs font-extrabold text-cyan-300 font-numeric">
                               {language === 'ar'
-                                ? `+${addon.pricing.egp} ج.م • +${addon.pricing.sar} ر.س • +${addon.pricing.aed} د.إ`
-                                : `+${addon.pricing.egp} EGP • +${addon.pricing.sar} SAR • +${addon.pricing.aed} AED`}
+                                ? `+${addon.pricing.egp} ج.م`
+                                : `+${addon.pricing.egp} EGP`}
                             </span>
                           </div>
                         </button>
@@ -1258,8 +1247,8 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                         </span>
                         <span className="font-extrabold text-white text-sm sm:text-base font-numeric">
                           {language === 'ar'
-                            ? `${totalEgp} ج.م • ${totalSar} ر.س • ${totalAed} د.إ`
-                            : `${totalEgp} EGP • ${totalSar} SAR • ${totalAed} AED`}
+                            ? `${totalEgp} ج.م`
+                            : `${totalEgp} EGP`}
                         </span>
                       </div>
                       <div className="flex flex-wrap justify-between items-baseline gap-2 text-xs sm:text-sm text-cyan-300">
@@ -1270,8 +1259,8 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                         </span>
                         <span className="font-extrabold font-numeric">
                           {language === 'ar'
-                            ? `${depositEgp} ج.م • ${depositSar} ر.س • ${depositAed} د.إ`
-                            : `${depositEgp} EGP • ${depositSar} SAR • ${depositAed} AED`}
+                            ? `${depositEgp} ج.م`
+                            : `${depositEgp} EGP`}
                         </span>
                       </div>
                     </div>

@@ -37,7 +37,6 @@ import {
   ADDON_PRICING,
   calculateAddonTotal,
   calculateCartPricing,
-  deriveAedFromSar,
   formatMoney,
 } from '@/features/commerce/pricingEngine';
 import type { CartItem } from '@/types/cart';
@@ -64,9 +63,9 @@ function formatMultiCurrencyAddon(
   language: 'ar' | 'en'
 ): string {
   if (language === 'ar') {
-    return `+${pricing.egp} ج.م • ${pricing.sar} ر.س • ${pricing.aed} د.إ`;
+    return `+${pricing.egp} ج.م`;
   }
-  return `+${pricing.egp} EGP • ${pricing.sar} SAR • ${pricing.aed} AED`;
+  return `+${pricing.egp} EGP`;
 }
 
 function isMerchCartItem(item: CartItem): boolean {
@@ -134,14 +133,6 @@ export default function CartDrawer() {
 
   const pricingEgp = useMemo(
     () => calculateCartPricing(items, 'EG', promoDiscountPercent, freeShippingThreshold),
-    [items, promoDiscountPercent, freeShippingThreshold]
-  );
-  const pricingSar = useMemo(
-    () => calculateCartPricing(items, 'SA', promoDiscountPercent, freeShippingThreshold),
-    [items, promoDiscountPercent, freeShippingThreshold]
-  );
-  const pricingAed = useMemo(
-    () => calculateCartPricing(items, 'AE', promoDiscountPercent, freeShippingThreshold),
     [items, promoDiscountPercent, freeShippingThreshold]
   );
 
@@ -298,12 +289,7 @@ export default function CartDrawer() {
       .map((it) => {
         const isMerch = isMerchCartItem(it);
         const addonEgp = isMerch ? 0 : calculateAddonTotal(it, 'EG');
-        const addonSar = isMerch ? 0 : calculateAddonTotal(it, 'SA');
-        const addonAed = isMerch ? 0 : calculateAddonTotal(it, 'AE');
-        const baseAed = it.priceAed ?? deriveAedFromSar(it.priceSar);
         const lineEgp = (it.priceEgp + addonEgp) * it.quantity;
-        const lineSar = (it.priceSar + addonSar) * it.quantity;
-        const lineAed = (baseAed + addonAed) * it.quantity;
 
         if (isMerch) {
           if (language === 'ar') {
@@ -312,7 +298,7 @@ export default function CartDrawer() {
               (it.variantLabelAr ? `   - المقاس / الإصدار: ${it.variantLabelAr}\n` : '') +
               (it.sku ? `   - الرمز (SKU): ${it.sku}\n` : '') +
               (it.ribbonName ? `   - شريط الهدية بالاسم: ${it.ribbonName}\n` : '') +
-              `   - السعر: ${lineEgp} ج.م / ${lineSar} ر.س / ${lineAed} د.إ`
+              `   - السعر: ${lineEgp} ج.م`
             );
           }
 
@@ -321,7 +307,7 @@ export default function CartDrawer() {
             (it.variantLabelEn ? `   - Variant: ${it.variantLabelEn}\n` : '') +
             (it.sku ? `   - SKU: ${it.sku}\n` : '') +
             (it.ribbonName ? `   - Gift Ribbon Name: ${it.ribbonName}\n` : '') +
-            `   - Price: ${lineEgp} EGP / ${lineSar} SAR / ${lineAed} AED`
+            `   - Price: ${lineEgp} EGP`
           );
         }
 
@@ -355,7 +341,7 @@ export default function CartDrawer() {
             (it.occasion ? `   - المناسبة: ${formatOccasionLabel(it.occasion, 'ar')}\n` : '') +
             (addonsLines ? `${addonsLines}\n` : '') +
             (it.giftMessage ? `   - إهداء: "${it.giftMessage}"\n` : '') +
-            `   - السعر: ${lineEgp} ج.م / ${lineSar} ر.س / ${lineAed} د.إ`
+            `   - السعر: ${lineEgp} ج.م`
           );
         }
 
@@ -388,30 +374,30 @@ export default function CartDrawer() {
           (it.occasion ? `   - Occasion: ${formatOccasionLabel(it.occasion, 'en')}\n` : '') +
           (addonsLinesEn ? `${addonsLinesEn}\n` : '') +
           (it.giftMessage ? `   - Dedication: "${it.giftMessage}"\n` : '') +
-          `   - Price: ${lineEgp} EGP / ${lineSar} SAR / ${lineAed} AED`
+          `   - Price: ${lineEgp} EGP`
         );
       })
       .join('\n\n');
 
     const gwpLineAr =
       gwpStatus.enabled && gwpStatus.unlocked
-        ? `\n\n• 🎁 *هدية مجانية مضافة تلقائياً:* ${gwpConfig.titleAr} (${gwpConfig.variantLabelAr}) ×${gwpQty}\n   - السعر: 0 ج.م مجاناً (بقيمة ${gwpConfig.retailValueEgp} ج.م / ${gwpConfig.retailValueSar} ر.س / ${gwpConfig.retailValueAed} د.إ)`
+        ? `\n\n• 🎁 *هدية مجانية مضافة تلقائياً:* ${gwpConfig.titleAr} (${gwpConfig.variantLabelAr}) ×${gwpQty}\n   - السعر: 0 ج.م مجاناً (بقيمة ${gwpConfig.retailValueEgp} ج.م)`
         : '';
 
     const gwpLineEn =
       gwpStatus.enabled && gwpStatus.unlocked
-        ? `\n\n• 🎁 *Auto-Added FREE Gift:* ${gwpConfig.titleEn} (${gwpConfig.variantLabelEn}) x${gwpQty}\n   - Price: 0 EGP FREE (Worth ${gwpConfig.retailValueEgp} EGP / ${gwpConfig.retailValueSar} SAR / ${gwpConfig.retailValueAed} AED)`
+        ? `\n\n• 🎁 *Auto-Added FREE Gift:* ${gwpConfig.titleEn} (${gwpConfig.variantLabelEn}) x${gwpQty}\n   - Price: 0 EGP FREE (Worth ${gwpConfig.retailValueEgp} EGP)`
         : '';
 
     const discountLinesAr = [
       pricingEgp.totalDiscount > 0
-        ? `*المجموع الفرعي:* ${pricingEgp.subtotal} ج.م / ${pricingSar.subtotal} ر.س / ${pricingAed.subtotal} د.إ`
+        ? `*المجموع الفرعي:* ${pricingEgp.subtotal} ج.م`
         : '',
       pricingEgp.volumeDiscountAmount > 0
-        ? `*خصم باقة الإخوة (${pricingEgp.volumeDiscountPercent}%):* -${pricingEgp.volumeDiscountAmount} ج.م / -${pricingSar.volumeDiscountAmount} ر.س / -${pricingAed.volumeDiscountAmount} د.إ`
+        ? `*خصم باقة الإخوة (${pricingEgp.volumeDiscountPercent}%):* -${pricingEgp.volumeDiscountAmount} ج.م`
         : '',
       promoCode && pricingEgp.promoDiscountAmount > 0
-        ? `*كود الخصم (${promoCode} - ${promoDiscountPercent}%):* -${pricingEgp.promoDiscountAmount} ج.م / -${pricingSar.promoDiscountAmount} ر.س / -${pricingAed.promoDiscountAmount} د.إ`
+        ? `*كود الخصم (${promoCode} - ${promoDiscountPercent}%):* -${pricingEgp.promoDiscountAmount} ج.م`
         : '',
       pricingEgp.freeShippingUnlocked ? `*الشحن:* شحن سريع مجاني مفعّل` : '',
     ]
@@ -420,13 +406,13 @@ export default function CartDrawer() {
 
     const discountLinesEn = [
       pricingEgp.totalDiscount > 0
-        ? `*Subtotal:* ${pricingEgp.subtotal} EGP / ${pricingSar.subtotal} SAR / ${pricingAed.subtotal} AED`
+        ? `*Subtotal:* ${pricingEgp.subtotal} EGP`
         : '',
       pricingEgp.volumeDiscountAmount > 0
-        ? `*Sibling Bundle Discount (${pricingEgp.volumeDiscountPercent}%):* -${pricingEgp.volumeDiscountAmount} EGP / -${pricingSar.volumeDiscountAmount} SAR / -${pricingAed.volumeDiscountAmount} AED`
+        ? `*Sibling Bundle Discount (${pricingEgp.volumeDiscountPercent}%):* -${pricingEgp.volumeDiscountAmount} EGP`
         : '',
       promoCode && pricingEgp.promoDiscountAmount > 0
-        ? `*Promo Code (${promoCode} - ${promoDiscountPercent}%):* -${pricingEgp.promoDiscountAmount} EGP / -${pricingSar.promoDiscountAmount} SAR / -${pricingAed.promoDiscountAmount} AED`
+        ? `*Promo Code (${promoCode} - ${promoDiscountPercent}%):* -${pricingEgp.promoDiscountAmount} EGP`
         : '',
       pricingEgp.freeShippingUnlocked ? `*Shipping:* FREE Fast Shipping Unlocked` : '',
     ]
@@ -439,14 +425,14 @@ export default function CartDrawer() {
           `حابب أؤكد طلب السلة الخاص بي:\n\n` +
           `${itemsSummary}${gwpLineAr}\n\n` +
           (discountLinesAr ? `${discountLinesAr}\n` : '') +
-          `*الإجمالي النهائي:* ${pricingEgp.total} ج.م / ${pricingSar.total} ر.س / ${pricingAed.total} د.إ\n` +
+          `*الإجمالي النهائي:* ${pricingEgp.total} ج.م\n` +
           (orderNotes.trim() ? `*ملاحظات الطلب:* ${orderNotes.trim()}\n\n` : '\n') +
           `من فضلكم شاركوني بيانات تحويل العربون عشان نبدأ تجهيز الطلب.`
         : `Hi Bubbleverse team!\n` +
           `I'd like to confirm my cart order:\n\n` +
           `${itemsSummary}${gwpLineEn}\n\n` +
           (discountLinesEn ? `${discountLinesEn}\n` : '') +
-          `*Final Cart Total:* ${pricingEgp.total} EGP / ${pricingSar.total} SAR / ${pricingAed.total} AED\n` +
+          `*Final Cart Total:* ${pricingEgp.total} EGP\n` +
           (orderNotes.trim() ? `*Order Notes:* ${orderNotes.trim()}\n\n` : '\n') +
           `Please share the deposit details so we can begin preparing my order.`;
 
@@ -634,8 +620,8 @@ export default function CartDrawer() {
                       </p>
                       <p className="text-[11px] text-cyan-200/85 font-numeric">
                         {language === 'ar'
-                          ? `قيمة الهدية: ${gwpConfig.retailValueEgp} ج.م • ${gwpConfig.retailValueSar} ر.س • ${gwpConfig.retailValueAed} د.إ`
-                          : `Gift Value: ${gwpConfig.retailValueEgp} EGP • ${gwpConfig.retailValueSar} SAR • ${gwpConfig.retailValueAed} AED`}
+                          ? `قيمة الهدية: ${gwpConfig.retailValueEgp} ج.م`
+                          : `Gift Value: ${gwpConfig.retailValueEgp} EGP`}
                       </p>
                     </div>
                     <span className="text-xs font-extrabold text-cyan-300 font-numeric shrink-0">
@@ -763,11 +749,6 @@ export default function CartDrawer() {
                                   ? `0 ج.م بدلاً من ${gwpConfig.retailValueEgp} ج.م`
                                   : `0 EGP instead of ${gwpConfig.retailValueEgp} EGP`}
                               </span>
-                              <span className="text-[11px] text-slate-300">
-                                {language === 'ar'
-                                  ? `(بقيمة ${gwpConfig.retailValueSar} ر.س • ${gwpConfig.retailValueAed} د.إ)`
-                                  : `(${gwpConfig.retailValueSar} SAR • ${gwpConfig.retailValueAed} AED value)`}
-                              </span>
                             </div>
                           </div>
                         </div>
@@ -777,12 +758,7 @@ export default function CartDrawer() {
                     {items.map((item: CartItem) => {
                       const isMerch = isMerchCartItem(item);
                       const itemAddonEgp = isMerch ? 0 : calculateAddonTotal(item, 'EG');
-                      const itemAddonSar = isMerch ? 0 : calculateAddonTotal(item, 'SA');
-                      const itemAddonAed = isMerch ? 0 : calculateAddonTotal(item, 'AE');
-                      const itemBaseAed = item.priceAed ?? deriveAedFromSar(item.priceSar);
                       const itemTotalEgp = (item.priceEgp + itemAddonEgp) * item.quantity;
-                      const itemTotalSar = (item.priceSar + itemAddonSar) * item.quantity;
-                      const itemTotalAed = (itemBaseAed + itemAddonAed) * item.quantity;
                       const itemTitle = language === 'ar' ? item.titleAr : item.titleEn;
 
                       const hasBookSubTags =
@@ -1045,8 +1021,6 @@ export default function CartDrawer() {
                                 {formatMoney(itemTotalEgp, 'EGP', language)}
                               </span>
                               <span className="text-[11px] text-slate-400 block">
-                                ({formatMoney(itemTotalSar, 'SAR', language)} •{' '}
-                                {formatMoney(itemTotalAed, 'AED', language)})
                               </span>
                             </div>
                           </div>
@@ -1096,8 +1070,8 @@ export default function CartDrawer() {
                                   </span>
                                   <span className="block text-[11px] text-cyan-200 font-numeric">
                                     {language === 'ar'
-                                      ? `+${bubPlushUpsell.variant?.priceEgp ?? bubPlushUpsell.product.priceEgp} ج.م • ${bubPlushUpsell.variant?.priceSar ?? bubPlushUpsell.product.priceSar} ر.س • ${bubPlushUpsell.variant?.priceAed ?? bubPlushUpsell.product.priceAed} د.إ`
-                                      : `+${bubPlushUpsell.variant?.priceEgp ?? bubPlushUpsell.product.priceEgp} EGP • ${bubPlushUpsell.variant?.priceSar ?? bubPlushUpsell.product.priceSar} SAR • ${bubPlushUpsell.variant?.priceAed ?? bubPlushUpsell.product.priceAed} AED`}
+                                      ? `+${bubPlushUpsell.variant?.priceEgp ?? bubPlushUpsell.product.priceEgp} ج.م`
+                                      : `+${bubPlushUpsell.variant?.priceEgp ?? bubPlushUpsell.product.priceEgp} EGP`}
                                   </span>
                                 </span>
                               </span>
@@ -1362,8 +1336,6 @@ export default function CartDrawer() {
                           {formatMoney(pricingEgp.total, 'EGP', language)}
                         </span>
                         <span className="text-xs text-slate-400 block">
-                          ({formatMoney(pricingSar.total, 'SAR', language)} •{' '}
-                          {formatMoney(pricingAed.total, 'AED', language)})
                         </span>
                       </div>
                     </div>

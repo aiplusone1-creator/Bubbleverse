@@ -291,8 +291,6 @@ export default function MerchDetail() {
   const safeQuantity = Math.min(quantity, maxOrderQuantity);
 
   const totalEgp = unitPriceEgp * safeQuantity;
-  const totalSar = unitPriceSar * safeQuantity;
-  const totalAed = unitPriceAed * safeQuantity;
 
   const compareAtSavingsPct =
     !selectedVariant || selectedVariant.id === product.variants[0]?.id
@@ -380,15 +378,15 @@ export default function MerchDetail() {
     gwpConfig.triggerMode === 'min_books'
       ? `عند طلب ${gwpConfig.minBooks} كتب فأكثر`
       : gwpConfig.triggerMode === 'min_subtotal'
-        ? `عند أي طلب فوق ${gwpConfig.minSubtotalEgp} ج.م (${gwpConfig.minSubtotalSar} ر.س / ${gwpConfig.minSubtotalAed} د.إ)`
+        ? `عند أي طلب فوق ${gwpConfig.minSubtotalEgp} ج.م`
         : `عند طلب كتابين أو طلب فوق ${gwpConfig.minSubtotalEgp} ج.م`;
 
   const gwpThresholdSummaryEn =
     gwpConfig.triggerMode === 'min_books'
       ? `when ordering ${gwpConfig.minBooks}+ storybooks`
       : gwpConfig.triggerMode === 'min_subtotal'
-        ? `on orders over ${gwpConfig.minSubtotalEgp} EGP (${gwpConfig.minSubtotalSar} SAR / ${gwpConfig.minSubtotalAed} AED)`
-        : `when ordering ${gwpConfig.minBooks}+ storybooks or orders over ${gwpConfig.minSubtotalEgp} EGP (${gwpConfig.minSubtotalSar} SAR / ${gwpConfig.minSubtotalAed} AED)`;
+        ? `on orders over ${gwpConfig.minSubtotalEgp} EGP`
+        : `when ordering ${gwpConfig.minBooks}+ storybooks or orders over ${gwpConfig.minSubtotalEgp} EGP`;
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -648,8 +646,6 @@ export default function MerchDetail() {
                       </span>
                     )}
                     <span className="text-sm font-semibold text-cyan-300">
-                      • {formatMoney(unitPriceSar, 'SAR', language)} •{' '}
-                      {formatMoney(unitPriceAed, 'AED', language)}
                     </span>
                   </div>
 
@@ -796,8 +792,6 @@ export default function MerchDetail() {
                               {formatMoney(variant.priceEgp, 'EGP', language)}
                             </p>
                             <p className="text-[11px] font-semibold text-slate-400 font-numeric">
-                              {formatMoney(variant.priceSar, 'SAR', language)} •{' '}
-                              {formatMoney(variant.priceAed, 'AED', language)}
                             </p>
                           </div>
                         </button>
@@ -940,8 +934,6 @@ export default function MerchDetail() {
                         {formatMoney(totalEgp, 'EGP', language)}
                       </span>
                       <span className="text-sm font-semibold text-cyan-300">
-                        • {formatMoney(totalSar, 'SAR', language)} •{' '}
-                        {formatMoney(totalAed, 'AED', language)}
                       </span>
                     </div>
                   </div>
@@ -1132,8 +1124,6 @@ export default function MerchDetail() {
                 {formatMoney(totalEgp, 'EGP', language)}
               </span>
               <span className="text-[11px] font-semibold text-cyan-300">
-                • {formatMoney(totalSar, 'SAR', language)} •{' '}
-                {formatMoney(totalAed, 'AED', language)}
               </span>
             </div>
           </div>

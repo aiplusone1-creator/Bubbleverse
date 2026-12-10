@@ -263,6 +263,11 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
             </BubbleButton>
           </motion.div>
 
+
+          <motion.p {...reveal(0.32)} className="text-sm font-semibold text-cyan-200/90">
+            {isAr ? 'القصص تبدأ من 250 جنيه بس — وبتوافق على المسودة كاملة قبل الطباعة' : 'Stories start from just 250 EGP — approve the full draft before printing'}
+          </motion.p>
+
           {/* Clean Product-Truth Trust Highlights */}
           <motion.div
             {...reveal(0.36)}

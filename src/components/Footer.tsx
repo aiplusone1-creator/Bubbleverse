@@ -69,12 +69,6 @@ const Footer = ({ showMascot = true, onToggleMascot }: FooterProps) => {
             >
               {isAr ? 'تتبع طلبك' : 'Track Order'}
             </Link>
-            <Link
-              to="/admin"
-              className="py-1 text-muted-foreground/65 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
-            >
-              {isAr ? 'بوابة الإدارة' : 'Admin Studio'}
-            </Link>
           </nav>
 
           <p className="text-xs text-muted-foreground/70">
