@@ -240,8 +240,6 @@ export default function StoriesByAgeGender() {
           {displayedStories.map((story) => {
             const badgeText = getLocalizedBadge(story, isAr);
             const startingPriceEgp = story.pricePdfEgp;
-            const startingPriceSar = story.pricePdfSar;
-            const startingPriceAed = story.pricePdfAed ?? story.pricePdfSar;
 
             return (
               <TiltBookCard
@@ -305,11 +303,6 @@ export default function StoriesByAgeGender() {
                         <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 font-numeric">
                           <span className="text-sm sm:text-base font-extrabold text-primary">
                             {isAr ? `${startingPriceEgp} ج.م` : `${startingPriceEgp} EGP`}
-                          </span>
-                          <span className="text-xs text-slate-300">
-                            {isAr
-                              ? `• ${startingPriceSar} ر.س • ${startingPriceAed} د.إ`
-                              : `• ${startingPriceSar} SAR • ${startingPriceAed} AED`}
                           </span>
                         </div>
                       </div>

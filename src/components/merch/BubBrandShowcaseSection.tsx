@@ -26,8 +26,8 @@ function formatBooksAr(count: number): string {
 
 function buildHomepageGwpLine(config: GwpConfigRecord, isAr: boolean): string {
   const retailText = isAr
-    ? `${config.retailValueEgp} ج.م • ${config.retailValueSar} ر.س • ${config.retailValueAed} د.إ`
-    : `${config.retailValueEgp} EGP • ${config.retailValueSar} SAR • ${config.retailValueAed} AED`;
+    ? `${config.retailValueEgp} ج.م`
+    : `${config.retailValueEgp} EGP`;
 
   if (config.triggerMode === 'min_books') {
     return isAr
@@ -37,13 +37,13 @@ function buildHomepageGwpLine(config: GwpConfigRecord, isAr: boolean): string {
 
   if (config.triggerMode === 'min_subtotal') {
     return isAr
-      ? `احصل على كورة Bub القطيفة (بقيمة ${retailText}) مجاناً تلقائياً مع أي طلب بقيمة ${config.minSubtotalEgp} ج.م (${config.minSubtotalSar} ر.س / د.إ) أو أكثر.`
-      : `Get Official Bub Plush (worth ${retailText}) FREE automatically on orders of ${config.minSubtotalEgp} EGP (${config.minSubtotalSar} SAR / AED) or more.`;
+      ? `احصل على كورة Bub القطيفة (بقيمة ${retailText}) مجاناً تلقائياً مع أي طلب بقيمة ${config.minSubtotalEgp} ج.م أو أكثر.`
+      : `Get Official Bub Plush (worth ${retailText}) FREE automatically on orders of ${config.minSubtotalEgp} EGP or more.`;
   }
 
   return isAr
-    ? `احصل على كورة Bub القطيفة (بقيمة ${retailText}) مجاناً تلقائياً مع طلب ${formatBooksAr(config.minBooks)} أو أي طلب فوق ${config.minSubtotalEgp} ج.م (${config.minSubtotalSar} ر.س / د.إ).`
-    : `Get Official Bub Plush (worth ${retailText}) FREE automatically with ${config.minBooks}+ books or any order over ${config.minSubtotalEgp} EGP (${config.minSubtotalSar} SAR / AED).`;
+    ? `احصل على كورة Bub القطيفة (بقيمة ${retailText}) مجاناً تلقائياً مع طلب ${formatBooksAr(config.minBooks)} أو أي طلب فوق ${config.minSubtotalEgp} ج.م.`
+    : `Get Official Bub Plush (worth ${retailText}) FREE automatically with ${config.minBooks}+ books or any order over ${config.minSubtotalEgp} EGP.`;
 }
 
 export function BubBrandShowcaseSection() {
@@ -258,7 +258,7 @@ export function BubBrandShowcaseSection() {
                         </h3>
                       </div>
                       <p className="text-[11px] xl:text-xs text-slate-300 font-numeric pt-1">
-                        {isAr ? 'يبدأ من 190 ج.م • 49 ر.س • 49 د.إ' : 'From 190 EGP • 49 SAR • 49 AED'}
+                        {isAr ? 'يبدأ من 190 ج.م' : 'From 190 EGP'}
                       </p>
                     </div>
                   </Link>
@@ -297,7 +297,7 @@ export function BubBrandShowcaseSection() {
                         </h3>
                       </div>
                       <p className="text-[11px] xl:text-xs text-slate-300 font-numeric pt-1">
-                        {isAr ? '690 ج.م • 169 ر.س • 169 د.إ' : '690 EGP • 169 SAR • 169 AED'}
+                        {isAr ? '690 ج.م' : '690 EGP'}
                       </p>
                     </div>
                   </Link>

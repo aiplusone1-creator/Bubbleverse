@@ -331,7 +331,7 @@ export default function ProductDetail() {
     setChildAge(story.ageRange === '2-4' ? '3' : story.ageRange === '8-10' ? '8' : '6');
   }, [story]);
 
-  // Price calculations (EGP / SAR / AED)
+  // Price calculations (EGP display; legacy fields kept in data)
   const priceEgp =
     selectedFormat === 'hardcover_15'
       ? story.priceEgp15Pages
@@ -1010,8 +1010,8 @@ export default function ProductDetail() {
                     </div>
                     <p className="text-xs sm:text-sm font-extrabold text-cyan-300 pt-2 border-t border-white/10 font-numeric">
                       {language === 'ar'
-                        ? `${story.priceEgp15Pages} ج.م • ${story.priceSar15Pages} ر.س / ${priceAed15} د.إ`
-                        : `${story.priceEgp15Pages} EGP • ${story.priceSar15Pages} SAR / ${priceAed15} AED`}
+                        ? `${story.priceEgp15Pages} ج.م`
+                        : `${story.priceEgp15Pages} EGP`}
                     </p>
                   </button>
 
@@ -1036,8 +1036,8 @@ export default function ProductDetail() {
                     </div>
                     <p className="text-xs sm:text-sm font-extrabold text-cyan-300 pt-2 border-t border-white/10 font-numeric">
                       {language === 'ar'
-                        ? `${story.priceEgp25Pages} ج.م • ${story.priceSar25Pages} ر.س / ${priceAed25} د.إ`
-                        : `${story.priceEgp25Pages} EGP • ${story.priceSar25Pages} SAR / ${priceAed25} AED`}
+                        ? `${story.priceEgp25Pages} ج.م`
+                        : `${story.priceEgp25Pages} EGP`}
                     </p>
                   </button>
 
@@ -1069,8 +1069,8 @@ export default function ProductDetail() {
                     </div>
                     <p className="text-xs sm:text-sm font-extrabold text-cyan-300 pt-2 border-t border-white/10 font-numeric">
                       {language === 'ar'
-                        ? `${story.pricePdfEgp} ج.م • ${story.pricePdfSar} ر.س / ${pricePdfAed} د.إ`
-                        : `${story.pricePdfEgp} EGP • ${story.pricePdfSar} SAR / ${pricePdfAed} AED`}
+                        ? `${story.pricePdfEgp} ج.م`
+                        : `${story.pricePdfEgp} EGP`}
                     </p>
                   </button>
                 </div>
@@ -1442,8 +1442,8 @@ export default function ProductDetail() {
                     </div>
                     <span className="text-xs font-extrabold text-fuchsia-300 shrink-0 font-numeric">
                       {language === 'ar'
-                        ? `+${ADDON_PRICING.coHero.egp} ج.م / +${ADDON_PRICING.coHero.sar} ر.س`
-                        : `+${ADDON_PRICING.coHero.egp} EGP / +${ADDON_PRICING.coHero.sar} SAR`}
+                        ? `+${ADDON_PRICING.coHero.egp} ج.م`
+                        : `+${ADDON_PRICING.coHero.egp} EGP`}
                     </span>
                   </button>
 
@@ -1592,8 +1592,8 @@ export default function ProductDetail() {
                           </span>
                           <span className="text-xs font-extrabold text-cyan-300 font-numeric">
                             {language === 'ar'
-                              ? `+${addon.pricing.egp} ج.م • +${addon.pricing.sar} ر.س / د.إ`
-                              : `+${addon.pricing.egp} EGP • +${addon.pricing.sar} SAR / AED`}
+                              ? `+${addon.pricing.egp} ج.م`
+                              : `+${addon.pricing.egp} EGP`}
                           </span>
                         </div>
                       </button>
@@ -1651,8 +1651,8 @@ export default function ProductDetail() {
 
                       <p className="text-xs sm:text-sm text-white font-semibold leading-relaxed">
                         {language === 'ar'
-                          ? `هدية مجانية مع قصتك! اطلب النسخة الفاخرة (25 صفحة) أو ${gwpMinBooksAr} واحصل على كورة Bub القطيفة المتلألئة مجاناً (بقيمة ${gwpConfig.retailValueEgp} ج.م / ${gwpConfig.retailValueSar} ر.س / ${gwpConfig.retailValueAed} د.إ)!`
-                          : `Order the Deluxe Edition (25 pages) or ${gwpConfig.minBooks} books and receive the Official Bub Iridescent Plush Ball FREE (worth ${gwpConfig.retailValueEgp} EGP / ${gwpConfig.retailValueSar} SAR / ${gwpConfig.retailValueAed} AED)!`}
+                          ? `هدية مجانية مع قصتك! اطلب النسخة الفاخرة (25 صفحة) أو ${gwpMinBooksAr} واحصل على كورة Bub القطيفة المتلألئة مجاناً (بقيمة ${gwpConfig.retailValueEgp} ج.م)!`
+                          : `Order the Deluxe Edition (25 pages) or ${gwpConfig.minBooks} books and receive the Official Bub Iridescent Plush Ball FREE (worth ${gwpConfig.retailValueEgp} EGP)!`}
                       </p>
 
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
@@ -1689,11 +1689,6 @@ export default function ProductDetail() {
                     <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 font-numeric mt-0.5">
                       <span className="text-2xl sm:text-3xl font-extrabold text-white">
                         {language === 'ar' ? `${totalEgp} ج.م` : `${totalEgp} EGP`}
-                      </span>
-                      <span className="text-sm font-semibold text-cyan-300">
-                        {language === 'ar'
-                          ? `• ${totalSar} ر.س • ${totalAed} د.إ`
-                          : `• ${totalSar} SAR • ${totalAed} AED`}
                       </span>
                     </div>
                   </div>
@@ -1858,11 +1853,6 @@ export default function ProductDetail() {
             <div className="flex flex-wrap items-baseline gap-x-1.5 font-numeric">
               <span className="text-lg font-extrabold text-white">
                 {language === 'ar' ? `${totalEgp} ج.م` : `${totalEgp} EGP`}
-              </span>
-              <span className="text-xs font-semibold text-cyan-300">
-                {language === 'ar'
-                  ? `• ${totalSar} ر.س • ${totalAed} د.إ`
-                  : `• ${totalSar} SAR • ${totalAed} AED`}
               </span>
             </div>
           </div>

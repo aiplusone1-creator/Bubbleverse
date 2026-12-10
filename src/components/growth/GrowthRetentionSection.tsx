@@ -361,6 +361,7 @@ export default function GrowthRetentionSection() {
                     <Input
                       id="home-bday-date"
                       type="date"
+                      lang={isAr ? 'ar-EG' : 'en-GB'}
                       dir="ltr"
                       value={childBirthday}
                       onChange={(e) => {

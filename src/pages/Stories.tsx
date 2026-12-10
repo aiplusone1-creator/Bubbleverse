@@ -139,7 +139,6 @@ export default function Stories() {
       <Header />
 
       <main className="relative z-10 pt-24 sm:pt-28 pb-20">
-        <NourStoryFeature />
 
         {/* Warm Conversational Hero Intro */}
         <section className="px-4 bv-container pt-4 pb-10 sm:pb-12 text-center">
@@ -196,6 +195,8 @@ export default function Stories() {
             </div>
           </motion.div>
         </section>
+
+        <NourStoryFeature />
 
         {/* Clean, Breathable Filter Bar */}
         <section className="px-4 bv-container mb-10">
@@ -420,7 +421,6 @@ export default function Stories() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 xl:gap-8">
               {filteredStories.map((story) => {
                 const title = language === 'ar' ? story.titleAr : story.titleEn;
-                const pricePdfAed = story.pricePdfAed ?? story.pricePdfSar;
                 const studioBadge =
                   story.id === 'zain-bubble-galaxy'
                     ? language === 'ar'
@@ -502,11 +502,6 @@ export default function Stories() {
                               {language === 'ar'
                                 ? `${story.pricePdfEgp} ج.م`
                                 : `${story.pricePdfEgp} EGP`}
-                            </span>
-                            <span className="text-xs text-muted-foreground">
-                              {language === 'ar'
-                                ? `• ${story.pricePdfSar} ر.س • ${pricePdfAed} د.إ`
-                                : `• ${story.pricePdfSar} SAR • ${pricePdfAed} AED`}
                             </span>
                           </div>
                         </div>
