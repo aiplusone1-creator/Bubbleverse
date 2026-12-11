@@ -873,6 +873,7 @@ export default function AdminPdfBuilder() {
   };
 
   const handleDeletePage = (idx: number) => {
+    if (!window.confirm(isAr ? 'حذف هذه الصفحة؟' : 'Delete this page?')) return;
     setIsStarterDemo(false);
     setProject((prev) => ({
       ...prev,
@@ -881,6 +882,7 @@ export default function AdminPdfBuilder() {
   };
 
   const handleClearAllPages = () => {
+    if (!window.confirm(isAr ? 'مسح جميع صفحات القصة؟' : 'Clear all story pages?')) return;
     setIsStarterDemo(false);
     setProject((prev) => ({ ...prev, storyPages: [] }));
     setActiveStoryIndex(0);

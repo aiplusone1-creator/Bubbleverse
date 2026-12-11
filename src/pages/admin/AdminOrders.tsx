@@ -866,18 +866,7 @@ export default function AdminOrders() {
     const statusLabel = isAr
       ? STATUS_META[order.status].labelAr
       : STATUS_META[order.status].labelEn;
-    const countryLabel =
-      order.country === 'EG'
-        ? isAr
-          ? 'مصر'
-          : 'Egypt'
-        : order.country === 'AE'
-          ? isAr
-            ? 'الإمارات العربية المتحدة'
-            : 'United Arab Emirates'
-          : isAr
-            ? 'المملكة العربية السعودية'
-            : 'Saudi Arabia';
+    const countryLabel = isAr ? 'مصر' : 'Egypt'; // Egypt-only store
     const remaining = Math.max(0, order.totalAmount - order.depositAmount);
     const discountAmount = order.discountAmount && order.discountAmount > 0 ? order.discountAmount : 0;
     const grossSubtotal = order.totalAmount + discountAmount;
@@ -1617,16 +1606,6 @@ export default function AdminOrders() {
                 </div>
                 <p className="text-xl font-extrabold text-white font-numeric leading-tight">
                   {formatOrderMoney(stats.totalEgp, 'EGP')}
-                  {stats.totalSar > 0 ? (
-                    <span className="block text-sm text-emerald-300 mt-0.5">
-                      {formatOrderMoney(stats.totalSar, 'SAR')}
-                    </span>
-                  ) : null}
-                  {stats.totalAed > 0 ? (
-                    <span className="block text-sm text-cyan-300 mt-0.5">
-                      {formatOrderMoney(stats.totalAed, 'AED')}
-                    </span>
-                  ) : null}
                 </p>
               </div>
             </div>
@@ -2010,16 +1989,6 @@ export default function AdminOrders() {
                 </div>
                 <p className="text-xl font-extrabold text-white font-numeric leading-tight">
                   {formatOrderMoney(stats.totalEgp, 'EGP')}
-                  {stats.totalSar > 0 ? (
-                    <span className="block text-sm text-emerald-300 mt-0.5">
-                      {formatOrderMoney(stats.totalSar, 'SAR')}
-                    </span>
-                  ) : null}
-                  {stats.totalAed > 0 ? (
-                    <span className="block text-sm text-cyan-300 mt-0.5">
-                      {formatOrderMoney(stats.totalAed, 'AED')}
-                    </span>
-                  ) : null}
                 </p>
               </div>
             </div>
@@ -2139,12 +2108,6 @@ export default function AdminOrders() {
                           {[
                             customer.totalSpentEgp > 0
                               ? formatOrderMoney(customer.totalSpentEgp, 'EGP')
-                              : null,
-                            customer.totalSpentSar > 0
-                              ? formatOrderMoney(customer.totalSpentSar, 'SAR')
-                              : null,
-                            customer.totalSpentAed > 0
-                              ? formatOrderMoney(customer.totalSpentAed, 'AED')
                               : null,
                           ]
                             .filter(Boolean)
@@ -2275,14 +2238,6 @@ export default function AdminOrders() {
                       }
                       options={[
                         { value: 'EG', label: isAr ? 'مصر (جنيه مصري)' : 'Egypt (EGP)' },
-                        {
-                          value: 'SA',
-                          label: isAr ? 'السعودية (ريال سعودي)' : 'Saudi Arabia (SAR)',
-                        },
-                        {
-                          value: 'AE',
-                          label: isAr ? 'الإمارات (درهم إماراتي)' : 'UAE (AED)',
-                        },
                       ]}
                       triggerClassName="w-full h-10 text-xs"
                     />
@@ -2294,7 +2249,7 @@ export default function AdminOrders() {
                     <Input
                       value={manualForm.city}
                       onChange={(e) => setManualForm({ ...manualForm, city: e.target.value })}
-                      placeholder={isAr ? 'القاهرة / الرياض / دبي' : 'Cairo / Riyadh / Dubai'}
+                      placeholder={isAr ? 'القاهرة / الجيزة / الإسكندرية' : 'Cairo / Giza / Alexandria'}
                       className="bg-slate-950/80 border-white/15 text-white text-sm rounded-xl h-10"
                     />
                   </div>

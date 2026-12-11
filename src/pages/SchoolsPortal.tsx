@@ -321,7 +321,7 @@ export default function SchoolsPortal() {
 
   const buildWhatsappProposalUrl = (lead?: B2BLeadRecord | null) => {
     const storeConfig = getStoreConfig();
-    const digits = (storeConfig.whatsappPhone || '201000000000').replace(/\D/g, '');
+    const digits = storeConfig.whatsappPhone.replace(/\D/g, '');
 
     const activeLeadQty = lead ? lead.quantity : safeQuantity;
     const activeLeadCountry = lead ? lead.country : country;

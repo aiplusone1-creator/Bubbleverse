@@ -37,8 +37,8 @@ interface StudentRosterItem {
 }
 
 export default function AdminB2B() {
-  const [institutionName, setInstitutionName] = useState('مدرسة النخبة الدولية (الرياض)');
-  const [country, setCountry] = useState<'EG' | 'SA'>('SA');
+  const [institutionName, setInstitutionName] = useState('مدرسة تجريبية (القاهرة) — Demo');
+  const [country] = useState<'EG'>('EG'); // Egypt-only (EGP)
   const [selectedTheme, setSelectedTheme] = useState('space_adventure');
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -54,8 +54,8 @@ export default function AdminB2B() {
     { id: '8', name: 'نور العتيبي', gender: 'girl', grade: 'KG2 - د', photoStatus: 'ready', status: 'idle' },
   ]);
 
-  const unitPrice = country === 'EG' ? 120 : 35;
-  const currency = country === 'EG' ? 'ج.م' : 'ر.س';
+  const unitPrice = 120;
+  const currency = 'ج.م';
   const totalStudents = roster.length;
   const totalContract = totalStudents * unitPrice;
   const depositRequired = totalContract * 0.5;
@@ -134,7 +134,7 @@ export default function AdminB2B() {
               المؤسسة / المدرسة
             </div>
             <div className="text-sm font-bold text-white truncate">{institutionName}</div>
-            <div className="text-[11px] text-slate-500 mt-1">{country === 'EG' ? '🇪🇬 مصر' : '🇸🇦 السعودية'}</div>
+            <div className="text-[11px] text-slate-500 mt-1">{'🇪🇬 مصر — بيانات تجريبية Demo'}</div>
           </div>
 
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
@@ -165,7 +165,7 @@ export default function AdminB2B() {
             <div className="text-xl font-bold text-emerald-400">
               {depositRequired.toLocaleString()} {currency}
             </div>
-            <div className="text-[11px] text-emerald-300/80 mt-1">مدفوع ومؤكد ✅</div>
+            <div className="text-[11px] text-emerald-300/80 mt-1">قيمة تجريبية Demo — ليست مدفوعة</div>
           </div>
         </div>
 
@@ -190,11 +190,8 @@ export default function AdminB2B() {
               <label className="text-xs text-slate-400">الدولة والعملة</label>
               <LiquidSelect
                 value={country}
-                onChange={(val) => setCountry(val as 'EG' | 'SA')}
-                options={[
-                  { value: 'SA', label: '🇸🇦 السعودية (35 ر.س / طالب)' },
-                  { value: 'EG', label: '🇪🇬 مصر (120 ج.م / طالب)' },
-                ]}
+                onChange={() => undefined}
+                options={[{ value: 'EG', label: '🇪🇬 مصر (120 ج.م / طالب)' }]}
                 triggerClassName="h-10 text-xs"
               />
             </div>

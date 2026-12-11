@@ -794,8 +794,8 @@ export function AdminMerch() {
             </div>
             <p className="text-sm text-slate-300 max-w-2xl">
               {isAr
-                ? 'تحكّم في تشكيلة منتجات براند بابل فيرس والمخزون والأسعار بـ 3 عملات، واضبط قواعد هدية كورة Bub المجانية التي ترفع قيمة السلة وتُحدّث المتجر فورياً.'
-                : 'Manage Bubbleverse Kids Brand merch inventory across EGP, SAR & AED, and configure live Free Bub Plush Ball Gift-With-Purchase (GWP) rules.'}
+                ? 'تحكّم في تشكيلة منتجات براند بابل فيرس والمخزون والأسعار بالجنيه المصري فقط، واضبط قواعد هدية كورة Bub المجانية. أعداد المخزون تجريبية (Demo) حتى تُحدّث بالمخزون الحقيقي.'
+                : 'Manage Bubbleverse Kids Brand merch inventory in EGP (Egypt only), and configure live Free Bub Plush Ball Gift-With-Purchase (GWP) rules. Stock counts are seeded/demo until updated with real inventory.'}
             </p>
           </div>
 
@@ -1238,10 +1238,10 @@ export function AdminMerch() {
                           </p>
                         </div>
 
-                        {/* 3-Currency Price Matrix (EGP / SAR / AED) */}
+                        {/* EGP price (Egypt only) */}
                         <div
                           dir="ltr"
-                          className="glass-card-inner rounded-2xl p-3 grid grid-cols-3 gap-2 text-center font-numeric"
+                          className="glass-card-inner rounded-2xl p-3 grid grid-cols-1 gap-2 text-center font-numeric"
                         >
                           <div className="space-y-0.5">
                             <span className="block text-[10px] uppercase tracking-wide text-slate-400 font-semibold">
@@ -1257,34 +1257,8 @@ export function AdminMerch() {
                             )}
                           </div>
 
-                          <div className="space-y-0.5 border-x border-white/10 px-1">
-                            <span className="block text-[10px] uppercase tracking-wide text-slate-400 font-semibold">
-                              SAR
-                            </span>
-                            <span className="block text-sm font-extrabold text-white">
-                              {formatNumber(product.priceSar)}
-                            </span>
-                            {product.compareAtSar && product.compareAtSar > product.priceSar && (
-                              <span className="block text-[10px] text-slate-500 line-through">
-                                {formatNumber(product.compareAtSar)}
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="space-y-0.5">
-                            <span className="block text-[10px] uppercase tracking-wide text-slate-400 font-semibold">
-                              AED
-                            </span>
-                            <span className="block text-sm font-extrabold text-purple-300">
-                              {formatNumber(product.priceAed)}
-                            </span>
-                            {product.compareAtAed && product.compareAtAed > product.priceAed && (
-                              <span className="block text-[10px] text-slate-500 line-through">
-                                {formatNumber(product.compareAtAed)}
-                              </span>
-                            )}
-                          </div>
-                        </div>
+                          
+                                                  </div>
 
                         {/* Variants Summary */}
                         <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
@@ -1773,48 +1747,10 @@ export function AdminMerch() {
                     />
                   </div>
 
-                  <div className="space-y-1.5">
-                    <Label htmlFor="gwp-sub-sar" className="text-xs text-slate-200">
-                      {isAr ? 'الحد الأدنى (SAR)' : 'Min Subtotal SAR'}
-                    </Label>
-                    <Input
-                      id="gwp-sub-sar"
-                      type="number"
-                      min={0}
-                      dir="ltr"
-                      value={draftGwp.minSubtotalSar}
-                      onChange={(e) =>
-                        setDraftGwp((prev) => ({
-                          ...prev,
-                          minSubtotalSar: parseNonNegativeNumber(e.target.value, 0),
-                        }))
-                      }
-                      className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-white font-numeric text-sm text-left"
-                    />
-                  </div>
+                  
+                                  </div>
 
-                  <div className="space-y-1.5">
-                    <Label htmlFor="gwp-sub-aed" className="text-xs text-slate-200">
-                      {isAr ? 'الحد الأدنى (AED)' : 'Min Subtotal AED'}
-                    </Label>
-                    <Input
-                      id="gwp-sub-aed"
-                      type="number"
-                      min={0}
-                      dir="ltr"
-                      value={draftGwp.minSubtotalAed}
-                      onChange={(e) =>
-                        setDraftGwp((prev) => ({
-                          ...prev,
-                          minSubtotalAed: parseNonNegativeNumber(e.target.value, 0),
-                        }))
-                      }
-                      className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-purple-200 font-numeric text-sm text-left"
-                    />
-                  </div>
-                </div>
-
-                {/* Displayed Gift Retail Value (3 Currencies) */}
+                {/* Displayed Gift Retail Value (EGP) */}
                 <div className="glass-card-inner rounded-2xl p-4 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-slate-200">
@@ -1843,45 +1779,7 @@ export function AdminMerch() {
                         className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-cyan-200 font-numeric text-sm text-left"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="gwp-val-sar" className="text-xs text-slate-300">
-                        {isAr ? 'القيمة بالسعودية (SAR)' : 'Retail Value (SAR)'}
-                      </Label>
-                      <Input
-                        id="gwp-val-sar"
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={draftGwp.retailValueSar}
-                        onChange={(e) =>
-                          setDraftGwp((prev) => ({
-                            ...prev,
-                            retailValueSar: parseNonNegativeNumber(e.target.value, 0),
-                          }))
-                        }
-                        className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-white font-numeric text-sm text-left"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="gwp-val-aed" className="text-xs text-slate-300">
-                        {isAr ? 'القيمة بالإمارات (AED)' : 'Retail Value (AED)'}
-                      </Label>
-                      <Input
-                        id="gwp-val-aed"
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={draftGwp.retailValueAed}
-                        onChange={(e) =>
-                          setDraftGwp((prev) => ({
-                            ...prev,
-                            retailValueAed: parseNonNegativeNumber(e.target.value, 0),
-                          }))
-                        }
-                        className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-purple-200 font-numeric text-sm text-left"
-                      />
-                    </div>
-                  </div>
+                                                          </div>
                 </div>
 
                 {/* Save & Reset Bar */}
@@ -1930,8 +1828,8 @@ export function AdminMerch() {
                     </h3>
                     <p className="text-xs text-slate-400">
                       {isAr
-                        ? 'اختبر مخرجات محرك الأهلية الحقيقي على سلة افتراضية لمصر والسعودية والإمارات قبل حفظ التعديلات.'
-                        : 'Test real evaluateGwpEligibility() output across Egypt, Saudi Arabia & UAE before hitting Save.'}
+                        ? 'اختبر مخرجات محرك الأهلية الحقيقي على سلة افتراضية لمصر قبل حفظ التعديلات.'
+                        : 'Test real evaluateGwpEligibility() output for Egypt (EGP) before hitting Save.'}
                     </p>
                   </div>
                 </div>
@@ -1941,12 +1839,10 @@ export function AdminMerch() {
                   <Label className="text-xs font-semibold text-slate-200">
                     {isAr ? 'دولة العميل وعملة السلة' : 'Customer Country & Currency'}
                   </Label>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 gap-2">
                     {(
                       [
                         { code: 'EG', ar: 'مصر (EGP)', en: 'Egypt (EGP)' },
-                        { code: 'SA', ar: 'السعودية (SAR)', en: 'KSA (SAR)' },
-                        { code: 'AE', ar: 'الإمارات (AED)', en: 'UAE (AED)' },
                       ] as const
                     ).map((c) => {
                       const active = simCountry === c.code;
@@ -2020,7 +1916,7 @@ export function AdminMerch() {
                   <Label className="text-xs font-semibold text-slate-200">
                     {isAr ? 'نوع الكتاب التجريبي' : 'Sample Book Edition'}
                   </Label>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 gap-2">
                     {(Object.keys(SIM_BOOK_PRESETS) as SimBookPreset[]).map((key) => {
                       const preset = SIM_BOOK_PRESETS[key];
                       const active = simBookPreset === key;
@@ -2410,12 +2306,12 @@ export function AdminMerch() {
                   </div>
                 </div>
 
-                {/* 3-Currency Prices & Compare-At Prices */}
+                {/* EGP Prices & Compare-At Prices */}
                 <div className="glass-card-inner rounded-2xl p-4 space-y-3">
                   <h4 className="text-xs font-bold text-cyan-200">
                     {isAr
-                      ? 'التسعير بالـ 3 عملات والأسعار قبل الخصم (اختياري)'
-                      : '3-Currency Pricing & Compare-At Prices (Optional)'}
+                      ? 'التسعير بالجنيه المصري والأسعار قبل الخصم (اختياري)'
+                      : 'EGP Pricing & Compare-At Prices (Optional)'}
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="space-y-1.5">
@@ -2437,45 +2333,7 @@ export function AdminMerch() {
                         className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-cyan-200 font-numeric text-sm text-left"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="merch-price-sar" className="text-xs text-slate-200">
-                        {isAr ? 'السعر (SAR)' : 'Price SAR'}
-                      </Label>
-                      <Input
-                        id="merch-price-sar"
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={editing.priceSar}
-                        onChange={(e) =>
-                          setEditing({
-                            ...editing,
-                            priceSar: parseNonNegativeNumber(e.target.value, 0),
-                          })
-                        }
-                        className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-white font-numeric text-sm text-left"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="merch-price-aed" className="text-xs text-slate-200">
-                        {isAr ? 'السعر (AED)' : 'Price AED'}
-                      </Label>
-                      <Input
-                        id="merch-price-aed"
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={editing.priceAed}
-                        onChange={(e) =>
-                          setEditing({
-                            ...editing,
-                            priceAed: parseNonNegativeNumber(e.target.value, 0),
-                          })
-                        }
-                        className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-purple-200 font-numeric text-sm text-left"
-                      />
-                    </div>
-
+                                        
                     <div className="space-y-1.5">
                       <Label htmlFor="merch-cmp-egp" className="text-xs text-slate-400">
                         {isAr ? 'قبل الخصم (EGP)' : 'Compare-At EGP'}
@@ -2496,47 +2354,7 @@ export function AdminMerch() {
                         className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-slate-300 font-numeric text-xs text-left"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="merch-cmp-sar" className="text-xs text-slate-400">
-                        {isAr ? 'قبل الخصم (SAR)' : 'Compare-At SAR'}
-                      </Label>
-                      <Input
-                        id="merch-cmp-sar"
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={editing.compareAtSar ?? ''}
-                        onChange={(e) =>
-                          setEditing({
-                            ...editing,
-                            compareAtSar: parseOptionalNumber(e.target.value),
-                          })
-                        }
-                        placeholder="—"
-                        className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-slate-300 font-numeric text-xs text-left"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="merch-cmp-aed" className="text-xs text-slate-400">
-                        {isAr ? 'قبل الخصم (AED)' : 'Compare-At AED'}
-                      </Label>
-                      <Input
-                        id="merch-cmp-aed"
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={editing.compareAtAed ?? ''}
-                        onChange={(e) =>
-                          setEditing({
-                            ...editing,
-                            compareAtAed: parseOptionalNumber(e.target.value),
-                          })
-                        }
-                        placeholder="—"
-                        className="h-10 rounded-xl bg-slate-950/85 border-white/15 text-slate-300 font-numeric text-xs text-left"
-                      />
-                    </div>
-                  </div>
+                                                          </div>
                 </div>
 
                 {/* Stock Count & Feature Switches */}
@@ -2669,7 +2487,7 @@ export function AdminMerch() {
                             )}
                           </div>
                         </div>
-                        <div className="grid grid-cols-3 gap-2" dir="ltr">
+                        <div className="grid grid-cols-1 gap-2" dir="ltr">
                           <Input
                             type="number"
                             min={0}
@@ -2682,32 +2500,6 @@ export function AdminMerch() {
                             aria-label={`Variant ${idx + 1} EGP price`}
                             placeholder="EGP"
                             className="h-8 rounded-lg bg-slate-900/90 border-white/10 text-xs font-numeric text-cyan-200 text-left"
-                          />
-                          <Input
-                            type="number"
-                            min={0}
-                            value={variant.priceSar}
-                            onChange={(e) =>
-                              handleVariantChange(idx, {
-                                priceSar: parseNonNegativeNumber(e.target.value, 0),
-                              })
-                            }
-                            aria-label={`Variant ${idx + 1} SAR price`}
-                            placeholder="SAR"
-                            className="h-8 rounded-lg bg-slate-900/90 border-white/10 text-xs font-numeric text-white text-left"
-                          />
-                          <Input
-                            type="number"
-                            min={0}
-                            value={variant.priceAed}
-                            onChange={(e) =>
-                              handleVariantChange(idx, {
-                                priceAed: parseNonNegativeNumber(e.target.value, 0),
-                              })
-                            }
-                            aria-label={`Variant ${idx + 1} AED price`}
-                            placeholder="AED"
-                            className="h-8 rounded-lg bg-slate-900/90 border-white/10 text-xs font-numeric text-purple-200 text-left"
                           />
                         </div>
                       </div>
@@ -2848,8 +2640,8 @@ export function AdminMerch() {
               </DialogTitle>
               <DialogDescription className="text-xs text-slate-300 text-start pt-1">
                 {isAr
-                  ? 'ستعود القواعد إلى كورة باب ميني 12 سم (2 كتب أو 700 ج.م / 155 ر.س / 155 د.إ).'
-                  : 'Restores Mini 12cm Bub Plush Ball defaults (2 books OR 700 EGP / 155 SAR / 155 AED).'}
+                  ? 'ستعود القواعد إلى كورة باب ميني 12 سم (2 كتب أو 700 ج.م).'
+                  : 'Restores Mini 12cm Bub Plush Ball defaults (2 books OR 700 EGP).'}
               </DialogDescription>
             </DialogHeader>
             <div className="flex items-center justify-end gap-2.5 pt-3">

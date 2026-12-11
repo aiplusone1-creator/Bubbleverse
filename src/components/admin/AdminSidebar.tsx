@@ -137,7 +137,7 @@ export function AdminSidebar() {
         </div>
       </SidebarHeader>
 
-      <SidebarContent className="bg-transparent px-2 py-2">
+      <SidebarContent className="bg-transparent px-2 py-2 min-h-0 flex-1 overflow-y-auto pb-4">
         <SidebarGroup>
           <SidebarGroupLabel className="text-slate-400 text-xs font-semibold px-3 py-2">
             {isAr ? 'إدارة المتجر والعمليات' : 'Operations'}
@@ -205,7 +205,7 @@ export function AdminSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-white/10 p-4 bg-transparent space-y-3">
+      <SidebarFooter className="relative z-10 shrink-0 border-t border-white/10 p-4 bg-[#090e21] space-y-3">
         <div className="flex items-center gap-3">
           <div className="h-9 w-9 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shrink-0 shadow-md">
             <span className="text-white font-bold text-xs">
