@@ -377,7 +377,7 @@ export default function AdminExamples() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          onClick={() => deleteMutation.mutate(example.id)}
+                          onClick={() => { if (window.confirm('Delete this example permanently? / حذف هذا المثال نهائياً؟')) deleteMutation.mutate(example.id); }}
                           className="h-8 w-8 text-red-400 hover:text-red-300"
                         >
                           <Trash2 className="h-4 w-4" />

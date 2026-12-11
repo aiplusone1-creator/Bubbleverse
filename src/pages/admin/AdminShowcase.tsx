@@ -199,6 +199,7 @@ export default function AdminShowcase() {
   };
 
   const handleDeleteHeroBook = (index: number) => {
+    if (!window.confirm(isAr ? 'حذف هذا العنصر نهائياً؟' : 'Delete this item permanently?')) return;
     if (showcaseConfig.heroBooks.length <= 1) {
       toast.error(
         isAr
@@ -273,6 +274,7 @@ export default function AdminShowcase() {
   };
 
   const handleDeleteVariation = (cardIdx: number, varIdx: number) => {
+    if (!window.confirm(isAr ? 'حذف هذا العنصر نهائياً؟' : 'Delete this item permanently?')) return;
     const card = showcaseConfig.characterCards[cardIdx];
     if (!card || card.variations.length <= 1) return;
     updateConfig((prev) => ({
@@ -310,7 +312,7 @@ export default function AdminShowcase() {
       bookTitle: 'رحلة إلى الفضاء الخارجي',
       bookTitleAr: 'رحلة إلى الفضاء الخارجي',
       bookTitleEn: 'Space Explorer: Star Odyssey',
-      verified: true,
+      verified: false,
       avatarUrl: '',
     };
     updateConfig((prev) => ({
@@ -331,6 +333,7 @@ export default function AdminShowcase() {
   };
 
   const handleDeleteReview = (revIdx: number) => {
+    if (!window.confirm(isAr ? 'حذف هذا العنصر نهائياً؟' : 'Delete this item permanently?')) return;
     updateConfig((prev) => ({
       ...prev,
       reviews: prev.reviews.filter((_, i) => i !== revIdx),
@@ -1151,7 +1154,7 @@ export default function AdminShowcase() {
                     <p className="text-xs text-slate-300">
                       {isAr
                         ? 'أضف أو عدّل أو احذف آراء أولياء الأمور المعروضة في الصفحة الرئيسية باللغتين.'
-                        : 'Add, edit, or remove verified parent reviews displayed on the homepage in both Arabic and English.'}
+                        : 'Add, edit, or remove sample parent reviews displayed on the homepage. Seeded reviews are samples, not verified purchases.'}
                     </p>
                   </div>
                 </div>
@@ -1280,7 +1283,7 @@ export default function AdminShowcase() {
                             className="text-xs text-emerald-300 flex items-center gap-1 cursor-pointer"
                           >
                             <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                            <span>{isAr ? 'موثّق' : 'Verified'}</span>
+                            <span>{isAr ? 'عينة Sample' : 'Sample'}</span>
                           </Label>
                         </div>
 

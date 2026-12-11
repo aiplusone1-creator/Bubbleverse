@@ -176,15 +176,10 @@ function formatNumber(value: number): string {
   return value.toLocaleString('en-US');
 }
 
-function formatCurrency(amount: number, country: CurrencyCountry, isRTL: boolean): string {
+function formatCurrency(amount: number, _country: CurrencyCountry, isRTL: boolean): string {
+  void _country; // Egypt-only: always EGP
   const num = formatNumber(Math.round(amount));
-  if (country === 'EG') {
-    return isRTL ? `${num} ج.م` : `${num} EGP`;
-  }
-  if (country === 'AE') {
-    return isRTL ? `${num} د.إ` : `${num} AED`;
-  }
-  return isRTL ? `${num} ر.س` : `${num} SAR`;
+  return isRTL ? `${num} ج.م` : `${num} EGP`;
 }
 
 function toDayKey(date: Date): string {
@@ -213,26 +208,6 @@ const SALES_CURRENCIES: {
     stroke: '#34D399',
     gradientId: 'bvSalesEgpFill',
     activeClass: 'bg-emerald-500/25 text-emerald-200 border-emerald-400/45',
-  },
-  {
-    code: 'SAR',
-    dataKey: 'revenueSar',
-    country: 'SA',
-    labelAr: 'ر.س (SAR)',
-    labelEn: 'SAR',
-    stroke: '#A78BFA',
-    gradientId: 'bvSalesSarFill',
-    activeClass: 'bg-purple-500/25 text-purple-200 border-purple-400/45',
-  },
-  {
-    code: 'AED',
-    dataKey: 'revenueAed',
-    country: 'AE',
-    labelAr: 'د.إ (AED)',
-    labelEn: 'AED',
-    stroke: '#F472B6',
-    gradientId: 'bvSalesAedFill',
-    activeClass: 'bg-pink-500/25 text-pink-200 border-pink-400/45',
   },
 ];
 
@@ -271,30 +246,6 @@ function OrdersTrendTooltip({
         <span>{isRTL ? 'مبيعات مصر (EGP)' : 'Egypt Sales (EGP)'}</span>
         <span className="font-bold text-emerald-300 font-numeric">
           {formatCurrency(item.revenueEgp, 'EG', isRTL)}
-        </span>
-      </div>
-      <div
-        className={`flex items-center justify-between gap-4 ${
-          trendMode === 'sales' && salesCurrency === 'SAR'
-            ? 'text-white font-semibold'
-            : 'text-slate-300'
-        }`}
-      >
-        <span>{isRTL ? 'مبيعات السعودية (SAR)' : 'Saudi Sales (SAR)'}</span>
-        <span className="font-bold text-purple-300 font-numeric">
-          {formatCurrency(item.revenueSar, 'SA', isRTL)}
-        </span>
-      </div>
-      <div
-        className={`flex items-center justify-between gap-4 ${
-          trendMode === 'sales' && salesCurrency === 'AED'
-            ? 'text-white font-semibold'
-            : 'text-slate-300'
-        }`}
-      >
-        <span>{isRTL ? 'مبيعات الإمارات (AED)' : 'UAE Sales (AED)'}</span>
-        <span className="font-bold text-pink-300 font-numeric">
-          {formatCurrency(item.revenueAed, 'AE', isRTL)}
         </span>
       </div>
     </div>
@@ -562,8 +513,8 @@ export default function AdminOverview() {
       {
         title: isRTL ? 'إدارة كتالوج القصص' : 'Story Catalog',
         desc: isRTL
-          ? 'إضافة قصص جديدة، رفع الأغلفة، وتحديث أسعار مصر والسعودية والإمارات مباشرة.'
-          : 'Add new titles, upload covers, and update live EGP, SAR & AED pricing.',
+          ? 'إضافة قصص جديدة، رفع الأغلفة، وتحديث أسعار مصر بالجنيه المصري مباشرة.'
+          : 'Add new titles, upload covers, and update live EGP pricing.',
         to: '/admin/catalog',
         icon: BookOpen,
         iconColor: 'text-purple-300',
@@ -674,17 +625,13 @@ export default function AdminOverview() {
           <StatsCard
             title={isRTL ? 'الإيرادات النشطة' : 'Active Revenue'}
             value={formatCurrency(stats.revenueEgp, 'EG', isRTL)}
-            secondaryValue={
-              stats.revenueAed > 0
-                ? `· ${formatCurrency(stats.revenueSar, 'SA', isRTL)} · ${formatCurrency(stats.revenueAed, 'AE', isRTL)}`
-                : `· ${formatCurrency(stats.revenueSar, 'SA', isRTL)}`
-            }
+            secondaryValue={isRTL ? 'جنيه مصري فقط' : 'EGP only'}
             icon={TrendingUp}
             accent="emerald"
             description={
               isRTL
-                ? 'مجموع مبيعات مصر والسعودية والإمارات (بدون الملغي)'
-                : 'Combined Egypt, Saudi & UAE active sales'
+                ? 'مبيعات مصر بالجنيه المصري (بدون الملغي)'
+                : 'Egypt active sales in EGP'
             }
           />
 
@@ -1017,7 +964,7 @@ export default function AdminOverview() {
                   </button>
                 </div>
 
-                {/* 3-Button Currency Switcher (EGP / SAR / AED) */}
+                {/* Currency: EGP only */}
                 <div
                   role="group"
                   aria-label={isRTL ? 'عملة مخطط المبيعات' : 'Sales chart currency'}

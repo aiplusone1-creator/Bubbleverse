@@ -237,9 +237,18 @@ export default function GuestCheckoutModal() {
 
   const paymentHintDisplay = useMemo(() => {
     const eg = liveStoreConfig.egyptPaymentDetails;
+    const handles = [
+      eg.instapayUsername ? `InstaPay (${eg.instapayUsername})` : '',
+      eg.vodafoneCashNumber ? `Vodafone Cash (${eg.vodafoneCashNumber})` : '',
+    ].filter(Boolean);
+    if (handles.length === 0) {
+      return language === 'ar'
+        ? 'بيانات الدفع غير مُعدّة بعد (NOT CONFIGURED) — سيتم تأكيد طريقة دفع العربون معك قبل بدء التجهيز.'
+        : 'Payment details are NOT CONFIGURED yet — deposit payment will be confirmed with you before production starts.';
+    }
     return language === 'ar'
-      ? `مصر: إنستاباي (${eg.instapayUsername}) + فودافون كاش (${eg.vodafoneCashNumber}) — عربون ${depositPercent}% يحمي التجهيز والشحن المخصّص.`
-      : `Egypt: InstaPay (${eg.instapayUsername}) + Vodafone Cash (${eg.vodafoneCashNumber}) — ${depositPercent}% deposit secures custom production & shipping.`;
+      ? `مصر: ${handles.join(' + ')} — عربون ${depositPercent}% يحمي التجهيز والشحن المخصّص.`
+      : `Egypt: ${handles.join(' + ')} — ${depositPercent}% deposit secures custom production & shipping.`;
   }, [depositPercent, language, liveStoreConfig]);
 
   const handleApplyInlinePromo = () => {
@@ -472,10 +481,20 @@ export default function GuestCheckoutModal() {
       const countryNameAr = currencyMeta.countryAr;
       const countryNameEn = currencyMeta.countryEn;
 
+      const paymentHandles = [
+        storeConfig.egyptPaymentDetails.instapayUsername
+          ? `InstaPay (${storeConfig.egyptPaymentDetails.instapayUsername})`
+          : '',
+        storeConfig.egyptPaymentDetails.vodafoneCashNumber
+          ? `Vodafone Cash (${storeConfig.egyptPaymentDetails.vodafoneCashNumber})`
+          : '',
+      ].filter(Boolean);
       const paymentHint =
-        language === 'ar'
-          ? `إنستاباي (${storeConfig.egyptPaymentDetails.instapayUsername}) أو فودافون كاش (${storeConfig.egyptPaymentDetails.vodafoneCashNumber})`
-          : `InstaPay (${storeConfig.egyptPaymentDetails.instapayUsername}) or Vodafone Cash (${storeConfig.egyptPaymentDetails.vodafoneCashNumber})`;
+        paymentHandles.length > 0
+          ? paymentHandles.join(language === 'ar' ? ' أو ' : ' or ')
+          : language === 'ar'
+            ? 'بيانات الدفع غير مُعدّة بعد (NOT CONFIGURED)'
+            : 'Payment details NOT CONFIGURED yet';
 
       const giftLinesAr = isGiftOrder
         ? `*طلب هدية:* نعم${giftRecipientName.trim() ? ` (المُهدى إليه: ${giftRecipientName.trim()})` : ''}\n` +
@@ -552,7 +571,7 @@ export default function GuestCheckoutModal() {
             `Ready to transfer deposit via: ${paymentHint}.`;
 
       const waPhoneClean =
-        storeConfig.whatsappPhone.replace(/[^\d]/g, '') || '201000000000';
+        storeConfig.whatsappPhone.replace(/[^\d]/g, ''); // empty = NOT CONFIGURED, no fake number
       const waLink = `https://wa.me/${waPhoneClean}?text=${encodeURIComponent(rawWhatsappMessage)}`;
 
       setOrderReceipt({

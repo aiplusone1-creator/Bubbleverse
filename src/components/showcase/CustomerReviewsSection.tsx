@@ -212,10 +212,10 @@ export default function CustomerReviewsSection({
                   </div>
                 </div>
 
-                {/* Verified Footer */}
+                {/* Sample label — seeded reviews are not verified purchases */}
                 <div className="flex items-center gap-2 text-xs text-emerald-300 font-medium">
                   <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" aria-hidden="true" />
-                  <span>{isAr ? 'طلب موثّق ومستلم بنجاح' : 'Verified Order & Delivery'}</span>
+                  <span>{isAr ? 'مثال توضيحي — ليست عملية شراء موثّقة' : 'Sample review — not a verified purchase'}</span>
                 </div>
               </motion.article>
             );

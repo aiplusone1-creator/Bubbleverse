@@ -148,7 +148,7 @@ export interface ManualOrderInput {
 
 export interface UaePaymentDetails {
   applePayEnabled: boolean;
-  tabbyEnabled: boolean;
+  legacyBnplEnabled: boolean;
   bankIban: string;
 }
 
@@ -407,21 +407,26 @@ function dispatchStoreEvent(eventName: string): void {
   }
 }
 
+// Egypt-only store: legacy SA/UAE payment fields stay in the data model for
+// old backups but are always empty/off and never shown to customers or admin.
 const DEFAULT_UAE_PAYMENT_DETAILS: UaePaymentDetails = {
-  applePayEnabled: true,
-  tabbyEnabled: true,
-  bankIban: 'AE000000000000000000000',
+  applePayEnabled: false,
+  legacyBnplEnabled: false,
+  bankIban: '',
 };
 
+// Contact/payment handles start EMPTY (= NOT CONFIGURED). Never seed fake
+// numbers: checkout must say "not configured" until real ones are entered
+// in Store Settings.
 const DEFAULT_STORE_CONFIG: StoreConfigRecord = {
-  whatsappPhone: '201000000000',
+  whatsappPhone: '',
   egyptPaymentDetails: {
-    instapayUsername: 'bubbleverse@instapay',
-    vodafoneCashNumber: '01000000000',
+    instapayUsername: '',
+    vodafoneCashNumber: '',
   },
   saudiPaymentDetails: {
-    stcPayNumber: '0500000000',
-    madaIban: 'SA0000000000000000000000',
+    stcPayNumber: '',
+    madaIban: '',
   },
   uaePaymentDetails: { ...DEFAULT_UAE_PAYMENT_DETAILS },
   depositPercentage: 50,
@@ -429,6 +434,22 @@ const DEFAULT_STORE_CONFIG: StoreConfigRecord = {
   adminPasscode: 'admin123',
   updatedAt: Date.now(),
 };
+
+// Placeholder values shipped in earlier builds; treat as not configured.
+const LEGACY_PLACEHOLDERS = new Set([
+  '201000000000',
+  'bubbleverse@instapay',
+  '01000000000',
+  '0500000000',
+  'SA0000000000000000000000',
+  'AE000000000000000000000',
+]);
+
+function cleanHandle(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  return LEGACY_PLACEHOLDERS.has(trimmed) ? '' : trimmed;
+}
 
 const DEFAULT_PROMO_CODES: PromoCodeRecord[] = [
   {
@@ -624,18 +645,13 @@ export function getStoreConfig(): StoreConfigRecord {
     return {
       ...DEFAULT_STORE_CONFIG,
       ...parsed,
+      whatsappPhone: cleanHandle(parsed.whatsappPhone),
       egyptPaymentDetails: {
-        ...DEFAULT_STORE_CONFIG.egyptPaymentDetails,
-        ...(parsed.egyptPaymentDetails ?? {}),
+        instapayUsername: cleanHandle(parsed.egyptPaymentDetails?.instapayUsername),
+        vodafoneCashNumber: cleanHandle(parsed.egyptPaymentDetails?.vodafoneCashNumber),
       },
-      saudiPaymentDetails: {
-        ...DEFAULT_STORE_CONFIG.saudiPaymentDetails,
-        ...(parsed.saudiPaymentDetails ?? {}),
-      },
-      uaePaymentDetails: {
-        ...DEFAULT_UAE_PAYMENT_DETAILS,
-        ...(parsed.uaePaymentDetails ?? {}),
-      },
+      saudiPaymentDetails: { stcPayNumber: '', madaIban: '' },
+      uaePaymentDetails: { ...DEFAULT_UAE_PAYMENT_DETAILS },
     };
   } catch {
     return DEFAULT_STORE_CONFIG;
@@ -651,15 +667,8 @@ export function saveStoreConfig(updates: Partial<StoreConfigRecord>): StoreConfi
       ...current.egyptPaymentDetails,
       ...(updates.egyptPaymentDetails ?? {}),
     },
-    saudiPaymentDetails: {
-      ...current.saudiPaymentDetails,
-      ...(updates.saudiPaymentDetails ?? {}),
-    },
-    uaePaymentDetails: {
-      ...DEFAULT_UAE_PAYMENT_DETAILS,
-      ...(current.uaePaymentDetails ?? {}),
-      ...(updates.uaePaymentDetails ?? {}),
-    },
+    saudiPaymentDetails: { stcPayNumber: '', madaIban: '' },
+    uaePaymentDetails: { ...DEFAULT_UAE_PAYMENT_DETAILS },
     updatedAt: Date.now(),
   };
   try {

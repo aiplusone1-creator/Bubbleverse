@@ -284,10 +284,10 @@ const originalShowcaseConfig: HomepageShowcaseConfig = {
       badgeEn: 'Science & Discovery',
     },
   ],
-  reviewsTitleAr: 'تجارب أولياء الأمور الحقيقية وردود فعل أطفالهم',
-  reviewsTitleEn: 'What Happy Parents & Children Are Saying',
-  reviewsSubtitleAr: 'رسائل حقيقية ومشاركات مبهجة من عائلات Bubbleverse في مصر.',
-  reviewsSubtitleEn: 'Authentic messages and unboxing smiles from families across Egypt.',
+  reviewsTitleAr: 'أمثلة توضيحية لتجارب أولياء الأمور',
+  reviewsTitleEn: 'Sample Parent Experiences',
+  reviewsSubtitleAr: 'أمثلة توضيحية (Sample) لشكل تجربة Bubbleverse في مصر — ليست تقييمات شراء موثّقة.',
+  reviewsSubtitleEn: 'Illustrative sample reviews of the Bubbleverse experience in Egypt — not verified purchases.',
   reviews: [
     {
       id: 'rev-1',
@@ -307,7 +307,7 @@ const originalShowcaseConfig: HomepageShowcaseConfig = {
       bookTitle: 'رحلة إلى الفضاء الخارجي',
       bookTitleAr: 'رحلة إلى الفضاء الخارجي',
       bookTitleEn: 'Outer Space Voyage',
-      verified: true,
+      verified: false, // sample/seeded review — not a verified purchase
       avatarUrl: '/showcase/reviews/review-seif.jpg',
     },
     {
@@ -328,7 +328,7 @@ const originalShowcaseConfig: HomepageShowcaseConfig = {
       bookTitle: 'حكاية النجوم الدافئة قبل النوم',
       bookTitleAr: 'حكاية النجوم الدافئة قبل النوم',
       bookTitleEn: 'Gentle Bedtime Starlight',
-      verified: true,
+      verified: false, // sample/seeded review — not a verified purchase
       avatarUrl: '/catalog/bedtime-magic.jpg',
     },
   ],

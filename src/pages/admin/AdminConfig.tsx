@@ -19,7 +19,6 @@ import {
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Switch } from '@/components/ui/switch';
 import { useLanguage } from '@/hooks/useLanguage';
 import { toast } from 'sonner';
 import {
@@ -36,7 +35,6 @@ import {
   getMerchCatalog,
   getGwpConfig,
   type StoreConfigRecord,
-  type UaePaymentDetails,
 } from '@/lib/localStore';
 import { getShowcaseConfig } from '@/lib/showcaseConfig';
 
@@ -44,12 +42,6 @@ interface BackupFeedback {
   type: 'success' | 'error';
   message: string;
 }
-
-const DEFAULT_UAE_PAYMENT: UaePaymentDetails = {
-  applePayEnabled: true,
-  tabbyEnabled: true,
-  bankIban: 'AE000000000000000000000',
-};
 
 function readLocalSummary() {
   return {
@@ -129,11 +121,6 @@ export default function AdminConfig() {
   const [backupFeedback, setBackupFeedback] = useState<BackupFeedback | null>(null);
   const restoreInputRef = useRef<HTMLInputElement>(null);
 
-  const uaePayment: UaePaymentDetails = {
-    ...DEFAULT_UAE_PAYMENT,
-    ...(config.uaePaymentDetails ?? {}),
-  };
-
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanedPhone = config.whatsappPhone.trim();
@@ -147,11 +134,6 @@ export default function AdminConfig() {
     const updated = saveStoreConfig({
       ...config,
       whatsappPhone: cleanedPhone,
-      uaePaymentDetails: {
-        applePayEnabled: Boolean(uaePayment.applePayEnabled),
-        tabbyEnabled: Boolean(uaePayment.tabbyEnabled),
-        bankIban: uaePayment.bankIban.trim(),
-      },
       depositPercentage: clampedDeposit,
       freeShippingThreshold: clampedThreshold,
       adminPasscode: cleanedPasscode,
@@ -159,8 +141,8 @@ export default function AdminConfig() {
     setConfig(updated);
     toast.success(
       isRTL
-        ? 'تم حفظ إعدادات المتجر بنجاح! تم تحديث روابط واتساب وبيانات الدفع لمصر والسعودية والإمارات فوراً.'
-        : 'Store settings saved! Live checkout & payment details updated for EG, SA & UAE.'
+        ? 'تم حفظ إعدادات المتجر بنجاح! تم تحديث روابط واتساب وبيانات الدفع داخل مصر فوراً.'
+        : 'Store settings saved! Live checkout & Egypt payment details updated.'
     );
   };
 
@@ -199,6 +181,15 @@ export default function AdminConfig() {
         return;
       }
 
+      if (
+        !window.confirm(
+          isRTL
+            ? 'استعادة النسخة الاحتياطية ستستبدل البيانات المحلية الحالية. متابعة؟'
+            : 'Restoring this backup will replace current local data. Continue?'
+        )
+      ) {
+        return;
+      }
       const ok = importAllStoreData(content);
       if (ok) {
         setConfig(getStoreConfig());
@@ -234,6 +225,10 @@ export default function AdminConfig() {
   };
 
   const formatNum = (val: number) => val.toLocaleString('en-US');
+  const notConfigured = isRTL ? 'غير مُعدّ بعد — NOT CONFIGURED' : 'NOT CONFIGURED';
+  const whatsappConfigured = config.whatsappPhone.trim().length > 0;
+  const instapayConfigured = config.egyptPaymentDetails.instapayUsername.trim().length > 0;
+  const vodafoneConfigured = config.egyptPaymentDetails.vodafoneCashNumber.trim().length > 0;
 
   return (
     <AdminLayout>
@@ -250,8 +245,8 @@ export default function AdminConfig() {
           </h1>
           <p className="text-sm text-slate-400">
             {isRTL
-              ? 'إدارة رقم واتساب الطلبات، سياسة العربون والشحن، حسابات الدفع لمصر والسعودية والإمارات، رمز الدخول والنسخ الاحتياطي الكامل v2.2.'
-              : 'Manage your WhatsApp order number, deposit & shipping policies, Egypt, Saudi & UAE payment details, admin passcode, and full local backups (v2.2).'}
+              ? 'إدارة رقم واتساب الطلبات، سياسة العربون والشحن، حسابات الدفع داخل مصر (جنيه مصري فقط)، رمز الدخول والنسخ الاحتياطي الكامل v2.2.'
+              : 'Manage your WhatsApp order number, deposit & shipping policies, Egypt-only (EGP) payment details, admin passcode, and full local backups (v2.2).'}
           </p>
         </div>
 
@@ -290,9 +285,12 @@ export default function AdminConfig() {
                   dir="ltr"
                   value={config.whatsappPhone}
                   onChange={(e) => setConfig({ ...config, whatsappPhone: e.target.value })}
-                  placeholder="201000000000"
+                  placeholder={isRTL ? 'غير مُعدّ بعد' : 'NOT CONFIGURED' }
                   className="bg-slate-950/75 border-white/15 focus-visible:border-cyan-400/60 text-white font-numeric rounded-xl h-11"
                 />
+                {!whatsappConfigured && (
+                  <p className="text-[11px] font-semibold text-amber-300">{notConfigured}</p>
+                )}
               </div>
 
               <div className="space-y-1.5">
@@ -361,13 +359,13 @@ export default function AdminConfig() {
                 </h2>
                 <p className="text-xs text-slate-400">
                   {isRTL
-                    ? 'تظهر للعملاء تلقائياً حسب الدولة المختارة عند إتمام الطلب.'
-                    : 'Displayed to customers automatically based on their selected country at checkout.'}
+                    ? 'تظهر للعملاء عند إتمام الطلب داخل مصر فقط (جنيه مصري). الحقول الفارغة تعني غير مُعدّة بعد ولا تُعرض كبيانات حقيقية.'
+                    : 'Shown at checkout for Egypt only (EGP). Empty fields are NOT CONFIGURED and are never presented as live details.'}
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Egypt */}
               <div className="glass-card-inner rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div className="flex items-center justify-between">
@@ -399,8 +397,12 @@ export default function AdminConfig() {
                         },
                       })
                     }
+                    placeholder={notConfigured}
                     className="bg-slate-950/80 border-white/15 focus-visible:border-cyan-400/60 text-white text-sm rounded-xl h-10"
                   />
+                  {!instapayConfigured && (
+                    <p className="text-[11px] font-semibold text-amber-300">{notConfigured}</p>
+                  )}
                 </div>
 
                 <div className="space-y-1.5">
@@ -423,155 +425,15 @@ export default function AdminConfig() {
                         },
                       })
                     }
+                    placeholder={notConfigured}
                     className="bg-slate-950/80 border-white/15 focus-visible:border-cyan-400/60 text-white text-sm font-numeric rounded-xl h-10"
                   />
+                  {!vodafoneConfigured && (
+                    <p className="text-[11px] font-semibold text-amber-300">{notConfigured}</p>
+                  )}
                 </div>
               </div>
 
-              {/* Saudi Arabia */}
-              <div className="glass-card-inner rounded-2xl p-4 sm:p-5 space-y-3.5">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-purple-300">
-                    {isRTL ? 'السعودية (الريال السعودي)' : 'Saudi Arabia (SAR)'}
-                  </h3>
-                  <span className="text-[11px] font-semibold font-numeric px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-200 border border-purple-400/30">
-                    {isRTL ? 'ر.س' : 'SAR'}
-                  </span>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="sa-stcpay"
-                    className="text-xs font-medium text-slate-300 block"
-                  >
-                    {isRTL ? 'رقم إس تي سي باي' : 'STC Pay Number'}
-                  </label>
-                  <Input
-                    id="sa-stcpay"
-                    dir="ltr"
-                    value={config.saudiPaymentDetails.stcPayNumber}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        saudiPaymentDetails: {
-                          ...config.saudiPaymentDetails,
-                          stcPayNumber: e.target.value,
-                        },
-                      })
-                    }
-                    className="bg-slate-950/80 border-white/15 focus-visible:border-purple-400/60 text-white text-sm font-numeric rounded-xl h-10"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="sa-iban"
-                    className="text-xs font-medium text-slate-300 block"
-                  >
-                    {isRTL ? 'رقم الآيبان البنكي / مدى' : 'Mada / Bank IBAN'}
-                  </label>
-                  <Input
-                    id="sa-iban"
-                    dir="ltr"
-                    value={config.saudiPaymentDetails.madaIban}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        saudiPaymentDetails: {
-                          ...config.saudiPaymentDetails,
-                          madaIban: e.target.value,
-                        },
-                      })
-                    }
-                    className="bg-slate-950/80 border-white/15 focus-visible:border-purple-400/60 text-white text-sm font-numeric rounded-xl h-10"
-                  />
-                </div>
-              </div>
-
-              {/* UAE */}
-              <div className="glass-card-inner rounded-2xl p-4 sm:p-5 space-y-3.5 border-pink-400/20">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-pink-300">
-                    {isRTL ? 'الإمارات (الدرهم الإماراتي)' : 'UAE (AED)'}
-                  </h3>
-                  <span className="text-[11px] font-semibold font-numeric px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-200 border border-pink-400/30">
-                    {isRTL ? 'د.إ' : 'AED'}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 py-1">
-                  <label
-                    htmlFor="ae-apple-pay"
-                    className="text-xs font-medium text-slate-200 cursor-pointer"
-                  >
-                    {isRTL ? 'تفعيل Apple Pay' : 'Apple Pay Enabled'}
-                  </label>
-                  <Switch
-                    id="ae-apple-pay"
-                    dir="ltr"
-                    checked={uaePayment.applePayEnabled}
-                    onCheckedChange={(checked) =>
-                      setConfig({
-                        ...config,
-                        uaePaymentDetails: {
-                          ...uaePayment,
-                          applePayEnabled: checked,
-                        },
-                      })
-                    }
-                    className="data-[state=checked]:bg-pink-500 data-[state=unchecked]:bg-slate-700"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between gap-3 py-1">
-                  <label
-                    htmlFor="ae-tabby"
-                    className="text-xs font-medium text-slate-200 cursor-pointer"
-                  >
-                    {isRTL ? 'تفعيل Tabby / Tamara (تقسيط)' : 'Tabby / Tamara BNPL'}
-                  </label>
-                  <Switch
-                    id="ae-tabby"
-                    dir="ltr"
-                    checked={uaePayment.tabbyEnabled}
-                    onCheckedChange={(checked) =>
-                      setConfig({
-                        ...config,
-                        uaePaymentDetails: {
-                          ...uaePayment,
-                          tabbyEnabled: checked,
-                        },
-                      })
-                    }
-                    className="data-[state=checked]:bg-pink-500 data-[state=unchecked]:bg-slate-700"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="ae-iban"
-                    className="text-xs font-medium text-slate-300 block"
-                  >
-                    {isRTL ? 'رقم الآيبان البنكي الإماراتي' : 'UAE Bank IBAN'}
-                  </label>
-                  <Input
-                    id="ae-iban"
-                    dir="ltr"
-                    value={uaePayment.bankIban}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        uaePaymentDetails: {
-                          ...uaePayment,
-                          bankIban: e.target.value,
-                        },
-                      })
-                    }
-                    placeholder="AE000000000000000000000"
-                    className="bg-slate-950/80 border-white/15 focus-visible:border-pink-400/60 text-white text-sm font-numeric rounded-xl h-10"
-                  />
-                </div>
-              </div>
             </div>
           </section>
 

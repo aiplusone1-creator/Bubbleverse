@@ -148,10 +148,8 @@ function formatNumber(value: number): string {
 function formatMoney(amount: number, currency: string, isAr: boolean): string {
   const num = formatNumber(Math.round(amount));
   const code = currency.toUpperCase();
-  if (code === 'EGP') return isAr ? `${num} ج.م` : `${num} EGP`;
-  if (code === 'SAR') return isAr ? `${num} ر.س` : `${num} SAR`;
-  if (code === 'AED') return isAr ? `${num} د.إ` : `${num} AED`;
-  return `${num} ${code}`;
+  void code; // Egypt-only: always EGP
+  return isAr ? `${num} ج.م` : `${num} EGP`;
 }
 
 function formatDate(timestamp: number, isAr: boolean): string {
@@ -305,8 +303,6 @@ export function AdminGrowth() {
     const aovByCurrency: string[] = [];
     const currencyGroups: { country: CurrencyCountry; code: string }[] = [
       { country: 'EG', code: 'EGP' },
-      { country: 'SA', code: 'SAR' },
-      { country: 'AE', code: 'AED' },
     ];
     for (const group of currencyGroups) {
       const groupOrders = validOrders.filter((o) => o.country === group.country);
@@ -390,6 +386,13 @@ export function AdminGrowth() {
   };
 
   const handleDeletePromo = (promo: PromoCodeRecord) => {
+    if (
+      !window.confirm(
+        isAr ? `حذف كود الخصم ${promo.code} نهائياً؟` : `Delete promo code ${promo.code} permanently?`
+      )
+    ) {
+      return;
+    }
     const removed = deletePromoCode(promo.id);
     if (!removed) return;
     setPromos(getPromoCodes());
@@ -728,8 +731,8 @@ export function AdminGrowth() {
                     </h2>
                     <p className="text-xs text-slate-400">
                       {isAr
-                        ? 'يُفعّل فوراً في سلة التسوق والدفع السريع لمصر والسعودية والإمارات.'
-                        : 'Works immediately in Cart & Guest Checkout across Egypt, Saudi Arabia & UAE.'}
+                        ? 'يُفعّل فوراً في سلة التسوق والدفع السريع داخل مصر (جنيه مصري فقط).'
+                        : 'Works immediately in Cart & Guest Checkout in Egypt (EGP only).'}
                     </p>
                   </div>
                 </div>
@@ -862,6 +865,14 @@ export function AdminGrowth() {
                             >
                               -{promo.discountPercent}%
                             </Badge>
+                            {promo.id.startsWith('promo_') && (
+                              <Badge
+                                variant="outline"
+                                className="bg-amber-500/10 text-amber-300 border-amber-400/30 text-[11px]"
+                              >
+                                {isAr ? 'تجريبي Demo' : 'Seeded / Demo'}
+                              </Badge>
+                            )}
                             <Badge
                               variant="outline"
                               className={

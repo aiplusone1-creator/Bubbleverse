@@ -262,7 +262,6 @@ export default function AdminIntegrations() {
     const aiReady = Boolean(config.ai.apiKey.trim());
     const paymentsReady = Boolean(
       config.payments.paymob.apiKey.trim() ||
-        config.payments.tap.secretKey.trim() ||
         config.payments.stripe.secretKey.trim()
     );
     const messagingReady = Boolean(
@@ -274,7 +273,7 @@ export default function AdminIntegrations() {
         config.analytics.ga4MeasurementId.trim()
     );
     const shippingReady = Boolean(
-      config.shipping.bosta.apiKey.trim() || config.shipping.aramex.apiKey.trim()
+      config.shipping.bosta.apiKey.trim()
     );
     return {
       ai: aiReady,
@@ -325,9 +324,6 @@ export default function AdminIntegrations() {
       `PAYMOB_IFRAME_ID=${config.payments.paymob.iframeId.trim() || '<PAYMOB_IFRAME_ID>'}`,
       'PAYMOB_API_KEY=<PASTE_PAYMOB_SECRET_KEY_HERE>',
       '',
-      `TAP_MODE=${config.payments.tap.mode}`,
-      `TAP_PUBLISHABLE_KEY=${config.payments.tap.publishableKey.trim() || '<TAP_PUBLISHABLE_KEY>'}`,
-      'TAP_SECRET_KEY=<PASTE_TAP_SECRET_KEY_HERE>',
       '',
       `STRIPE_MODE=${config.payments.stripe.mode}`,
       `STRIPE_PUBLISHABLE_KEY=${config.payments.stripe.publishableKey.trim() || '<STRIPE_PUBLISHABLE_KEY>'}`,
@@ -346,8 +342,6 @@ export default function AdminIntegrations() {
       '',
       '# 5) Shipping & Couriers',
       'BOSTA_API_KEY=<PASTE_BOSTA_API_KEY_HERE>',
-      `ARAMEX_ACCOUNT_NUMBER=${config.shipping.aramex.accountNumber.trim() || '<ARAMEX_ACCOUNT_NUMBER>'}`,
-      'ARAMEX_API_KEY=<PASTE_ARAMEX_API_KEY_HERE>',
     ];
     return lines.join('\n');
   };
@@ -517,7 +511,7 @@ export default function AdminIntegrations() {
     );
   };
 
-  const handleTestPaymentFormat = (gateway: 'paymob' | 'tap' | 'stripe') => {
+  const handleTestPaymentFormat = (gateway: 'paymob' | 'stripe') => {
     if (gateway === 'paymob') {
       const p = config.payments.paymob;
       if (!p.apiKey.trim() || !p.integrationId.trim() || !p.iframeId.trim()) {
@@ -541,7 +535,7 @@ export default function AdminIntegrations() {
     }
 
     const gw = config.payments[gateway];
-    const label = gateway === 'tap' ? 'Tap' : 'Stripe';
+    const label = 'Stripe';
     if (!gw.publishableKey.trim() || !gw.secretKey.trim()) {
       setCheck(
         gateway,
@@ -720,39 +714,20 @@ export default function AdminIntegrations() {
     );
   };
 
-  const handleTestShippingFormat = (courier: 'bosta' | 'aramex') => {
-    if (courier === 'bosta') {
-      if (!config.shipping.bosta.apiKey.trim() || config.shipping.bosta.apiKey.trim().length < 10) {
-        setCheck(
-          'bosta',
-          false,
-          isAr ? 'أدخل مفتاح API صالح لشركة بوسطة.' : 'Enter a valid Bosta API key.'
-        );
-        return;
-      }
+  const handleTestShippingFormat = (courier: 'bosta') => {
+    void courier;
+    if (!config.shipping.bosta.apiKey.trim() || config.shipping.bosta.apiKey.trim().length < 10) {
       setCheck(
         'bosta',
-        true,
-        isAr ? 'صيغة مفتاح بوسطة صالحة وجاهزة للربط.' : 'Bosta API key format verified.'
-      );
-      return;
-    }
-
-    const arx = config.shipping.aramex;
-    if (!arx.apiKey.trim() || !arx.accountNumber.trim()) {
-      setCheck(
-        'aramex',
         false,
-        isAr
-          ? 'أدخل رقم الحساب ومفتاح API لأرامكس / سمسا.'
-          : 'Enter both Account Number and API Key for Aramex / SMSA.'
+        isAr ? 'أدخل مفتاح API صالح لشركة بوسطة.' : 'Enter a valid Bosta API key.'
       );
       return;
     }
     setCheck(
-      'aramex',
+      'bosta',
       true,
-      isAr ? 'صيغة بيانات أرامكس / سمسا صالحة.' : 'Aramex / SMSA credentials format verified.'
+      isAr ? 'صيغة مفتاح بوسطة صالحة وجاهزة للربط.' : 'Bosta API key format verified.'
     );
   };
 
@@ -842,7 +817,7 @@ export default function AdminIntegrations() {
             </div>
             <p className="text-sm text-slate-300 max-w-2xl">
               {isAr
-                ? 'اربط محركات توليد القصص والصور، بوابات الدفع في مصر والسعودية، واتساب السحابي، الأتمتة، وبيكسلات الإعلانات من مكان واحد.'
+                ? 'اربط محركات توليد القصص والصور، بوابات الدفع داخل مصر، واتساب السحابي، الأتمتة، وبيكسلات الإعلانات من مكان واحد.'
                 : 'Configure AI story & image engines, regional payment gateways, WhatsApp Cloud & webhooks, ad pixels, and shipping couriers in one place.'}
             </p>
           </div>
@@ -890,13 +865,13 @@ export default function AdminIntegrations() {
             <div className="space-y-1 text-xs sm:text-sm">
               <h2 className="font-bold text-amber-200">
                 {isAr
-                  ? 'ملاحظة أمنية حول التخزين المحلي للنسخة التجريبية'
-                  : 'Security Notice — Local MVP Staging vs Production Secrets'}
+                  ? 'تحذير: وضع تجريبي (Trial) — غير آمن للإنتاج'
+                  : 'WARNING: Trial mode — NOT production-safe'}
               </h2>
               <p className="text-slate-300 leading-relaxed">
                 {isAr
-                  ? 'المفاتيح المحفوظة هنا تُخزّن داخل هذا المتصفح فقط لتسهيل إعداد وتجربة الاستوديو. قبل تفعيل الدفع المباشر أو التشغيل الفعلي، انقل جميع المفاتيح السرية إلى متغيرات البيئة على الخادم باستخدام زر نسخ قالب البيئة بالأعلى.'
-                  : 'Values entered here are stored locally in this browser for MVP studio staging and testing. Before enabling live payment collection or production AI billing, deploy secret keys strictly as server-side environment variables or Supabase Edge Function secrets using the Copy .env Template button above.'}
+                  ? 'هذه الحقول للتجربة فقط: القيم المحفوظة هنا تُخزّن داخل هذا المتصفح وليست آمنة للإنتاج. لا تُدخل مفاتيح إنتاج حقيقية هنا؛ قبل التشغيل الفعلي انقل جميع المفاتيح السرية إلى متغيرات البيئة على الخادم (أسماء المتغيرات في قالب .env بالأعلى).'
+                  : 'Trial only: values entered here are stored in this browser and are NOT production-safe. Do not enter real production secrets here; before go-live, move every secret to server-side environment variables / Supabase Edge Function secrets (variable names are in the .env template above).'}
               </p>
             </div>
           </div>
@@ -1289,117 +1264,6 @@ export default function AdminIntegrations() {
               </Button>
             </div>
 
-            {/* Tap Payments Saudi */}
-            <div className="glass-card p-5 flex flex-col justify-between space-y-5">
-              <div className="space-y-4">
-                <div className="flex items-start justify-between gap-2 pb-3 border-b border-white/10">
-                  <div>
-                    <h2 className="text-base font-bold font-editorial text-white">
-                      {isAr ? 'تاب للمدفوعات (السعودية)' : 'Tap Payments (Saudi / GCC)'}
-                    </h2>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      {isAr ? 'مدى وآبل باي وإس تي سي باي والبطاقات' : 'Mada, Apple Pay, STC Pay & cards'}
-                    </p>
-                  </div>
-                  <Switch
-                    aria-label={isAr ? 'تفعيل تاب للمدفوعات' : 'Enable Tap Payments'}
-                    checked={config.payments.tap.enabled}
-                    onCheckedChange={(checked) =>
-                      updateConfig((prev) => ({
-                        ...prev,
-                        payments: {
-                          ...prev.payments,
-                          tap: { ...prev.payments.tap, enabled: checked },
-                        },
-                      }))
-                    }
-                  />
-                </div>
-
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <StatusPill
-                    enabled={config.payments.tap.enabled}
-                    configured={Boolean(
-                      config.payments.tap.publishableKey.trim() &&
-                        config.payments.tap.secretKey.trim()
-                    )}
-                    mode={config.payments.tap.mode}
-                    isAr={isAr}
-                  />
-                  <GatewayModeToggle
-                    mode={config.payments.tap.mode}
-                    onChange={(mode) =>
-                      updateConfig((prev) => ({
-                        ...prev,
-                        payments: {
-                          ...prev.payments,
-                          tap: { ...prev.payments.tap, mode },
-                        },
-                      }))
-                    }
-                    isAr={isAr}
-                  />
-                </div>
-
-                <div className="space-y-3">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="tap-pub" className="text-xs text-slate-300">
-                      {isAr ? 'المفتاح العام' : 'Publishable Key'}
-                    </Label>
-                    <Input
-                      id="tap-pub"
-                      dir="ltr"
-                      value={config.payments.tap.publishableKey}
-                      onChange={(e) =>
-                        updateConfig((prev) => ({
-                          ...prev,
-                          payments: {
-                            ...prev.payments,
-                            tap: { ...prev.payments.tap, publishableKey: e.target.value },
-                          },
-                        }))
-                      }
-                      placeholder="pk_test_..."
-                      className="h-11 bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric text-left"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="tap-secret" className="text-xs text-slate-300">
-                      {isAr ? 'المفتاح السري' : 'Secret Key'}
-                    </Label>
-                    <MaskedSecretInput
-                      id="tap-secret"
-                      value={config.payments.tap.secretKey}
-                      onChange={(val) =>
-                        updateConfig((prev) => ({
-                          ...prev,
-                          payments: {
-                            ...prev.payments,
-                            tap: { ...prev.payments.tap, secretKey: val },
-                          },
-                        }))
-                      }
-                      placeholder="sk_test_..."
-                      showLabel={showSecretLabel}
-                      hideLabel={hideSecretLabel}
-                    />
-                  </div>
-                </div>
-
-                {renderCheckBanner('tap')}
-              </div>
-
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => handleTestPaymentFormat('tap')}
-                className="w-full h-10 rounded-full border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 gap-2"
-              >
-                <Radio className="w-4 h-4 text-cyan-300" />
-                <span>{isAr ? 'فحص صيغة تاب' : 'Verify Tap Format'}</span>
-              </Button>
-            </div>
-
             {/* Stripe Global */}
             <div className="glass-card p-5 flex flex-col justify-between space-y-5">
               <div className="space-y-4">
@@ -1409,7 +1273,7 @@ export default function AdminIntegrations() {
                       {isAr ? 'سترايب (دولي)' : 'Stripe (International)'}
                     </h2>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      {isAr ? 'البطاقات العالمية والدفع بالعملات الأجنبية' : 'Global cards, Apple Pay & multi-currency'}
+                      {isAr ? 'بطاقات دولية (غير مفعّلة افتراضياً)' : 'International cards (off by default)'}
                     </p>
                   </div>
                   <Switch
@@ -1947,105 +1811,6 @@ export default function AdminIntegrations() {
               </Button>
             </div>
 
-            {/* Aramex / SMSA Saudi */}
-            <div className="glass-card p-6 space-y-5">
-              <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/10">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center shrink-0">
-                    <Truck className="w-5 h-5 text-purple-300" />
-                  </div>
-                  <div>
-                    <h2 className="text-base font-bold font-editorial text-white">
-                      {isAr ? 'أرامكس / سمسا (السعودية والخليج)' : 'Aramex / SMSA (Saudi & GCC)'}
-                    </h2>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      {isAr
-                        ? 'شحن سريع وموثوق للكتب المطبوعة في الرياض وجدة وكافة مدن المملكة'
-                        : 'Fast door-to-door book delivery across Riyadh, Jeddah, and GCC'}
-                    </p>
-                  </div>
-                </div>
-                <Switch
-                  aria-label={isAr ? 'تفعيل أرامكس' : 'Enable Aramex'}
-                  checked={config.shipping.aramex.enabled}
-                  onCheckedChange={(checked) =>
-                    updateConfig((prev) => ({
-                      ...prev,
-                      shipping: {
-                        ...prev.shipping,
-                        aramex: { ...prev.shipping.aramex, enabled: checked },
-                      },
-                    }))
-                  }
-                />
-              </div>
-
-              <StatusPill
-                enabled={config.shipping.aramex.enabled}
-                configured={Boolean(
-                  config.shipping.aramex.apiKey.trim() &&
-                    config.shipping.aramex.accountNumber.trim()
-                )}
-                isAr={isAr}
-              />
-
-              <div className="space-y-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="aramex-account" className="text-xs text-slate-300">
-                    {isAr ? 'رقم الحساب' : 'Account Number'}
-                  </Label>
-                  <Input
-                    id="aramex-account"
-                    dir="ltr"
-                    value={config.shipping.aramex.accountNumber}
-                    onChange={(e) =>
-                      updateConfig((prev) => ({
-                        ...prev,
-                        shipping: {
-                          ...prev.shipping,
-                          aramex: { ...prev.shipping.aramex, accountNumber: e.target.value },
-                        },
-                      }))
-                    }
-                    placeholder="20016..."
-                    className="h-11 bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric text-left"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="aramex-key" className="text-xs text-slate-300">
-                    {isAr ? 'المفتاح السري للربط' : 'API Key / Passkey'}
-                  </Label>
-                  <MaskedSecretInput
-                    id="aramex-key"
-                    value={config.shipping.aramex.apiKey}
-                    onChange={(val) =>
-                      updateConfig((prev) => ({
-                        ...prev,
-                        shipping: {
-                          ...prev.shipping,
-                          aramex: { ...prev.shipping.aramex, apiKey: val },
-                        },
-                      }))
-                    }
-                    placeholder="arx_..."
-                    showLabel={showSecretLabel}
-                    hideLabel={hideSecretLabel}
-                  />
-                </div>
-              </div>
-
-              {renderCheckBanner('aramex')}
-
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => handleTestShippingFormat('aramex')}
-                className="w-full h-10 rounded-full border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 gap-2"
-              >
-                <Radio className="w-4 h-4 text-purple-300" />
-                <span>{isAr ? 'فحص صيغة أرامكس / سمسا' : 'Verify Aramex / SMSA Format'}</span>
-              </Button>
-            </div>
           </div>
         )}
       </div>

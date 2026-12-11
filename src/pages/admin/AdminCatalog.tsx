@@ -386,8 +386,6 @@ export default function AdminCatalog() {
   };
 
   const egpLabel = isAr ? 'ج.م' : 'EGP';
-  const sarLabel = isAr ? 'ر.س' : 'SAR';
-  const aedLabel = isAr ? 'د.إ' : 'AED';
 
   return (
     <AdminLayout>
@@ -625,7 +623,7 @@ export default function AdminCatalog() {
                       </div>
                     )}
 
-                    {/* Clean EGP / SAR / AED Pricing Matrix */}
+                    {/* EGP pricing (Egypt only) */}
                     <div className="glass-card-inner p-3 grid grid-cols-3 gap-2 text-center font-numeric">
                       <div className="space-y-0.5">
                         <span className="block text-[11px] text-slate-400 font-medium">
@@ -633,12 +631,6 @@ export default function AdminCatalog() {
                         </span>
                         <span className="block text-sm font-extrabold text-cyan-300">
                           {story.pricePdfEgp} <span className="text-[10px] font-semibold">{egpLabel}</span>
-                        </span>
-                        <span className="block text-[11px] text-slate-400">
-                          {story.pricePdfSar} {sarLabel}
-                        </span>
-                        <span className="block text-[11px] text-pink-300/85">
-                          {story.pricePdfAed ?? deriveAedFromSar(story.pricePdfSar)} {aedLabel}
                         </span>
                       </div>
 
@@ -649,12 +641,6 @@ export default function AdminCatalog() {
                         <span className="block text-sm font-extrabold text-white">
                           {story.priceEgp15Pages} <span className="text-[10px] font-semibold">{egpLabel}</span>
                         </span>
-                        <span className="block text-[11px] text-slate-400">
-                          {story.priceSar15Pages} {sarLabel}
-                        </span>
-                        <span className="block text-[11px] text-pink-300/85">
-                          {story.priceAed15Pages ?? deriveAedFromSar(story.priceSar15Pages)} {aedLabel}
-                        </span>
                       </div>
 
                       <div className="space-y-0.5">
@@ -663,12 +649,6 @@ export default function AdminCatalog() {
                         </span>
                         <span className="block text-sm font-extrabold text-purple-300">
                           {story.priceEgp25Pages} <span className="text-[10px] font-semibold">{egpLabel}</span>
-                        </span>
-                        <span className="block text-[11px] text-slate-400">
-                          {story.priceSar25Pages} {sarLabel}
-                        </span>
-                        <span className="block text-[11px] text-pink-300/85">
-                          {story.priceAed25Pages ?? deriveAedFromSar(story.priceSar25Pages)} {aedLabel}
                         </span>
                       </div>
                     </div>
@@ -1023,18 +1003,18 @@ export default function AdminCatalog() {
                   </div>
                 </div>
 
-                {/* 9-Field EGP / SAR / AED Pricing Matrix */}
+                {/* EGP pricing (Egypt only) */}
                 <div className="glass-card-inner p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h4 className="text-xs font-bold text-cyan-300">
                       {isAr
-                        ? 'مصفوفة الأسعار (مصر والسعودية والإمارات)'
-                        : 'Pricing Matrix (EGP, SAR & AED)'}
+                        ? 'الأسعار (مصر — جنيه مصري فقط)'
+                        : 'Pricing (Egypt — EGP only)'}
                     </h4>
                     <span className="text-[11px] text-slate-400">
                       {isAr
-                        ? '9 حقول سعرية • يُحتسب الدرهم تلقائياً من الريال إذا تُرك فارغاً'
-                        : '9 live price fields • AED defaults from SAR if left blank'}
+                        ? '3 حقول سعرية بالجنيه المصري'
+                        : '3 EGP price fields'}
                     </span>
                   </div>
 
@@ -1085,115 +1065,6 @@ export default function AdminCatalog() {
                       />
                     </div>
 
-                    <div className="space-y-1">
-                      <label className="text-[11px] text-slate-300">
-                        {isAr ? '15 صفحة (ريال سعودي)' : '15 Pages (SAR)'}
-                      </label>
-                      <Input
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={editing.priceSar15Pages}
-                        onChange={(e) =>
-                          setEditing({ ...editing, priceSar15Pages: Math.max(0, Number(e.target.value) || 0) })
-                        }
-                        className="bg-slate-950/80 border-white/15 text-white text-sm rounded-xl h-10 font-numeric"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[11px] text-slate-300">
-                        {isAr ? '25 صفحة (ريال سعودي)' : '25 Pages (SAR)'}
-                      </label>
-                      <Input
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={editing.priceSar25Pages}
-                        onChange={(e) =>
-                          setEditing({ ...editing, priceSar25Pages: Math.max(0, Number(e.target.value) || 0) })
-                        }
-                        className="bg-slate-950/80 border-white/15 text-white text-sm rounded-xl h-10 font-numeric"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[11px] text-slate-300">
-                        {isAr ? 'نسخة رقمية (ريال سعودي)' : 'Digital PDF (SAR)'}
-                      </label>
-                      <Input
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={editing.pricePdfSar}
-                        onChange={(e) =>
-                          setEditing({ ...editing, pricePdfSar: Math.max(0, Number(e.target.value) || 0) })
-                        }
-                        className="bg-slate-950/80 border-white/15 text-white text-sm rounded-xl h-10 font-numeric"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label htmlFor="story-price-aed-15" className="text-[11px] text-pink-200/90">
-                        {isAr ? '15 صفحة (درهم إماراتي)' : '15 Pages (AED)'}
-                      </label>
-                      <Input
-                        id="story-price-aed-15"
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={editing.priceAed15Pages ?? ''}
-                        placeholder={String(deriveAedFromSar(editing.priceSar15Pages))}
-                        onChange={(e) => {
-                          const raw = e.target.value.trim();
-                          setEditing({
-                            ...editing,
-                            priceAed15Pages: raw === '' ? undefined : Math.max(0, Number(raw) || 0),
-                          });
-                        }}
-                        className="bg-slate-950/80 border-pink-400/25 focus-visible:border-pink-400/60 text-white text-sm rounded-xl h-10 font-numeric"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label htmlFor="story-price-aed-25" className="text-[11px] text-pink-200/90">
-                        {isAr ? '25 صفحة (درهم إماراتي)' : '25 Pages (AED)'}
-                      </label>
-                      <Input
-                        id="story-price-aed-25"
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={editing.priceAed25Pages ?? ''}
-                        placeholder={String(deriveAedFromSar(editing.priceSar25Pages))}
-                        onChange={(e) => {
-                          const raw = e.target.value.trim();
-                          setEditing({
-                            ...editing,
-                            priceAed25Pages: raw === '' ? undefined : Math.max(0, Number(raw) || 0),
-                          });
-                        }}
-                        className="bg-slate-950/80 border-pink-400/25 focus-visible:border-pink-400/60 text-white text-sm rounded-xl h-10 font-numeric"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label htmlFor="story-price-pdf-aed" className="text-[11px] text-pink-200/90">
-                        {isAr ? 'نسخة رقمية (درهم إماراتي)' : 'Digital PDF (AED)'}
-                      </label>
-                      <Input
-                        id="story-price-pdf-aed"
-                        type="number"
-                        min={0}
-                        dir="ltr"
-                        value={editing.pricePdfAed ?? ''}
-                        placeholder={String(deriveAedFromSar(editing.pricePdfSar))}
-                        onChange={(e) => {
-                          const raw = e.target.value.trim();
-                          setEditing({
-                            ...editing,
-                            pricePdfAed: raw === '' ? undefined : Math.max(0, Number(raw) || 0),
-                          });
-                        }}
-                        className="bg-slate-950/80 border-pink-400/25 focus-visible:border-pink-400/60 text-white text-sm rounded-xl h-10 font-numeric"
-                      />
-                    </div>
                   </div>
                 </div>
 

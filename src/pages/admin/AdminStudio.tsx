@@ -880,8 +880,8 @@ export default function AdminStudio() {
     } catch (err) {
       toast.error(
         isAr
-          ? `تعذر التوليد المباشر: ${err instanceof Error ? err.message : 'سيرفر التوليد المجاني مشغول حالياً'}. يمكنك نسخ البرومبت لتوليده فوراً مجاناً عبر Bing أو Leonardo.`
-          : `Generation failed: ${err instanceof Error ? err.message : 'Free server is busy'}. Copy the prompt to generate on Bing or Leonardo.`
+          ? `تعذر التوليد المباشر: ${err instanceof Error ? err.message : 'الخدمة مشغولة حالياً'}. حاول مرة أخرى داخل الاستوديو — لا ترفع صورة الطفل إلى أي مولّد خارجي.`
+          : `Generation failed: ${err instanceof Error ? err.message : 'Service busy'}. Retry inside the studio — never upload a child photo to an external generator.`
       );
     } finally {
       setIsGeneratingSheet(false);
@@ -908,8 +908,8 @@ export default function AdminStudio() {
     void navigator.clipboard.writeText(prompt);
     toast.success(
       isAr
-        ? 'تم نسخ برومبت الشخصية الاحترافي بنجاح! الصقه في Bing Image Creator أو Leonardo لتوليد صورة سينمائية مجاناً ثم ارفعها هنا.'
-        : 'Character prompt copied! Paste into Bing Image Creator or Leonardo for free 4K images, then upload here.'
+        ? 'تم نسخ البرومبت. استخدمه داخل أدوات الاستوديو المعتمدة فقط — لا ترفع صورة الطفل إلى مولّدات خارجية.'
+        : 'Prompt copied. Use it only in approved studio tools — never upload a child photo to external generators.'
     );
   };
 
@@ -1416,6 +1416,7 @@ export default function AdminStudio() {
   };
 
   const handleDeleteSavedDraft = (key: string) => {
+    if (!window.confirm(isAr ? 'حذف المسودة المحفوظة نهائياً؟' : 'Delete this saved draft permanently?')) return;
     deleteStudioDraft(key);
     setSavedDrafts(listStudioDrafts());
     if (key === activeDraftKey) {
@@ -1720,6 +1721,7 @@ export default function AdminStudio() {
 
   const handleDeletePage = (idx: number) => {
     if (pages.length <= 1) return;
+    if (!window.confirm(isAr ? 'حذف هذه الصفحة؟' : 'Delete this page?')) return;
     const remaining = pages
       .filter((_, i) => i !== idx)
       .map((p, i) => ({ ...p, pageNumber: i + 1 }));
@@ -2891,7 +2893,7 @@ export default function AdminStudio() {
                             className="h-10 px-4 rounded-full border-cyan-400/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 text-xs font-semibold gap-1.5"
                           >
                             <Copy className="w-3.5 h-3.5 text-cyan-300" />
-                            <span>{isAr ? 'نسخ البرومبت لتوليده مجاناً' : 'Copy Prompt'}</span>
+                            <span>{isAr ? 'نسخ البرومبت' : 'Copy Prompt'}</span>
                           </Button>
 
                           <label className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/15 text-slate-300 text-xs font-medium cursor-pointer transition-colors">
@@ -2906,26 +2908,11 @@ export default function AdminStudio() {
                           </label>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-[11px] text-slate-400">
-                          <span>{isAr ? 'أفضل مولدات مجانية (DALL-E 3 & FLUX):' : 'Top Free Generators:'}</span>
-                          <a
-                            href="https://designer.microsoft.com/image-creator"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-cyan-300 font-medium underline hover:text-cyan-200"
-                          >
-                            Bing DALL-E 3 (مجاني فوري) ↗
-                          </a>
-                          <span>•</span>
-                          <a
-                            href="https://leonardo.ai"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-purple-300 font-medium underline hover:text-purple-200"
-                          >
-                            Leonardo.ai (150 نقطة يومياً) ↗
-                          </a>
-                        </div>
+                        <p className="pt-1 text-[11px] text-amber-300 text-center">
+                          {isAr
+                            ? 'خصوصية الطفل: لا ترفع صورة الطفل إلى أي مولّد صور خارجي مجاني.'
+                            : 'Child privacy: never upload a child photo to external free image generators.'}
+                        </p>
                       </div>
                     </div>
                   )}
