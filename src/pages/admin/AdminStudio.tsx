@@ -81,6 +81,7 @@ import {
 } from '@/features/studio/characterSheetEngine';
 import { generateRealAiImage } from '@/features/studio/aiImageGenerator';
 import { createOrderStoryDraft } from '@/features/studio/orderStoryDraft';
+import { ReadyStoryPanel } from '@/components/studio/ReadyStoryPanel';
 import { CharacterLikenessComparator } from '@/components/studio/CharacterLikenessComparator';
 import {
   THE_SEVEN_BUBBLES,
@@ -2021,6 +2022,7 @@ export default function AdminStudio() {
   return (
     <AdminLayout>
       <div className="space-y-6 max-w-[min(100%,108rem)] mx-auto">
+        <ReadyStoryPanel isAr={isAr} orders={orders} />
         {/* Top Midnight Magic Header & Primary Actions */}
         <div className="glass-card rounded-3xl p-5 sm:p-6 border-white/10 space-y-5">
           <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
