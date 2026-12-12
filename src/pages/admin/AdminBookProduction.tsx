@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, Check, Download, Pencil, Settings2 } from 'lucide-react';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { DigitalBookPreview } from '@/components/studio/DigitalBookPreview';
+import { ReadyStoryPanel } from '@/components/studio/ReadyStoryPanel';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -62,6 +63,9 @@ export default function AdminBookProduction() {
   const bookId = draftKey ? `draft:${draftKey}` : NOUR_BOOK_ID;
   return (
     <AdminLayout>
+      <div className="space-y-6 max-w-[min(100%,108rem)] mx-auto mb-6">
+        <ReadyStoryPanel isAr={isAr} orders={getOrders()} />
+      </div>
       <BookWorkspace key={bookId} bookId={bookId} draftKey={draftKey} order={order} isAr={isAr} />
     </AdminLayout>
   );
