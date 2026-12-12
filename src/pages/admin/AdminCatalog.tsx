@@ -44,6 +44,7 @@ import {
   deleteCatalogStory,
   resetCatalogStoriesToDefault,
 } from '@/lib/localStore';
+import FilterSelect from '@/components/ui/FilterSelect';
 
 type StoryCategory = CatalogStory['category'];
 type StoryGender = CatalogStory['gender'];
@@ -476,35 +477,19 @@ export default function AdminCatalog() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setCategoryFilter('all')}
-              className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
-                categoryFilter === 'all'
-                  ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 border-cyan-300 shadow-[0_0_20px_rgba(0,217,255,0.3)]'
-                  : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-cyan-400/40 hover:text-white'
-              }`}
-            >
-              <span>{isAr ? 'الكل' : 'All'}</span>
-              <span className="font-numeric opacity-85">({categoryCounts.all})</span>
-            </button>
-
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategoryFilter(cat)}
-                className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
-                  categoryFilter === cat
-                    ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-pink-400/50 shadow-[0_0_20px_rgba(168,85,247,0.35)]'
-                    : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-purple-400/40 hover:text-white'
-                }`}
-              >
-                <span>{isAr ? CATEGORY_LABELS[cat].ar : CATEGORY_LABELS[cat].en}</span>
-                <span className="font-numeric opacity-80">({categoryCounts[cat] ?? 0})</span>
-              </button>
-            ))}
+          <div className="max-w-xs">
+            <FilterSelect
+              label={isAr ? 'التصنيف' : 'Category'}
+              value={categoryFilter}
+              onChange={(v) => setCategoryFilter(v as typeof categoryFilter)}
+              options={[
+                { value: 'all', label: `${isAr ? 'الكل' : 'All'} (${categoryCounts.all})` },
+                ...CATEGORIES.map((cat) => ({
+                  value: cat,
+                  label: `${isAr ? CATEGORY_LABELS[cat].ar : CATEGORY_LABELS[cat].en} (${categoryCounts[cat] ?? 0})`,
+                })),
+              ]}
+            />
           </div>
         </div>
 

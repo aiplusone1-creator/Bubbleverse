@@ -17,7 +17,6 @@ import {
   Globe,
   Sticker,
   QrCode,
-  Languages,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -43,6 +42,7 @@ import { Button } from '@/components/ui/button';
 import type { StoryInquiryDetail } from '@/features/orders/orderService';
 import type { Character, StoryConfig } from '@/features/stories/types';
 import type { CartItem } from '@/types/cart';
+import FilterSelect from '@/components/ui/FilterSelect';
 
 interface StoryWizardProps {
   onBack: () => void;
@@ -750,52 +750,16 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                 animate={{ opacity: 1, x: 0 }}
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: isRTL ? 16 : -16 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.28 }}
-                className="space-y-8"
+                className="space-y-6"
               >
-                {/* Storybook Language Selector (AR / EN / Bilingual) */}
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Languages className="w-5 h-5 text-cyan-400 shrink-0" aria-hidden="true" />
-                    <span className="text-lg sm:text-xl font-bold font-editorial text-foreground">
-                      {language === 'ar' ? 'لغة القصة المطبوعة' : 'Storybook Language'}
-                    </span>
-                  </div>
-                  <div
-                    role="group"
-                    aria-label={language === 'ar' ? 'اختر لغة القصة' : 'Choose storybook language'}
-                    className="grid grid-cols-1 sm:grid-cols-3 gap-3"
-                  >
-                    {STORY_LANGUAGE_OPTIONS.map((opt) => {
-                      const active = config.language === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setConfig((prev) => ({ ...prev, language: opt.id }))}
-                          aria-pressed={active}
-                          className={`min-h-[44px] p-3.5 rounded-2xl border text-start transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                            active
-                              ? 'bg-purple-950/50 border-cyan-400 shadow-[0_0_18px_rgba(0,217,255,0.2)]'
-                              : 'bg-slate-950/60 border-white/10 hover:border-white/25'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-bold text-white">
-                              {language === 'ar' ? opt.labelAr : opt.labelEn}
-                            </span>
-                            {opt.id === 'bilingual' && (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">
-                                {language === 'ar' ? 'ثنائي اللغة' : 'AR + EN'}
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                            {language === 'ar' ? opt.descAr : opt.descEn}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
+                {/* Storybook language as dropdown */}
+                <div className="max-w-md">
+                  <FilterSelect
+                    label={language === 'ar' ? 'لغة القصة المطبوعة' : 'Storybook Language'}
+                    value={config.language}
+                    onChange={(v) => setConfig((prev) => ({ ...prev, language: v as typeof config.language }))}
+                    options={STORY_LANGUAGE_OPTIONS.map((opt) => ({ value: opt.id, label: language === 'ar' ? opt.labelAr : opt.labelEn }))}
+                  />
                 </div>
                 <StoryLengthSelector
                   value={config.storyLength}
@@ -1052,34 +1016,14 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                       className="h-11 bg-slate-950 border-white/15 rounded-xl text-white text-xs sm:text-sm"
                     />
                   </div>
-                  <div className="space-y-1.5 sm:col-span-3 pt-2 border-t border-white/10">
-                    <span className="text-xs font-semibold text-slate-300 block">
-                      {language === 'ar' ? 'مناسبة الهدية' : 'Gift Occasion'}
-                    </span>
-                    <div
-                      role="group"
-                      aria-label={language === 'ar' ? 'اختيار مناسبة الهدية' : 'Select gift occasion'}
-                      className="flex flex-wrap gap-2"
-                    >
-                      {OCCASION_OPTIONS.map((occasion) => {
-                        const isActive = selectedOccasion === occasion.id;
-                        return (
-                          <button
-                            key={occasion.id}
-                            type="button"
-                            onClick={() => setSelectedOccasion(occasion.id)}
-                            aria-pressed={isActive}
-                            className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                              isActive
-                                ? 'bg-gradient-to-r from-purple-600/40 to-pink-500/35 border-pink-400/70 text-white shadow-sm'
-                                : 'bg-slate-950/80 border-white/10 text-slate-300 hover:text-white hover:border-white/25'
-                            }`}
-                          >
-                            {language === 'ar' ? occasion.labelAr : occasion.labelEn}
-                          </button>
-                        );
-                      })}
-                    </div>
+                  <div className="sm:col-span-3 pt-2 border-t border-white/10">
+                    <FilterSelect
+                      label={language === 'ar' ? 'مناسبة الهدية' : 'Gift Occasion'}
+                      value={selectedOccasion}
+                      onChange={(v) => setSelectedOccasion(v as typeof selectedOccasion)}
+                      options={OCCASION_OPTIONS.map((o) => ({ value: o.id, label: language === 'ar' ? o.labelAr : o.labelEn }))}
+                      className="max-w-sm"
+                    />
                   </div>
                 </div>
 

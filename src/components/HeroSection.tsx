@@ -268,30 +268,25 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
             {isAr ? 'النسخة الرقمية 250 جنيه، والمطبوعة 490 جنيه (15 صفحة) أو 740 جنيه (25 صفحة) — وبتوافق على المسودة كاملة قبل الطباعة' : 'Digital edition 250 EGP · Printed 490 EGP (15 pages) or 740 EGP (25 pages) — approve the full draft before printing'}
           </motion.p>
 
-          {/* Clean Product-Truth Trust Highlights */}
-          <motion.div
+          {/* Trust highlights: one quiet line instead of three cards */}
+          <motion.ul
             {...reveal(0.36)}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-2 xl:gap-3 pt-2 xl:pt-4 max-w-3xl mx-auto md:mx-0"
+            className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-slate-300"
           >
             {trustHighlights.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={`${item.text}-${item.accent}-${item.suffix}`}
-                  className="glass-card rounded-2xl px-3 py-2.5 md:px-2.5 md:py-2 xl:px-4 xl:py-3 flex items-center justify-center md:justify-start gap-2 md:gap-1.5 xl:gap-2.5 border-white/10"
-                >
-                  <Icon className="w-4 h-4 xl:w-5 xl:h-5 text-primary shrink-0" aria-hidden="true" />
-                  <span className="text-xs md:text-[11px] xl:text-sm font-medium text-slate-200 leading-snug">
+                <li key={`${item.text}-${item.accent}-${item.suffix}`} className="inline-flex items-center gap-1.5">
+                  <Icon className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                  <span>
                     {item.text}
-                    {item.accent && (
-                      <span className="font-numeric font-bold text-primary">{item.accent}</span>
-                    )}
+                    {item.accent && <span className="font-numeric font-bold text-primary">{item.accent}</span>}
                     {item.suffix}
                   </span>
-                </div>
+                </li>
               );
             })}
-          </motion.div>
+          </motion.ul>
         </div>
 
         {/* Interactive 3D Hero Storybook Carousel Showcase (5 cols) */}

@@ -43,6 +43,7 @@ import {
   type B2BLeadRecord,
   type B2BOrganizationType,
 } from '@/lib/localStore';
+import FilterSelect from '@/components/ui/FilterSelect';
 
 type PortalSegment = 'schools' | 'corporate';
 
@@ -871,26 +872,13 @@ export default function SchoolsPortal() {
                   </div>
                 </div>
 
-                {/* Preset Pills */}
-                <div className="flex flex-wrap gap-2">
-                  {QUANTITY_PRESETS.map((preset) => {
-                    const active = safeQuantity === preset;
-                    return (
-                      <button
-                        key={preset}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setQuantity(preset)}
-                        className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold font-numeric border transition-all touch-manipulation ${
-                          active
-                            ? 'bg-primary text-primary-foreground border-primary shadow-[0_0_16px_rgba(0,217,255,0.4)]'
-                            : 'bg-slate-950/60 border-white/12 text-foreground/80 hover:border-primary/45 hover:text-foreground'
-                        }`}
-                      >
-                        {preset} {text('kids', 'طفل')}
-                      </button>
-                    );
-                  })}
+                <div className="max-w-xs">
+                  <FilterSelect
+                    label={text('Quick quantity', 'كمية سريعة')}
+                    value={String(safeQuantity)}
+                    onChange={(v) => setQuantity(Number(v))}
+                    options={QUANTITY_PRESETS.map((preset) => ({ value: String(preset), label: `${preset} ${text('kids', 'طفل')}` }))}
+                  />
                 </div>
               </div>
 
@@ -1185,38 +1173,13 @@ export default function SchoolsPortal() {
                     </div>
                   )}
 
-                  {/* Organization Type */}
-                  <div className="space-y-2">
-                    <span className="block text-xs sm:text-sm font-semibold text-foreground/85">
-                      {text('Organization Type *', 'نوع الجهة *')}
-                    </span>
-                    <div className="grid grid-cols-3 gap-2">
-                      {ORG_TYPE_OPTIONS.map((opt) => {
-                        const Icon = opt.icon;
-                        const active = organizationType === opt.value;
-                        return (
-                          <button
-                            key={opt.value}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => {
-                              setOrganizationType(opt.value);
-                              setSegment(opt.value === 'corporate' ? 'corporate' : 'schools');
-                            }}
-                            className={`min-h-[48px] px-2.5 py-2 rounded-xl border text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all touch-manipulation ${
-                              active
-                                ? 'bg-purple-500/20 border-purple-400 text-white'
-                                : 'bg-slate-950/55 border-white/12 text-foreground/75 hover:border-white/30'
-                            }`}
-                          >
-                            <Icon className="w-4 h-4 shrink-0" />
-                            <span className="text-center leading-tight">
-                              {isAr ? opt.labelAr : opt.labelEn}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                  <div className="max-w-sm">
+                    <FilterSelect
+                      label={text('Organization Type *', 'نوع الجهة *')}
+                      value={organizationType}
+                      onChange={(v) => { setOrganizationType(v as typeof organizationType); setSegment(v === 'corporate' ? 'corporate' : 'schools'); }}
+                      options={ORG_TYPE_OPTIONS.map((opt) => ({ value: opt.value, label: isAr ? opt.labelAr : opt.labelEn }))}
+                    />
                   </div>
 
                   {/* Organization Name & Contact Name */}

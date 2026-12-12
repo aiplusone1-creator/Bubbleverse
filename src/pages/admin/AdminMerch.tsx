@@ -74,6 +74,7 @@ import {
   getOrders,
   type OrderRecord,
 } from '@/lib/localStore';
+import FilterSelect from '@/components/ui/FilterSelect';
 
 type MerchAdminTab = 'catalog' | 'gwp';
 type SimBookPreset = 'hardcover_15' | 'hardcover_25' | 'digital_pdf';
@@ -1083,38 +1084,19 @@ export function AdminMerch() {
                 </div>
               </div>
 
-              {/* Category Filter Pills */}
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCategoryFilter('all')}
-                  className={`min-h-11 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
-                    categoryFilter === 'all'
-                      ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 border-cyan-300 shadow-[0_0_20px_rgba(0,217,255,0.28)]'
-                      : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-cyan-400/40 hover:text-white'
-                  }`}
-                >
-                  <span>{isAr ? 'الكل' : 'All'}</span>
-                  <span className="font-numeric opacity-85">({categoryCounts.all})</span>
-                </button>
-
-                {MERCH_CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setCategoryFilter(cat.id)}
-                    className={`min-h-11 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
-                      categoryFilter === cat.id
-                        ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-pink-400/50 shadow-[0_0_20px_rgba(168,85,247,0.3)]'
-                        : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-purple-400/40 hover:text-white'
-                    }`}
-                  >
-                    <span>{isAr ? cat.labelAr : cat.labelEn}</span>
-                    <span className="font-numeric opacity-80">
-                      ({categoryCounts[cat.id] ?? 0})
-                    </span>
-                  </button>
-                ))}
+              <div className="max-w-xs">
+                <FilterSelect
+                  label={isAr ? 'القسم' : 'Category'}
+                  value={categoryFilter}
+                  onChange={(v) => setCategoryFilter(v as typeof categoryFilter)}
+                  options={[
+                    { value: 'all', label: `${isAr ? 'الكل' : 'All'} (${categoryCounts.all})` },
+                    ...MERCH_CATEGORIES.map((cat) => ({
+                      value: cat.id,
+                      label: `${isAr ? cat.labelAr : cat.labelEn} (${categoryCounts[cat.id] ?? 0})`,
+                    })),
+                  ]}
+                />
               </div>
             </div>
 

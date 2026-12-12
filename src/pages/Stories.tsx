@@ -6,7 +6,6 @@ import {
   Search,
   BookOpen,
   ArrowRight,
-  SlidersHorizontal,
   X,
   MessageCircle,
   ShieldCheck,
@@ -14,7 +13,6 @@ import {
   HeartHandshake,
   Gift,
   Users,
-  CalendarHeart,
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -22,6 +20,7 @@ import NourStoryFeature from '@/components/showcase/NourStoryFeature';
 import ImmersiveBackground from '@/components/ImmersiveBackground';
 import TiltBookCard from '@/components/ui/TiltBookCard';
 import { Button } from '@/components/ui/button';
+import FilterSelect from '@/components/ui/FilterSelect';
 import { useLanguage } from '@/hooks/useLanguage';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import {
@@ -203,9 +202,9 @@ export default function Stories() {
         {/* Clean, Breathable Filter Bar */}
         <section className="px-4 bv-container mb-10">
           <div className="glass-card rounded-3xl p-4 sm:p-6 border border-white/10 shadow-xl space-y-4">
-            <div className="flex flex-col lg:flex-row gap-3.5 items-stretch lg:items-center justify-between">
+            <div className="flex flex-col gap-4">
               {/* Search Input */}
-              <div className="relative w-full lg:w-96">
+              <div className="relative w-full">
                 <Search
                   className={`absolute ${
                     isRTL ? 'right-3.5' : 'left-3.5'
@@ -239,129 +238,48 @@ export default function Stories() {
                 )}
               </div>
 
-              {/* Gender & Age Segmented Filters */}
-              <div className="flex flex-wrap items-center gap-2.5 justify-start lg:justify-end">
-                {/* Gender Filter */}
-                <div
-                  role="group"
-                  aria-label={language === 'ar' ? 'تصفية حسب النوع' : 'Filter by child'}
-                  className="inline-flex items-center gap-1 bg-slate-950/70 p-1 rounded-2xl border border-white/10"
-                >
-                  {(['all', 'boy', 'girl'] as const).map((g) => (
-                    <button
-                      key={g}
-                      type="button"
-                      onClick={() => setSelectedGender(g)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer min-h-[44px] ${
-                        selectedGender === g
-                          ? 'bg-primary text-primary-foreground shadow-sm'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      {g === 'all'
-                        ? language === 'ar'
-                          ? 'الكل'
-                          : 'All'
-                        : g === 'boy'
-                        ? language === 'ar'
-                          ? 'أولاد'
-                          : 'Boys'
-                        : language === 'ar'
-                        ? 'بنات'
-                        : 'Girls'}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Age Filter */}
-                <div
-                  role="group"
-                  aria-label={language === 'ar' ? 'تصفية حسب العمر' : 'Filter by age'}
-                  className="inline-flex items-center gap-1 bg-slate-950/70 p-1 rounded-2xl border border-white/10"
-                >
-                  {['all', '2-4', '5-7', '8-10'].map((age) => (
-                    <button
-                      key={age}
-                      type="button"
-                      onClick={() => setSelectedAge(age)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold font-numeric transition-all cursor-pointer min-h-[44px] ${
-                        selectedAge === age
-                          ? 'bg-primary text-primary-foreground shadow-sm'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      {age === 'all'
-                        ? language === 'ar'
-                          ? 'كل الأعمار'
-                          : 'All Ages'
-                        : language === 'ar'
-                        ? `${age} سنوات`
-                        : `${age} yrs`}
-                    </button>
-                  ))}
-                </div>
+              {/* Decluttered filters: dropdowns instead of button rows */}
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                <FilterSelect
+                  label={language === 'ar' ? 'التصنيف' : 'Theme'}
+                  value={selectedCategory}
+                  onChange={setSelectedCategory}
+                  options={categories.map((c) => ({ value: c.id, label: language === 'ar' ? c.labelAr : c.labelEn }))}
+                />
+                <FilterSelect
+                  label={language === 'ar' ? 'المناسبة' : 'Occasion'}
+                  value={selectedOccasion}
+                  onChange={(v) => setSelectedOccasion(v as typeof selectedOccasion)}
+                  options={occasions.map((o) => ({ value: o.id, label: language === 'ar' ? o.labelAr : o.labelEn }))}
+                />
+                <FilterSelect
+                  label={language === 'ar' ? 'النوع' : 'Child'}
+                  value={selectedGender}
+                  onChange={(v) => setSelectedGender(v as typeof selectedGender)}
+                  options={[
+                    { value: 'all', label: language === 'ar' ? 'الكل' : 'All' },
+                    { value: 'boy', label: language === 'ar' ? 'أولاد' : 'Boys' },
+                    { value: 'girl', label: language === 'ar' ? 'بنات' : 'Girls' },
+                  ]}
+                />
+                <FilterSelect
+                  label={language === 'ar' ? 'العمر' : 'Age'}
+                  value={selectedAge}
+                  onChange={setSelectedAge}
+                  options={['all', '2-4', '5-7', '8-10'].map((age) => ({
+                    value: age,
+                    label: age === 'all' ? (language === 'ar' ? 'كل الأعمار' : 'All Ages') : language === 'ar' ? `${age} سنوات` : `${age} yrs`,
+                  }))}
+                />
               </div>
             </div>
-
-            {/* Occasion Quick-Filter Chips */}
-            <div
-              role="group"
-              aria-label={language === 'ar' ? 'تصفية حسب المناسبة' : 'Filter by occasion'}
-              className="flex items-center gap-2 overflow-x-auto pb-1 pt-3 border-t border-white/10 scrollbar-none"
-            >
-              <span className="text-xs text-muted-foreground shrink-0 inline-flex items-center gap-1.5 font-semibold me-1">
-                <CalendarHeart className="w-5 h-5 text-pink-400" />
-                {language === 'ar' ? 'المناسبة:' : 'Occasion:'}
-              </span>
-              {occasions.map((occ) => {
-                const isActive = selectedOccasion === occ.id;
-                return (
-                  <button
-                    key={occ.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => setSelectedOccasion(occ.id)}
-                    className={`whitespace-nowrap px-4 py-2 min-h-[44px] rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 ${
-                      isActive
-                        ? 'bg-gradient-to-r from-[#F472B6] to-purple-600 text-white shadow-[0_0_16px_rgba(244,114,182,0.35)]'
-                        : 'bg-slate-950/60 hover:bg-slate-900 text-muted-foreground hover:text-foreground border border-white/10'
-                    }`}
-                  >
-                    {language === 'ar' ? occ.labelAr : occ.labelEn}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Category Pills Bar */}
-            <div
-              role="group"
-              aria-label={language === 'ar' ? 'تصفية حسب التصنيف' : 'Filter by theme'}
-              className="flex items-center gap-2 overflow-x-auto pb-1 pt-3 border-t border-white/10 scrollbar-none"
-            >
-              <span className="text-xs text-muted-foreground shrink-0 inline-flex items-center gap-1.5 font-semibold me-1">
-                <SlidersHorizontal className="w-5 h-5 text-primary" />
-                {language === 'ar' ? 'التصنيف:' : 'Theme:'}
-              </span>
-              {categories.map((cat) => {
-                const isActive = selectedCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`whitespace-nowrap px-4 py-2 min-h-[44px] rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 ${
-                      isActive
-                        ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-[0_0_16px_rgba(0,217,255,0.3)]'
-                        : 'bg-slate-950/60 hover:bg-slate-900 text-muted-foreground hover:text-foreground border border-white/10'
-                    }`}
-                  >
-                    {language === 'ar' ? cat.labelAr : cat.labelEn}
-                  </button>
-                );
-              })}
-            </div>
+            {hasActiveFilters && (
+              <div className="flex justify-end">
+                <button type="button" onClick={resetFilters} className="min-h-[44px] px-2 text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+                  {language === 'ar' ? 'مسح كل الفلاتر' : 'Clear all filters'}
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
