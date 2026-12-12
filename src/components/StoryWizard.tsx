@@ -165,11 +165,11 @@ const TIER_PRICING: Record<
   hardcover_15: {
     format: 'hardcover_book',
     pagesCount: 15,
-    priceEgp: 500,
+    priceEgp: 490,
     priceSar: 110,
     priceAed: deriveAedFromSar(110),
-    titleAr: 'كتاب مطبوع بغلاف فاخر (15 صفحة)',
-    titleEn: 'Hardcover Keepsake (15 Pages)',
+    titleAr: 'كتاب مطبوع بغلاف فاخر (15 صفحة) — 490 جنيه',
+    titleEn: 'Printed Hardcover (15 Pages) — 490 EGP',
     descAr: 'طباعة ملونة مقاس 21×21 سم مع مراجعة المسودة قبل الطباعة',
     descEn: 'Premium 21×21 cm hardcover with full draft review before printing',
     badgeAr: 'الأكثر طلباً',
@@ -178,11 +178,11 @@ const TIER_PRICING: Record<
   hardcover_25: {
     format: 'hardcover_book',
     pagesCount: 25,
-    priceEgp: 750,
+    priceEgp: 740,
     priceSar: 165,
     priceAed: deriveAedFromSar(165),
-    titleAr: 'النسخة المطوّلة المطبوعة (25 صفحة)',
-    titleEn: 'Deluxe Hardcover Edition (25 Pages)',
+    titleAr: 'النسخة المطوّلة المطبوعة (25 صفحة) — 740 جنيه',
+    titleEn: 'Deluxe Printed Edition (25 Pages) — 740 EGP',
     descAr: 'مغامرة أطول ومشاهد أغنى في 25 صفحة ملونة فاخرة',
     descEn: 'Extended adventure across 25 richly illustrated pages',
     badgeAr: 'قيمة مضاعفة',
@@ -194,10 +194,10 @@ const TIER_PRICING: Record<
     priceEgp: 250,
     priceSar: 59,
     priceAed: deriveAedFromSar(59),
-    titleAr: 'نسخة رقمية فاخرة فورية',
-    titleEn: 'High-Resolution Digital PDF',
-    descAr: 'ملف جاهز للقراءة على الأجهزة والطباعة بجودة فائقة',
-    descEn: 'Print-ready digital edition delivered straight to you',
+    titleAr: 'نسخة رقمية (PDF) — 250 جنيه',
+    titleEn: 'Digital PDF Edition — 250 EGP',
+    descAr: 'ملف رقمي للقراءة على الأجهزة، يُسلَّم بعد مراجعة المسودة والموافقة عليها',
+    descEn: 'Digital file for reading on devices, delivered after you review and approve the draft',
   },
 };
 
@@ -1069,7 +1069,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                             type="button"
                             onClick={() => setSelectedOccasion(occasion.id)}
                             aria-pressed={isActive}
-                            className={`min-h-[40px] px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                            className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                               isActive
                                 ? 'bg-gradient-to-r from-purple-600/40 to-pink-500/35 border-pink-400/70 text-white shadow-sm'
                                 : 'bg-slate-950/80 border-white/10 text-slate-300 hover:text-white hover:border-white/25'
@@ -1267,8 +1267,8 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
 
                     <p className="text-xs text-slate-300 pt-3 border-t border-white/10 leading-relaxed">
                       {language === 'ar'
-                        ? 'طرق الدفع المتاحة داخل مصر: إنستاباي وفودافون كاش وأبل باي والبطاقات البنكية. وهتستلم كود تتبّع فوري لطلبك.'
-                        : 'Payments in Egypt: InstaPay, Vodafone Cash, Apple Pay & bank cards. Instant tracking code included.'}
+                        ? 'الدفع الحالي داخل مصر تحويل يدوي عبر إنستاباي أو فودافون كاش، وبنأكد الطلب والعربون معاك على واتساب (+201000644544).'
+                        : 'Payment in Egypt is currently a manual InstaPay or Vodafone Cash transfer, confirmed with you on WhatsApp (+201000644544).'}
                     </p>
                   </div>
                 </div>

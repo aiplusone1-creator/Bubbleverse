@@ -193,7 +193,7 @@ export default function StoriesByAgeGender() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveFilter(tab.id)}
-                className={`min-h-[40px] lg:min-h-[44px] px-3.5 lg:px-4 xl:px-5 py-2 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`min-h-[44px] lg:min-h-[44px] px-3.5 lg:px-4 xl:px-5 py-2 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   isSelected
                     ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white border-white/30 shadow-[0_0_24px_rgba(0,217,255,0.35)]'
                     : tab.highlight
@@ -311,7 +311,7 @@ export default function StoriesByAgeGender() {
                         variant="primary"
                         size="sm"
                         onClick={() => navigate(`/products/${story.id}`)}
-                        className="w-full min-h-[42px] xl:min-h-[46px] px-4 py-2 text-xs lg:text-sm gap-2 whitespace-nowrap"
+                        className="w-full min-h-[44px] xl:min-h-[46px] px-4 py-2 text-xs lg:text-sm gap-2 whitespace-nowrap"
                       >
                         <span>{isAr ? 'خصّص القصة الآن' : 'Personalize Now'}</span>
                         <ArrowRight

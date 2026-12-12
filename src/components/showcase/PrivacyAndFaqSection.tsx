@@ -57,22 +57,22 @@ const PRIVACY_PILLARS: PrivacyPillar[] = [
     icon: Lock,
     accentClass: 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300',
     titleAr: 'بدون تدريب نماذج ذكاء عام',
-    titleEn: 'Zero Public AI Model Training',
+    titleEn: 'No Public AI Model Training',
     descAr:
-      'الصور تُستخدم فقط لتوليد كتاب طفلك داخل جلسة معزولة ولا تدخل في تدريب أي نماذج عامة.',
+      'حالياً في مرحلة التجربة الصورة بتفضل على جهازك ولا تُرفع لخادم عندنا، ولا تُستخدم في تدريب أي نماذج عامة.',
     descEn:
-      "Reference photos are used strictly to illustrate your child's personal book inside an isolated session — never for public AI model training.",
+      'During the current trial the photo stays on your device and is not uploaded to our server, and it is never used for public AI model training.',
   },
   {
-    id: 'auto-purge',
+    id: 'on-device',
     icon: Trash2,
     accentClass: 'bg-purple-500/15 border-purple-400/35 text-purple-300',
-    titleAr: 'حذف تلقائي بعد الاستلام',
-    titleEn: 'Auto-Purge After Delivery',
+    titleAr: 'الصورة على جهازك حالياً',
+    titleEn: 'Photo Stays on Your Device (Trial)',
     descAr:
-      'حذف تلقائي للصور المرجعية بعد استلامك الكتاب وتأكيد رضاك، أو فور طلبك في أي لحظة.',
+      'في الوضع الحالي الصورة لا تغادر جهازك أصلاً. ولو فعّلنا الرفع للخادم مستقبلاً، هنحذفها بعد التسليم أو فور طلبك — التفاصيل في سياسة الخصوصية.',
     descEn:
-      'Reference photos are automatically purged after you receive your book and confirm satisfaction — or immediately at any time upon your request.',
+      'Right now the photo never leaves your device. If server upload launches later, photos will be deleted after delivery or immediately on request — see our Privacy Policy.',
   },
   {
     id: 'pre-print-approval',
@@ -97,35 +97,35 @@ const FAQ_ITEMS: FaqEntry[] = [
     questionEn:
       "Are my child's photos safe? Are they ever shared in ads or kept indefinitely?",
     answerAr:
-      'أمان صور أطفالك خط أحمر عندنا. الصورة المرجعية تُستخدم فقط داخل جلسة معزولة لرسم كتاب طفلك الخاص، ولا تُستخدم أبداً في أي إعلان أو تدريب نماذج عامة بدون موافقة كتابية صريحة. وبمجرد استلامك الكتاب وتأكيد رضاك — أو فور طلبك في أي وقت — يتم حذف الصور المرجعية نهائياً.',
+      'أمان صور أطفالك خط أحمر عندنا. حالياً في مرحلة التجربة الصورة بتفضل على جهازك ولا تُرفع لخادم عندنا. ولا تُستخدم أبداً في أي إعلان أو تدريب نماذج عامة بدون موافقة كتابية صريحة. ولو فعّلنا الرفع مستقبلاً، سياستنا حذف الصورة بعد التسليم وتأكيد رضاك أو فور طلبك — راجع صفحة الخصوصية.',
     answerEn:
-      "Your child's privacy is non-negotiable. Reference photos are used solely inside an isolated session to illustrate your personal book — never in advertisements or public AI training without explicit written consent. Once your order is delivered and confirmed, or immediately whenever you ask, your reference photos are permanently purged.",
+      "Your child's privacy is non-negotiable. During the current trial the photo stays on your device and is not uploaded to our server. It is never used in advertisements or public AI training without explicit written consent. If server upload launches later, our policy is deletion after delivery and your confirmation, or immediately on request — see the Privacy Policy page.",
   },
   {
     id: 'faq-likeness',
     icon: Sparkles,
     badgeAr: 'ثبات الملامح والجودة',
     badgeEn: 'Artisan Quality',
-    questionAr: 'إزاي بتضمنوا إن ملامح طفلي تفضل ثابتة وواضحة في كل صفحات الكتاب (15–25 صفحة)؟',
+    questionAr: 'إزاي بتحافظوا على شبه طفلي في صفحات الكتاب (15–25 صفحة)؟',
     questionEn:
-      "How do you keep my child's likeness consistent across all 15–25 illustrated pages?",
+      "How do you keep my child recognisable across the 15–25 illustrated pages?",
     answerAr:
-      'قبل ما نرسم أي مشهد، بنجهّز أولاً لوحة شخصية مرجعية (Character Sheet) مخصوصة لطفلك تثبّت شكل عينيه وشعره وابتسامته وملابسه عبر تعبيرات مختلفة. بعدها بيتم رسم كل صفحة من الـ 15–25 صفحة بالاعتماد على نفس المرجع مع مراجعة فنية دقيقة لكل مشهد، عشان طفلك يشوف نفسه بنفس الملامح من الغلاف لآخر صفحة.',
+      'بنجهّز لوحة شخصية مرجعية مستوحاة من صورة طفلك (شكل الشعر والابتسامة والملابس) ونرسم المشاهد بالاعتماد عليها مع مراجعة فنية، بهدف إن طفلك يتعرف على نفسه في القصة. دي رسومات فنية مستوحاة من ملامحه، مش نسخة فوتوغرافية في كل صفحة — وعشان كده بتراجع المسودة كاملة وتوافق عليها قبل الطباعة، وتطلب تعديل أي تفصيلة.',
     answerEn:
-      "Before illustrating a single story scene, our studio builds a dedicated Master Character Sheet locking your child's eyes, hair, smile, and signature look across expressions. Every spread across all 15–25 pages is then illustrated against that sheet with careful art-direction review so your child stays unmistakably themselves from cover to finale.",
+      "We build a character reference sheet inspired by your child's photo (hair, smile, outfit) and illustrate scenes against it with art-direction review, aiming for a hero your child recognises as themselves. These are artistic illustrations inspired by their features, not a photographic copy on every page — which is why you review and approve the full draft before printing and can request tweaks.",
   },
   {
     id: 'faq-delivery',
     icon: Truck,
-    badgeAr: 'سرعة التوصيل',
-    badgeEn: 'Fast Delivery',
+    badgeAr: 'مواعيد التوصيل التقديرية',
+    badgeEn: 'Delivery Estimates',
     questionAr: 'الكتاب بيوصل في قد إيه داخل مصر؟',
     questionEn:
       'How fast is delivery within Egypt?',
     answerAr:
-      'بدل الانتظار لأسابيع طويلة مع الشحن الخارجي، بنطبع ونجهّز الطلبات محلياً بسرعة وجودة عالية: النسخة الرقمية بتوصلك خلال 1–2 يوم عمل بعد موافقتك على المسودة، والكتاب المطبوع بغلاف مقوى بيوصلك خلال 3–5 أيام عمل داخل مصر.',
+      'دي مواعيد تقديرية مش وعد ملزم: النسخة الرقمية عادةً خلال 1–2 يوم عمل بعد موافقتك على المسودة، والكتاب المطبوع تقديرياً 3–5 أيام عمل داخل مصر بعد موافقتك على المسودة وبدء الطباعة. الموعد النهائي بنأكده معاك على واتساب قبل التنفيذ، وممكن يتغير حسب المحافظة وضغط الطباعة.',
     answerEn:
-      'Instead of waiting weeks for overseas fulfillment, we print and ship locally: Digital PDF editions arrive within 1–2 business days after draft approval, while luxury hardcover books deliver in 3–5 business days across Egypt.',
+      'These are estimates, not a binding promise: digital editions usually arrive within 1–2 business days after draft approval, and printed hardcovers are estimated at 3–5 business days within Egypt after draft approval and print start. We confirm the final timing with you on WhatsApp before production; it can vary by governorate and print load.',
   },
   {
     id: 'faq-payment',
@@ -136,9 +136,9 @@ const FAQ_ITEMS: FaqEntry[] = [
     questionEn:
       'Why is there a 50% deposit for printed books, and which payment methods are supported?',
     answerAr:
-      'لأن كل كتاب يُرسم ويُطبع خصيصاً باسم وملامح طفلك فقط ولا يمكن إعادة بيعه لحد تاني، عربون الـ 50% بيحجز جلسة الرسم المخصصة ودورك في الطباعة مع الاحتفاظ بحقك الكامل في مراجعة المسودة قبل التنفيذ، والباقي عند تأكيد الطباعة أو الاستلام. ندعم إنستاباي (InstaPay) وفودافون كاش وApple Pay والبطاقات البنكية داخل مصر.',
+      'لأن كل كتاب يُرسم ويُطبع خصيصاً باسم وملامح طفلك فقط ولا يمكن إعادة بيعه لحد تاني، عربون الـ 50% بيحجز جلسة الرسم المخصصة ودورك في الطباعة مع الاحتفاظ بحقك الكامل في مراجعة المسودة قبل التنفيذ، والباقي عند تأكيد الطباعة أو الاستلام. الدفع الحالي داخل مصر تحويل يدوي عبر إنستاباي (InstaPay) أو فودافون كاش، وبنأكد الاستلام والطلب معاك على واتساب. الدفع بالكروت غير متاح حالياً.',
     answerEn:
-      "Because every hardcover book is custom-illustrated and individually printed with your child's name and likeness, it can never be resold. The 50% deposit reserves your dedicated illustration session and print slot while keeping your 100% pre-print review protection, with the remaining balance settled at print confirmation or delivery. We support InstaPay, Vodafone Cash, Apple Pay, and major cards within Egypt.",
+      "Because every hardcover book is custom-illustrated and individually printed with your child's name and likeness, it can never be resold. The 50% deposit reserves your dedicated illustration session and print slot while keeping your 100% pre-print review protection, with the remaining balance settled at print confirmation or delivery. Payment in Egypt is currently a manual InstaPay or Vodafone Cash transfer, confirmed with you on WhatsApp. Card payment is not available yet.",
   },
   {
     id: 'faq-approval',
@@ -189,7 +189,7 @@ export default function PrivacyAndFaqSection() {
       className={`py-20 sm:py-28 px-4 sm:px-6 relative ${isRTL ? 'rtl' : ''}`}
     >
       <div className="bv-container space-y-14 sm:space-y-16">
-        {/* Top Banner Card: 100% Zero-Retention Child Photo Privacy Shield */}
+        {/* Top Banner Card: Child Photo Privacy */}
         <motion.div
           initial={sectionReveal.initial}
           whileInView={sectionReveal.whileInView}
@@ -209,7 +209,7 @@ export default function PrivacyAndFaqSection() {
               <div className="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/35 text-emerald-200">
                 <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" aria-hidden="true" />
                 <span className="text-xs sm:text-sm font-semibold">
-                  {isAr ? 'ميثاق الأمان والخصوصية للأهل' : 'Zero-Retention Parent Privacy Pledge'}
+                  {isAr ? 'ميثاق الأمان والخصوصية للأهل' : 'Parent Photo Privacy Pledge'}
                 </span>
               </div>
 
@@ -234,8 +234,8 @@ export default function PrivacyAndFaqSection() {
 
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
                 {isAr
-                  ? 'أنت بتأتمنّا على صورة طفلك عشان نصنع له ذكرى جميلة — عشان كده بنلتزم بأربع ضمانات واضحة لا استثناء فيها.'
-                  : "You trust us with your child's photo to craft a lifelong keepsake — so we protect every family with four clear, verifiable commitments."}
+                  ? 'أنت بتأتمنّا على صورة طفلك عشان نصنع له ذكرى جميلة — عشان كده بنوضح لك بصراحة الصورة بتروح فين حالياً وإيه التزامنا.'
+                  : "You trust us with your child's photo to craft a lifelong keepsake — so here is plainly where the photo goes today and what we commit to."}
               </p>
             </div>
 
@@ -284,24 +284,24 @@ export default function PrivacyAndFaqSection() {
                 <div className="space-y-1">
                   <h3 className="text-sm sm:text-base font-bold font-editorial text-white">
                     {isAr
-                      ? 'وعد جودة لوحة الشخصية في كل صفحة'
-                      : 'Artisan Character-Sheet Quality Promise'}
+                      ? 'لوحة شخصية مرجعية ومراجعة مسودة'
+                      : 'Character Sheet + Draft Review'}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     {isAr ? (
                       <>
-                        بنثبّت ملامح طفلك بلوحة شخصية مرجعية ومراجعة فنية يدوية عبر{' '}
+                        بنرسم بطلاً مستوحى من ملامح طفلك بلوحة مرجعية ومراجعة فنية عبر{' '}
                         <span className="font-numeric font-semibold text-cyan-200" dir="ltr">
                           15–25
                         </span>{' '}
-                        صفحة عشان تكون الرسومات متناسقة وحية في كل مشهد.
+                        صفحة، وبتراجع المسودة كاملة وتوافق عليها قبل الطباعة.
                       </>
                     ) : (
                       <>
-                        Every book begins with a dedicated character reference sheet and human
-                        art-direction checks across all{' '}
+                        Each book uses a character reference sheet inspired by your child and
+                        art-direction checks across{' '}
                         <span className="font-numeric font-semibold text-cyan-200">15–25</span>{' '}
-                        pages for cohesive, living storybook likeness.
+                        pages — and you approve the full draft before printing.
                       </>
                     )}
                   </p>
@@ -315,23 +315,23 @@ export default function PrivacyAndFaqSection() {
                 <div className="space-y-1">
                   <h3 className="text-sm sm:text-base font-bold font-editorial text-white">
                     {isAr
-                      ? 'توصيل سريع داخل مصر بدون أسابيع انتظار'
-                      : 'Fast Delivery in Egypt — No Weeks-Long Wait'}
+                      ? 'توصيل داخل مصر — مواعيد تقديرية'
+                      : 'Delivery in Egypt — Estimated Timing'}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     {isAr ? (
                       <>
-                        طباعة وشحن محلي داخل مصر خلال{' '}
+                        تقديرياً طباعة وشحن محلي داخل مصر خلال{' '}
                         <span className="font-numeric font-semibold text-purple-200" dir="ltr">
                           3–5
                         </span>{' '}
-أيام عمل بعد موافقتك على المسودة.
+أيام عمل بعد موافقتك على المسودة وبدء الطباعة — بنأكد الموعد على واتساب.
                       </>
                     ) : (
                       <>
-                        Local print &amp; courier delivery in Egypt in{' '}
+                        Estimated local print &amp; courier delivery in Egypt in{' '}
                         <span className="font-numeric font-semibold text-purple-200">3–5</span>{' '}
-business days after your draft approval.
+business days after draft approval and print start — confirmed on WhatsApp.
                       </>
                     )}
                   </p>
@@ -375,7 +375,7 @@ business days after your draft approval.
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
               {isAr
                 ? 'جمعنالك أهم 6 أسئلة بتسألها العائلات عن خصوصية الصور، جودة الرسومات، سرعة الشحن، وطرق الدفع — بإجابات صريحة ومباشرة.'
-                : 'Straightforward answers to the 6 questions families care about most — photo privacy, likeness consistency, delivery speed, payment security, and languages.'}
+                : 'Straightforward answers to the 6 questions families care about most — photo privacy, likeness, delivery estimates, payment, and languages.'}
             </p>
 
             <div className="glass-card-inner rounded-2xl p-4 sm:p-5 space-y-2.5 border-white/10 bg-slate-950/50">
@@ -383,8 +383,8 @@ business days after your draft approval.
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                 <span>
                   {isAr
-                    ? 'حذف تلقائي للصور أو فور طلبك في أي وقت'
-                    : 'Automatic photo purge or instant deletion on request'}
+                    ? 'حالياً الصورة على جهازك — التفاصيل في الخصوصية'
+                    : 'Photo currently stays on your device — see Privacy'}
                 </span>
               </div>
               <div className="flex items-center gap-2.5 text-xs sm:text-sm text-cyan-200 font-medium">

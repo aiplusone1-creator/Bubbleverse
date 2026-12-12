@@ -24,6 +24,7 @@ import ImmersiveBackground from '@/components/ImmersiveBackground';
 import TiltBookCard from '@/components/ui/TiltBookCard';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/hooks/useLanguage';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import { useCart } from '@/hooks/useCart';
 import {
   MERCH_CATEGORIES,
@@ -76,13 +77,13 @@ function getStockStatus(product: MerchProduct, isAr: boolean) {
   if (product.stockCount <= 10) {
     return {
       available: true,
-      label: isAr ? 'كمية محدودة' : 'Limited Stock',
+      label: isAr ? 'معاينة — أكّد التوفر على واتساب' : 'Preview — confirm availability on WhatsApp',
       className: 'bg-amber-500/15 border-amber-400/35 text-amber-200',
     };
   }
   return {
     available: true,
-    label: isAr ? 'متوفر للشحن' : 'In Stock',
+    label: isAr ? 'معاينة — أكّد التوفر على واتساب' : 'Preview — confirm availability on WhatsApp',
     className: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200',
   };
 }
@@ -90,6 +91,7 @@ function getStockStatus(product: MerchProduct, isAr: boolean) {
 export function MerchStore() {
   const { language, isRTL } = useLanguage();
   const isAr = language === 'ar';
+  usePageMeta(isAr ? 'متجر منتجات بابل فيرس (معاينة) | بابل فيرس' : 'Bubbleverse Merch (Preview) | Bubbleverse', isAr ? 'معاينة منتجات بابل فيرس — التوفر يُؤكَّد على واتساب قبل الدفع.' : 'Preview Bubbleverse merch — availability confirmed on WhatsApp before payment.');
   const shouldReduceMotion = Boolean(useReducedMotion());
   const { addMerchItem } = useCart();
 
@@ -170,8 +172,8 @@ export function MerchStore() {
       numberClass: 'text-cyan-300',
       titleAr: 'القصة المخصّصة',
       titleEn: 'Personalized Storybook',
-      descAr: 'تزرع الشجاعة واللطف وتجعل طفلك بطل حكايته بملامحه الحقيقية واسمه.',
-      descEn: 'Nurtures courage and kindness by making your child the real hero of every spread.',
+      descAr: 'تزرع الشجاعة واللطف وتجعل طفلك بطل حكايته باسمه وبطل مستوحى من ملامحه.',
+      descEn: 'Nurtures courage and kindness by making your child the hero of the story.',
     },
     {
       number: '02',
@@ -243,8 +245,8 @@ export function MerchStore() {
 
               <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl mx-auto md:mx-0 leading-relaxed">
                 {isAr
-                  ? 'مجموعة منتجات بابل فيرس الأصلية للأطفال: كورة Bub القطيفة المتلألئة، صناديق الهدايا الفاخرة، أباجورة النوم المضيئة، وشنطة الأبطال — مصممة بخامات آمنة 100% لتكمل عالم قصص طفلك المخصّصة.'
-                  : 'Discover the official Bubbleverse Kids collection: huggable iridescent Bub Plush Balls, magnetic keepsake gift boxes, silicone bedtime starlight lamps, and adventure backpacks crafted with child-safe materials.'}
+                  ? 'معاينة لمجموعة منتجات بابل فيرس للأطفال: كورة Bub القطيفة، صناديق الهدايا، أباجورة النوم، وشنطة الأبطال. المنتجات دي في مرحلة المعاينة/الإطلاق — أكّد التوفر والسعر النهائي معانا على واتساب قبل الدفع.'
+                  : 'Preview the Bubbleverse Kids collection: Bub plush balls, keepsake gift boxes, bedtime lamps, and adventure backpacks. These products are in preview/launch phase — please confirm availability and final price with us on WhatsApp before paying.'}
               </p>
 
               {/* Dynamic Live Free Bub GWP Banner */}
@@ -311,7 +313,7 @@ export function MerchStore() {
               <div className="flex flex-wrap justify-center md:justify-start items-center gap-x-6 gap-y-2.5 pt-1 text-xs sm:text-sm text-slate-300 font-medium">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
-                  <span>{isAr ? 'خامات آمنة للأطفال 0+' : 'Child-safe 0+ materials'}</span>
+                  <span>{isAr ? 'معاينة منتجات — التوفر يُؤكَّد على واتساب' : 'Product preview — availability confirmed on WhatsApp'}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <PackageCheck className="w-4 h-4 text-pink-400 shrink-0" aria-hidden="true" />
@@ -492,7 +494,7 @@ export function MerchStore() {
                     aria-label={isAr ? 'مسح البحث' : 'Clear search'}
                     className={`absolute ${
                       isRTL ? 'left-2' : 'right-2'
-                    } top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors cursor-pointer`}
+                    } top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors cursor-pointer`}
                   >
                     <X className="w-4 h-4" />
                   </button>

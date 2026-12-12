@@ -19,6 +19,7 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminSectionTabs } from '@/components/admin/AdminSectionTabs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -374,6 +375,7 @@ export default function AdminShowcase() {
   return (
     <AdminLayout>
       <div className="space-y-6 max-w-[min(100%,108rem)] mx-auto">
+        <AdminSectionTabs group="store" />
         {/* Top Midnight Magic Header */}
         <div className="glass-card rounded-3xl p-5 sm:p-6 border-white/10 space-y-5">
           <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
@@ -405,7 +407,7 @@ export default function AdminShowcase() {
                 to="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bubble-btn-outline h-10 px-4 text-xs font-bold gap-2"
+                className="bubble-btn-outline min-h-11 px-4 text-xs font-bold gap-2"
               >
                 <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{isAr ? 'معاينة الصفحة الرئيسية' : 'Live Preview'}</span>
@@ -415,7 +417,7 @@ export default function AdminShowcase() {
                 type="button"
                 variant="outline"
                 onClick={() => setIsResetDialogOpen(true)}
-                className="h-10 px-4 rounded-full bg-slate-900/75 border-white/15 text-slate-200 hover:bg-rose-500/15 hover:border-rose-400/40 hover:text-rose-200 text-xs font-semibold gap-2"
+                className="min-h-11 px-4 rounded-full bg-slate-900/75 border-white/15 text-slate-200 hover:bg-rose-500/15 hover:border-rose-400/40 hover:text-rose-200 text-xs font-semibold gap-2"
               >
                 <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{isAr ? 'استعادة الافتراضي' : 'Reset to Defaults'}</span>
@@ -424,7 +426,7 @@ export default function AdminShowcase() {
               <Button
                 type="button"
                 onClick={handleSaveAll}
-                className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2"
+                className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2"
               >
                 <Save className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{isAr ? 'حفظ كافة التغييرات' : 'Save All Changes'}</span>
@@ -490,7 +492,7 @@ export default function AdminShowcase() {
               <Button
                 type="button"
                 onClick={handleAddHeroBook}
-                className="bubble-btn-secondary h-10 px-5 text-xs font-bold gap-2"
+                className="bubble-btn-secondary min-h-11 px-5 text-xs font-bold gap-2"
               >
                 <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{isAr ? 'إضافة شريحة كتاب' : 'Add Hero Book Slide'}</span>
@@ -526,7 +528,7 @@ export default function AdminShowcase() {
                         disabled={idx === 0}
                         onClick={() => handleMoveHeroBook(idx, -1)}
                         aria-label={isAr ? 'تحريك لأعلى' : 'Move slide up'}
-                        className="h-8 w-8 rounded-full bg-slate-900/80 border-white/15 text-slate-200 hover:border-cyan-400/50 disabled:opacity-35"
+                        className="h-11 w-11 rounded-full bg-slate-900/80 border-white/15 text-slate-200 hover:border-cyan-400/50 disabled:opacity-35"
                       >
                         <ArrowUp className="w-4 h-4" aria-hidden="true" />
                       </Button>
@@ -537,7 +539,7 @@ export default function AdminShowcase() {
                         disabled={idx === showcaseConfig.heroBooks.length - 1}
                         onClick={() => handleMoveHeroBook(idx, 1)}
                         aria-label={isAr ? 'تحريك لأسفل' : 'Move slide down'}
-                        className="h-8 w-8 rounded-full bg-slate-900/80 border-white/15 text-slate-200 hover:border-cyan-400/50 disabled:opacity-35"
+                        className="h-11 w-11 rounded-full bg-slate-900/80 border-white/15 text-slate-200 hover:border-cyan-400/50 disabled:opacity-35"
                       >
                         <ArrowDown className="w-4 h-4" aria-hidden="true" />
                       </Button>
@@ -547,7 +549,7 @@ export default function AdminShowcase() {
                         variant="ghost"
                         onClick={() => handleDeleteHeroBook(idx)}
                         aria-label={isAr ? 'حذف الشريحة' : 'Delete slide'}
-                        className="h-8 w-8 rounded-full text-rose-400 hover:text-rose-200 hover:bg-rose-500/15"
+                        className="h-11 w-11 rounded-full text-rose-400 hover:text-rose-200 hover:bg-rose-500/15"
                       >
                         <Trash2 className="w-4 h-4" aria-hidden="true" />
                       </Button>
@@ -565,20 +567,20 @@ export default function AdminShowcase() {
                           boxShadow: `0 12px 30px ${slide.accentColor || '#00D9FF'}22`,
                         }}
                       >
-                        <img
+                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={slide.coverImage}
                           alt={isAr ? slide.titleAr : slide.titleEn}
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/20" />
-                        <img
+                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={slide.miniPreviewImage}
                           alt=""
                           className="absolute top-2.5 end-2.5 w-11 h-11 rounded-xl object-cover border-2 border-white/60 shadow-lg"
                         />
                         <div className="absolute inset-x-2.5 bottom-2.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/15 p-2 text-center">
                           <span
-                            className="block text-[10px] font-bold truncate"
+                            className="block text-[11px] font-bold truncate"
                             style={{ color: slide.accentColor || '#00D9FF' }}
                           >
                             {isAr ? slide.badgeAr : slide.badgeEn}
@@ -670,7 +672,7 @@ export default function AdminShowcase() {
                                 label: isAr ? story.titleAr : story.titleEn,
                               })),
                             ]}
-                            triggerClassName="h-10 text-xs"
+                            triggerClassName="min-h-11 text-xs"
                           />
                         </div>
 
@@ -727,7 +729,7 @@ export default function AdminShowcase() {
                           placeholder="/artwork/space-ship.webp"
                           className="h-9 rounded-xl bg-slate-950/90 border-white/15 text-xs font-mono text-cyan-200 flex-1"
                         />
-                        <label className="bubble-btn-outline h-9 px-3.5 text-xs font-bold gap-1.5 shrink-0">
+                        <label className="bubble-btn-outline min-h-11 px-3.5 text-xs font-bold gap-1.5 shrink-0">
                           <Upload className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{isAr ? 'رفع' : 'Upload'}</span>
                           <input
@@ -763,7 +765,7 @@ export default function AdminShowcase() {
                           placeholder="/artwork/career-astronaut.webp"
                           className="h-9 rounded-xl bg-slate-950/90 border-white/15 text-xs font-mono text-pink-200 flex-1"
                         />
-                        <label className="bubble-btn-outline h-9 px-3.5 text-xs font-bold gap-1.5 shrink-0">
+                        <label className="bubble-btn-outline min-h-11 px-3.5 text-xs font-bold gap-1.5 shrink-0">
                           <Upload className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{isAr ? 'رفع' : 'Upload'}</span>
                           <input
@@ -954,7 +956,7 @@ export default function AdminShowcase() {
                           {isAr ? 'قبل: الصورة الحقيقية' : 'Before: Real Photo'}
                         </Label>
                         <div className="flex items-center gap-2">
-                          <img
+                          <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                             src={card.primaryImage}
                             alt=""
                             className="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
@@ -993,7 +995,7 @@ export default function AdminShowcase() {
                           {isAr ? 'بعد: رسم بطل الحكاية' : 'After: Illustrated Hero'}
                         </Label>
                         <div className="flex items-center gap-2">
-                          <img
+                          <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                             src={card.secondaryImage}
                             alt=""
                             className="w-12 h-12 rounded-xl object-cover border border-cyan-400/40 shrink-0"
@@ -1042,7 +1044,7 @@ export default function AdminShowcase() {
                         type="button"
                         size="sm"
                         onClick={() => handleAddVariation(cardIdx)}
-                        className="h-8 px-3 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 text-white text-xs gap-1.5"
+                        className="min-h-11 px-3 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 text-white text-xs gap-1.5"
                       >
                         <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>{isAr ? 'إضافة مثال' : 'Add Example'}</span>
@@ -1056,7 +1058,7 @@ export default function AdminShowcase() {
                           className="glass-card-inner rounded-2xl p-3 space-y-2.5"
                         >
                           <div className="flex items-center gap-2.5">
-                            <img
+                            <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                               src={v.image}
                               alt=""
                               className="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
@@ -1073,7 +1075,7 @@ export default function AdminShowcase() {
                                 placeholder="/artwork/character-illustrated.webp"
                                 className="h-9 rounded-xl bg-slate-950/90 border-white/15 text-[11px] font-mono text-cyan-200 flex-1"
                               />
-                              <label className="bubble-btn-outline h-9 px-3 text-xs font-bold gap-1.5 shrink-0">
+                              <label className="bubble-btn-outline min-h-11 px-3 text-xs font-bold gap-1.5 shrink-0">
                                 <Upload className="w-4 h-4 shrink-0" aria-hidden="true" />
                                 <span>{isAr ? 'رفع' : 'Upload'}</span>
                                 <input
@@ -1095,7 +1097,7 @@ export default function AdminShowcase() {
                                 variant="ghost"
                                 onClick={() => handleDeleteVariation(cardIdx, vIdx)}
                                 aria-label={isAr ? 'حذف المثال' : 'Delete example'}
-                                className="h-8 w-8 rounded-full text-rose-400 hover:bg-rose-500/15 shrink-0"
+                                className="h-11 w-11 rounded-full text-rose-400 hover:bg-rose-500/15 shrink-0"
                               >
                                 <Trash2 className="w-4 h-4" aria-hidden="true" />
                               </Button>
@@ -1162,7 +1164,7 @@ export default function AdminShowcase() {
                 <Button
                   type="button"
                   onClick={handleAddReview}
-                  className="bubble-btn-emerald h-10 px-5 text-xs font-bold gap-2"
+                  className="bubble-btn-emerald min-h-11 px-5 text-xs font-bold gap-2"
                 >
                   <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{isAr ? 'إضافة رأي جديد' : 'Add Parent Review'}</span>
@@ -1215,7 +1217,7 @@ export default function AdminShowcase() {
                 <Button
                   type="button"
                   onClick={handleAddReview}
-                  className="bubble-btn-emerald h-10 px-5 text-xs font-bold gap-2"
+                  className="bubble-btn-emerald min-h-11 px-5 text-xs font-bold gap-2"
                 >
                   <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{isAr ? 'إضافة رأي جديد' : 'Add Parent Review'}</span>
@@ -1231,7 +1233,7 @@ export default function AdminShowcase() {
                     {/* Review Header: Avatar + Parent Name + Rating + Delete */}
                     <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
                       <div className="flex items-center gap-3 min-w-0">
-                        <img
+                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={rev.avatarUrl || '/placeholder.svg'}
                           alt={rev.parentName}
                           className="w-12 h-12 rounded-2xl object-cover border border-white/20 shrink-0"
@@ -1293,7 +1295,7 @@ export default function AdminShowcase() {
                           variant="ghost"
                           onClick={() => handleDeleteReview(revIdx)}
                           aria-label={isAr ? 'حذف التقييم' : 'Delete review'}
-                          className="h-8 w-8 rounded-full text-rose-400 hover:text-rose-200 hover:bg-rose-500/15"
+                          className="h-11 w-11 rounded-full text-rose-400 hover:text-rose-200 hover:bg-rose-500/15"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </Button>
@@ -1329,7 +1331,7 @@ export default function AdminShowcase() {
                             placeholder=""
                             className="h-9 rounded-xl bg-slate-950/80 border-white/15 text-[11px] font-mono text-cyan-200 flex-1"
                           />
-                          <label className="bubble-btn-outline h-9 px-3 text-xs font-bold gap-1 shrink-0">
+                          <label className="bubble-btn-outline min-h-11 px-3 text-xs font-bold gap-1 shrink-0">
                             <Upload className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <input
                               type="file"

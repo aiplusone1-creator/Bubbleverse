@@ -1379,7 +1379,7 @@ export default function AdminPdfBuilder() {
                       type="button"
                       size="sm"
                       onClick={() => bulkInputRef.current?.click()}
-                      className="bubble-btn-outline h-9 px-4 text-xs font-bold gap-1.5"
+                      className="bubble-btn-outline min-h-11 px-4 text-xs font-bold gap-1.5"
                     >
                       <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                       {isAr ? 'اختيار صور من الجهاز' : 'Browse Images'}
@@ -1390,7 +1390,7 @@ export default function AdminPdfBuilder() {
                       size="sm"
                       variant="outline"
                       onClick={handleAddEmptyPage}
-                      className="h-9 px-3 rounded-full border-white/15 bg-white/5 text-xs text-slate-200 hover:bg-white/10 gap-1"
+                      className="min-h-11 px-3 rounded-full border-white/15 bg-white/5 text-xs text-slate-200 hover:bg-white/10 gap-1"
                     >
                       <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                       {isAr ? 'صفحة' : 'Add Page'}
@@ -1402,7 +1402,7 @@ export default function AdminPdfBuilder() {
                         size="sm"
                         variant="outline"
                         onClick={handleClearAllPages}
-                        className="h-9 px-3 rounded-full border-red-400/25 bg-red-500/10 text-xs text-red-200 hover:bg-red-500/20 gap-1"
+                        className="min-h-11 px-3 rounded-full border-red-400/25 bg-red-500/10 text-xs text-red-200 hover:bg-red-500/20 gap-1"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                         {isAr ? 'مسح الكل' : 'Clear All'}
@@ -1458,10 +1458,10 @@ export default function AdminPdfBuilder() {
                           }`}
                         >
                           <GripVertical
-                            className="w-4 h-4 text-slate-500 shrink-0 cursor-grab"
+                            className="w-4 h-4 text-slate-400 shrink-0 cursor-grab"
                             aria-hidden="true"
                           />
-                          <img
+                          <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                             src={pg.imageUrl}
                             alt={`Scene ${idx + 1}`}
                             onLoad={(e) => {
@@ -1498,7 +1498,7 @@ export default function AdminPdfBuilder() {
                               {resBadge && dims && (
                                 <span
                                   title={`${resBadge.fullLabel} (${dims.width}×${dims.height}px)`}
-                                  className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold font-numeric shrink-0 ${resBadge.className}`}
+                                  className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-bold font-numeric shrink-0 ${resBadge.className}`}
                                 >
                                   {resBadge.shortLabel}
                                 </span>
@@ -1541,7 +1541,7 @@ export default function AdminPdfBuilder() {
                               aria-label={isAr ? 'نقل لأعلى' : 'Move page up'}
                               disabled={idx === 0}
                               onClick={() => moveStoryPage(idx, idx - 1)}
-                              className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 flex items-center justify-center text-slate-200"
+                              className="w-11 h-11 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 flex items-center justify-center text-slate-200"
                             >
                               <ArrowUp className="w-3.5 h-3.5" />
                             </button>
@@ -1550,7 +1550,7 @@ export default function AdminPdfBuilder() {
                               aria-label={isAr ? 'نقل لأسفل' : 'Move page down'}
                               disabled={idx === project.storyPages.length - 1}
                               onClick={() => moveStoryPage(idx, idx + 1)}
-                              className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 flex items-center justify-center text-slate-200"
+                              className="w-11 h-11 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 flex items-center justify-center text-slate-200"
                             >
                               <ArrowDown className="w-3.5 h-3.5" />
                             </button>
@@ -1558,7 +1558,7 @@ export default function AdminPdfBuilder() {
                               type="button"
                               aria-label={isAr ? 'حذف الصفحة' : 'Delete page'}
                               onClick={() => handleDeletePage(idx)}
-                              className="w-8 h-8 rounded-lg bg-red-500/10 hover:bg-red-500/25 flex items-center justify-center text-red-300"
+                              className="w-11 h-11 rounded-lg bg-red-500/10 hover:bg-red-500/25 flex items-center justify-center text-red-300"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -1593,7 +1593,7 @@ export default function AdminPdfBuilder() {
                         </h3>
                         {activeBadge && activeDims && (
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold font-numeric ${activeBadge.className}`}
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold font-numeric ${activeBadge.className}`}
                           >
                             <span>{activeBadge.shortLabel}</span>
                             <span className="opacity-80">
@@ -2181,7 +2181,7 @@ export default function AdminPdfBuilder() {
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                 <div className="rounded-xl bg-slate-900/75 border border-white/10 p-2.5">
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[11px] text-slate-400">
                     {isAr ? 'مقاس الداخلي' : 'Interior Size'}
                   </div>
                   <div className="text-xs font-bold text-cyan-200 font-numeric mt-0.5">
@@ -2189,7 +2189,7 @@ export default function AdminPdfBuilder() {
                   </div>
                 </div>
                 <div className="rounded-xl bg-slate-900/75 border border-white/10 p-2.5">
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[11px] text-slate-400">
                     {isAr ? 'الصفحات الداخلية' : 'Interior Pages'}
                   </div>
                   <div className="text-xs font-bold text-white font-numeric mt-0.5">
@@ -2197,7 +2197,7 @@ export default function AdminPdfBuilder() {
                   </div>
                 </div>
                 <div className="rounded-xl bg-slate-900/75 border border-white/10 p-2.5">
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[11px] text-slate-400">
                     {isAr ? 'سُمك الكعب' : 'Spine Width'}
                   </div>
                   <div className="text-xs font-bold text-amber-200 font-numeric mt-0.5">
@@ -2205,7 +2205,7 @@ export default function AdminPdfBuilder() {
                   </div>
                 </div>
                 <div className="rounded-xl bg-slate-900/75 border border-white/10 p-2.5">
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[11px] text-slate-400">
                     {isAr ? 'غلاف KDP الكامل' : 'Cover Wrap'}
                   </div>
                   <div className="text-xs font-bold text-pink-200 font-numeric mt-0.5">
@@ -2342,7 +2342,7 @@ export default function AdminPdfBuilder() {
                           variant="outline"
                           disabled={activeSheetIndex <= 0}
                           onClick={() => setActiveSheetIndex((i) => Math.max(0, i - 1))}
-                          className="h-10 px-4 rounded-full border-white/15 bg-white/5 text-xs text-white"
+                          className="min-h-11 px-4 rounded-full border-white/15 bg-white/5 text-xs text-white"
                         >
                           <PrevIcon className="w-4 h-4 me-1" />
                           {isAr ? 'السابق' : 'Previous'}
@@ -2372,7 +2372,7 @@ export default function AdminPdfBuilder() {
                               Math.min(expanded.sheets.length - 1, i + 1)
                             )
                           }
-                          className="h-10 px-4 rounded-full border-white/15 bg-white/5 text-xs text-white"
+                          className="min-h-11 px-4 rounded-full border-white/15 bg-white/5 text-xs text-white"
                         >
                           {isAr ? 'التالي' : 'Next'}
                           <NextIcon className="w-4 h-4 ms-1" />
@@ -2419,7 +2419,7 @@ export default function AdminPdfBuilder() {
                       type="button"
                       variant="outline"
                       onClick={() => setFrontBackSide('front')}
-                      className={`h-10 px-4 rounded-full text-xs font-bold ${
+                      className={`min-h-11 px-4 rounded-full text-xs font-bold ${
                         frontBackSide === 'front'
                           ? 'bg-cyan-500/25 border-cyan-400/50 text-white'
                           : 'bg-white/5 border-white/15 text-slate-300'
@@ -2431,7 +2431,7 @@ export default function AdminPdfBuilder() {
                       type="button"
                       variant="outline"
                       onClick={() => setFrontBackSide('back')}
-                      className={`h-10 px-4 rounded-full text-xs font-bold ${
+                      className={`min-h-11 px-4 rounded-full text-xs font-bold ${
                         frontBackSide === 'back'
                           ? 'bg-pink-500/25 border-pink-400/50 text-white'
                           : 'bg-white/5 border-white/15 text-slate-300'

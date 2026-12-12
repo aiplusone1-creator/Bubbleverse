@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   Settings,
   Save,
@@ -17,6 +18,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminSectionTabs } from '@/components/admin/AdminSectionTabs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -115,6 +117,15 @@ function validateBackupPayload(rawJson: string): {
 
 export default function AdminConfig() {
   const { isRTL } = useLanguage();
+  const location = useLocation();
+
+  // Settings tabs deep-link to sections on this page (#contact-payment /
+  // #shipping / #backup); scroll the anchored section into view.
+  useEffect(() => {
+    if (!location.hash) return;
+    const target = document.querySelector(location.hash);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [location.hash]);
   const [config, setConfig] = useState<StoreConfigRecord>(() => getStoreConfig());
   const [summary, setSummary] = useState(() => readLocalSummary());
   const [showPasscode, setShowPasscode] = useState(false);
@@ -233,6 +244,7 @@ export default function AdminConfig() {
   return (
     <AdminLayout>
       <div dir={isRTL ? 'rtl' : 'ltr'} className="space-y-6 max-w-[min(100%,108rem)] mx-auto">
+        <AdminSectionTabs group="settings" />
         {/* Page Header */}
         <div className="space-y-1">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-editorial flex items-center gap-3">
@@ -252,7 +264,7 @@ export default function AdminConfig() {
 
         <form onSubmit={handleSave} className="space-y-6">
           {/* WhatsApp & Order Policies */}
-          <section className="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <section id="contact-payment" className="glass-card rounded-3xl p-5 sm:p-6 space-y-5 scroll-mt-24">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0">
                 <Phone className="w-5 h-5 text-emerald-300" />
@@ -285,11 +297,15 @@ export default function AdminConfig() {
                   dir="ltr"
                   value={config.whatsappPhone}
                   onChange={(e) => setConfig({ ...config, whatsappPhone: e.target.value })}
-                  placeholder={isRTL ? 'غير مُعدّ بعد' : 'NOT CONFIGURED' }
+                  placeholder="+201000644544"
                   className="bg-slate-950/75 border-white/15 focus-visible:border-cyan-400/60 text-white font-numeric rounded-xl h-11"
                 />
                 {!whatsappConfigured && (
-                  <p className="text-[11px] font-semibold text-amber-300">{notConfigured}</p>
+                  <p className="text-xs font-semibold text-amber-300">
+                    {isRTL
+                      ? 'لسه ما اتحفظش رقم — الرقم المؤقت المستخدم حالياً: +201000644544'
+                      : 'No number saved yet — temporary number in use: +201000644544'}
+                  </p>
                 )}
               </div>
 
@@ -318,7 +334,7 @@ export default function AdminConfig() {
                 />
               </div>
 
-              <div className="space-y-1.5">
+              <div id="shipping" className="space-y-1.5 scroll-mt-28">
                 <label
                   htmlFor="store-free-shipping"
                   className="text-xs font-semibold text-slate-200 flex items-center gap-1.5"
@@ -469,7 +485,7 @@ export default function AdminConfig() {
                   value={config.adminPasscode}
                   onChange={(e) => setConfig({ ...config, adminPasscode: e.target.value })}
                   autoComplete="off"
-                  className="bg-slate-950/80 border-white/15 focus-visible:border-amber-400/60 text-white font-numeric rounded-xl h-11 pr-11"
+                  className="bg-slate-950/80 border-white/15 focus-visible:border-amber-400/60 text-white font-numeric rounded-xl h-11 pr-12"
                 />
                 <button
                   type="button"
@@ -483,7 +499,7 @@ export default function AdminConfig() {
                         ? 'إظهار رمز الدخول'
                         : 'Show passcode'
                   }
-                  className="absolute right-2 h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+                  className="absolute right-1 h-11 w-11 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
                 >
                   {showPasscode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -503,7 +519,7 @@ export default function AdminConfig() {
         </form>
 
         {/* Complete Local Backup & Restore Center */}
-        <section className="glass-card rounded-3xl p-5 sm:p-6 space-y-5 border-purple-400/25">
+        <section id="backup" className="glass-card rounded-3xl p-5 sm:p-6 space-y-5 border-purple-400/25 scroll-mt-24">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               <div className="h-10 w-10 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center shrink-0 mt-0.5">
@@ -625,7 +641,7 @@ export default function AdminConfig() {
             <Button
               type="button"
               onClick={handleDownloadBackup}
-              className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2"
+              className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2"
             >
               <Download className="w-4 h-4" />
               <span>{isRTL ? 'تنزيل النسخة الاحتياطية الكاملة' : 'Download Full JSON Backup'}</span>
@@ -641,7 +657,7 @@ export default function AdminConfig() {
             <Button
               type="button"
               onClick={() => restoreInputRef.current?.click()}
-              className="bubble-btn bubble-btn-outline h-10 px-5 text-xs font-bold gap-2"
+              className="bubble-btn bubble-btn-outline min-h-11 px-5 text-xs font-bold gap-2"
             >
               <Upload className="w-4 h-4" />
               <span>{isRTL ? 'استعادة من ملف نسخة احتياطية' : 'Restore From JSON File'}</span>

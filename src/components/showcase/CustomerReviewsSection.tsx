@@ -65,18 +65,8 @@ export default function CustomerReviewsSection({
   const [config] = useState(() => getShowcaseConfig());
 
   const paymentMethods = isAr
-    ? [
-        'فودافون كاش',
-        'إنستاباي',
-        'آبل باي',
-        'فيزا وماستركارد',
-      ]
-    : [
-        'Vodafone Cash',
-        'InstaPay',
-        'Apple Pay',
-        'Visa & Mastercard',
-      ];
+    ? ['فودافون كاش (يدوي)', 'إنستاباي (يدوي)', 'تأكيد الطلب على واتساب']
+    : ['Vodafone Cash (manual)', 'InstaPay (manual)', 'Order confirmation on WhatsApp'];
 
   const handleCreateCustom = () => {
     if (onStartCreating) {
@@ -100,28 +90,28 @@ export default function CustomerReviewsSection({
           <div className="inline-flex items-center justify-center gap-2.5 text-emerald-300">
             <Heart className="w-6 h-6 text-emerald-400 shrink-0" aria-hidden="true" />
             <span className="text-sm sm:text-base font-semibold text-emerald-200/95">
-              {isAr ? 'فرحة بتوصل لكل بيت' : 'Real Parent Stories'}
+              {isAr ? 'نماذج توضيحية لآراء الأهالي' : 'Sample Parent Reviews'}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-editorial leading-tight text-white text-balance">
             {isAr ? (
               <>
-                كلام أمهات وآباء{' '}
-                <span className="text-magical">جرّبوا السحر بنفسهم</span>
+                نماذج توضيحية:{' '}
+                <span className="text-magical">كلام أمهات وآباء</span>
               </>
             ) : (
               <>
-                Hear From Parents Who{' '}
-                <span className="text-magical">Saw the Magic Firsthand</span>
+                Sample Reviews:{' '}
+                <span className="text-magical">What Parents Say</span>
               </>
             )}
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
             {isAr
-              ? 'رسائل حقيقية ومواقف دافئة من عائلات استلمت قصص أطفالها في مصر.'
-              : 'Heartwarming notes and unboxing moments from families across Egypt.'}
+              ? 'دي أمثلة توضيحية لشكل الآراء، مش تقييمات شراء موثّقة — هننشر آراء حقيقية موثّقة لما توصلنا.'
+              : 'These are illustrative sample reviews, not verified purchases — verified customer reviews will replace them as they arrive.'}
           </p>
         </motion.div>
 
@@ -226,8 +216,8 @@ export default function CustomerReviewsSection({
         <div className="glass-card rounded-3xl p-6 text-center space-y-4 border-white/10">
           <p className="text-xs sm:text-sm text-slate-300 font-semibold">
             {isAr
-              ? 'طرق دفع محلية وآمنة داخل مصر'
-              : 'Trusted Local Payment Options Across Egypt'}
+              ? 'الدفع الحالي داخل مصر: تحويل يدوي وتأكيد على واتساب'
+              : 'Current payment in Egypt: manual transfer, confirmed on WhatsApp'}
           </p>
 
           <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3">

@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminSectionTabs } from '@/components/admin/AdminSectionTabs';
 import { StatsCard } from '@/components/admin/StatsCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -778,6 +779,12 @@ export function AdminMerch() {
   return (
     <AdminLayout>
       <div dir={isRTL ? 'rtl' : 'ltr'} className="max-w-[min(100%,108rem)] mx-auto space-y-6">
+        <AdminSectionTabs group="store" />
+        <p role="note" className="rounded-2xl border border-amber-400/35 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-200">
+          {isAr
+            ? 'تنبيه: أرقام المخزون هنا بيانات محلية للتجربة والإدخال اليدوي — مش مخزوناً حقيقياً متصلاً بمخزن أو مبيعات فعلية.'
+            : 'Note: stock numbers here are local demo/manual-entry data — not a real inventory connected to a warehouse or live sales.'}
+        </p>
         {/* Page Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
@@ -823,7 +830,7 @@ export function AdminMerch() {
             <Button
               type="button"
               onClick={openAddProductModal}
-              className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2"
+              className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2"
             >
               <Plus className="w-4 h-4" />
               <span>{isAr ? 'إضافة منتج براند جديد' : 'Add New Merch Product'}</span>
@@ -946,7 +953,7 @@ export function AdminMerch() {
             aria-selected={activeTab === 'catalog'}
             aria-controls="merch-panel-catalog"
             onClick={() => setActiveTab('catalog')}
-            className={`flex-1 min-w-[220px] min-h-[46px] px-5 py-2.5 rounded-2xl flex items-center justify-center gap-2.5 text-sm font-bold transition-all cursor-pointer border ${
+            className={`flex-1 min-w-[150px] min-h-[46px] px-5 py-2.5 rounded-2xl flex items-center justify-center gap-2.5 text-sm font-bold transition-all cursor-pointer border ${
               activeTab === 'catalog'
                 ? 'bg-gradient-to-r from-cyan-500/20 via-purple-500/20 to-pink-500/15 text-white border-cyan-400/40 shadow-[0_0_24px_rgba(0,217,255,0.16)]'
                 : 'bg-transparent text-slate-300 border-transparent hover:bg-white/5 hover:text-white'
@@ -978,7 +985,7 @@ export function AdminMerch() {
             aria-selected={activeTab === 'gwp'}
             aria-controls="merch-panel-gwp"
             onClick={() => setActiveTab('gwp')}
-            className={`flex-1 min-w-[220px] min-h-[46px] px-5 py-2.5 rounded-2xl flex items-center justify-center gap-2.5 text-sm font-bold transition-all cursor-pointer border ${
+            className={`flex-1 min-w-[150px] min-h-[46px] px-5 py-2.5 rounded-2xl flex items-center justify-center gap-2.5 text-sm font-bold transition-all cursor-pointer border ${
               activeTab === 'gwp'
                 ? 'bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/15 text-white border-pink-400/40 shadow-[0_0_24px_rgba(244,114,182,0.18)]'
                 : 'bg-transparent text-slate-300 border-transparent hover:bg-white/5 hover:text-white'
@@ -1048,7 +1055,7 @@ export function AdminMerch() {
                     type="button"
                     onClick={() => setLowStockOnly((prev) => !prev)}
                     aria-pressed={lowStockOnly}
-                    className={`min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                    className={`min-h-11 px-3.5 rounded-full text-xs font-semibold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                       lowStockOnly
                         ? 'bg-amber-500/20 text-amber-200 border-amber-400/45'
                         : 'bg-white/5 text-slate-300 border-white/15 hover:bg-white/10 hover:text-white'
@@ -1066,7 +1073,7 @@ export function AdminMerch() {
                     type="button"
                     variant="outline"
                     onClick={() => setConfirmResetCatalogOpen(true)}
-                    className="h-10 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white text-xs font-semibold gap-2"
+                    className="min-h-11 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white text-xs font-semibold gap-2"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>
@@ -1081,7 +1088,7 @@ export function AdminMerch() {
                 <button
                   type="button"
                   onClick={() => setCategoryFilter('all')}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
+                  className={`min-h-11 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
                     categoryFilter === 'all'
                       ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 border-cyan-300 shadow-[0_0_20px_rgba(0,217,255,0.28)]'
                       : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-cyan-400/40 hover:text-white'
@@ -1096,7 +1103,7 @@ export function AdminMerch() {
                     key={cat.id}
                     type="button"
                     onClick={() => setCategoryFilter(cat.id)}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
+                    className={`min-h-11 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
                       categoryFilter === cat.id
                         ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-pink-400/50 shadow-[0_0_20px_rgba(168,85,247,0.3)]'
                         : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-purple-400/40 hover:text-white'
@@ -1143,7 +1150,7 @@ export function AdminMerch() {
                   <Button
                     type="button"
                     onClick={openAddProductModal}
-                    className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2"
+                    className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{isAr ? 'إضافة منتج جديد' : 'Add Merch Product'}</span>
@@ -1170,7 +1177,7 @@ export function AdminMerch() {
                     >
                       {/* Thumbnail & Top Badges */}
                       <div className="relative h-48 bg-slate-950/90 overflow-hidden">
-                        <img
+                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={product.coverImage}
                           alt={primaryName}
                           loading="lazy"
@@ -1244,14 +1251,14 @@ export function AdminMerch() {
                           className="glass-card-inner rounded-2xl p-3 grid grid-cols-1 gap-2 text-center font-numeric"
                         >
                           <div className="space-y-0.5">
-                            <span className="block text-[10px] uppercase tracking-wide text-slate-400 font-semibold">
+                            <span className="block text-[11px] uppercase tracking-wide text-slate-400 font-semibold">
                               EGP
                             </span>
                             <span className="block text-sm font-extrabold text-cyan-300">
                               {formatNumber(product.priceEgp)}
                             </span>
                             {product.compareAtEgp && product.compareAtEgp > product.priceEgp && (
-                              <span className="block text-[10px] text-slate-500 line-through">
+                              <span className="block text-[11px] text-slate-400 line-through">
                                 {formatNumber(product.compareAtEgp)}
                               </span>
                             )}
@@ -1504,7 +1511,7 @@ export function AdminMerch() {
 
                 {/* Selected Gift Preview + Dropdown */}
                 <div className="glass-card-inner rounded-2xl p-4 flex flex-col sm:flex-row gap-4 items-center">
-                  <img
+                  <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                     src={draftGwp.coverImage || '/artwork/merch-plush.webp'}
                     alt={isAr ? draftGwp.titleAr : draftGwp.titleEn}
                     className="w-24 h-24 rounded-2xl object-cover border border-pink-400/35 shrink-0 bg-slate-950"
@@ -1851,7 +1858,7 @@ export function AdminMerch() {
                           key={c.code}
                           type="button"
                           onClick={() => setSimCountry(c.code)}
-                          className={`min-h-[42px] px-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                          className={`min-h-11 px-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                             active
                               ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50 shadow-[0_0_16px_rgba(0,217,255,0.18)]'
                               : 'bg-slate-950/70 text-slate-300 border-white/10 hover:border-white/25'
@@ -1887,7 +1894,7 @@ export function AdminMerch() {
                         key={count}
                         type="button"
                         onClick={() => setSimBookCount(count)}
-                        className={`min-h-[40px] rounded-xl text-xs font-bold font-numeric border transition-all cursor-pointer ${
+                        className={`min-h-11 rounded-xl text-xs font-bold font-numeric border transition-all cursor-pointer ${
                           simBookCount === count
                             ? 'bg-gradient-to-r from-purple-500/30 to-pink-500/25 text-white border-pink-400/50'
                             : 'bg-slate-950/70 text-slate-300 border-white/10 hover:border-white/25'
@@ -1966,7 +1973,7 @@ export function AdminMerch() {
                   ) : simEvaluation.unlocked ? (
                     <div className="rounded-2xl p-4 bg-gradient-to-br from-emerald-500/18 via-cyan-500/12 to-pink-500/15 border border-emerald-400/45 space-y-3">
                       <div className="flex items-center gap-3">
-                        <img
+                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={draftGwp.coverImage || '/artwork/merch-plush.webp'}
                           alt=""
                           className="w-14 h-14 rounded-xl object-cover border border-emerald-400/40 shrink-0"
@@ -2032,25 +2039,25 @@ export function AdminMerch() {
                     className="glass-card-inner rounded-2xl p-3 grid grid-cols-2 gap-2.5 text-xs font-numeric"
                   >
                     <div>
-                      <span className="block text-[10px] text-slate-400">Paid Subtotal</span>
+                      <span className="block text-[11px] text-slate-400">Paid Subtotal</span>
                       <span className="font-bold text-white">
                         {formatMoney(simEvaluation.paidSubtotal, simCountry, 'en')}
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-slate-400">Country Threshold</span>
+                      <span className="block text-[11px] text-slate-400">Country Threshold</span>
                       <span className="font-bold text-cyan-300">
                         {formatMoney(simEvaluation.thresholdSubtotal, simCountry, 'en')}
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-slate-400">Remaining Amount</span>
+                      <span className="block text-[11px] text-slate-400">Remaining Amount</span>
                       <span className="font-bold text-amber-200">
                         {formatMoney(simEvaluation.remainingAmount, simCountry, 'en')}
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-slate-400">Remaining Books</span>
+                      <span className="block text-[11px] text-slate-400">Remaining Books</span>
                       <span className="font-bold text-purple-200">
                         {formatNumber(simEvaluation.remainingBooks)}
                       </span>
@@ -2083,7 +2090,7 @@ export function AdminMerch() {
         >
           <DialogContent
             dir={isRTL ? 'rtl' : 'ltr'}
-            className="max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-cyan-400/25 text-white shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
+            className="w-[calc(100vw-2rem)] max-w-3xl max-h-[90dvh] overflow-y-auto rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-cyan-400/25 text-white shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
           >
             {editing && (
               <form onSubmit={handleSaveProduct} className="space-y-5">
@@ -2110,7 +2117,7 @@ export function AdminMerch() {
                 {/* Cover Image Path & Verified Presets */}
                 <div className="glass-card-inner rounded-2xl p-4 space-y-3">
                   <div className="flex flex-col sm:flex-row gap-4 items-center">
-                    <img
+                    <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                       src={editing.coverImage || '/artwork/merch-plush.webp'}
                       alt={isAr ? 'معاينة صورة المنتج' : 'Product preview'}
                       className="w-24 h-24 rounded-2xl object-cover border border-cyan-400/35 shrink-0 bg-slate-950"
@@ -2147,7 +2154,7 @@ export function AdminMerch() {
                                 : 'border-white/10 opacity-75 hover:opacity-100'
                             }`}
                           >
-                            <img
+                            <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                               src={imgPath}
                               alt=""
                               className="w-full h-full object-cover"
@@ -2426,7 +2433,7 @@ export function AdminMerch() {
                       size="sm"
                       variant="outline"
                       onClick={handleAddVariant}
-                      className="h-8 px-3 rounded-full border-purple-400/35 bg-purple-500/10 text-purple-200 hover:bg-purple-500/20 text-[11px] gap-1"
+                      className="min-h-11 px-3 rounded-full border-purple-400/35 bg-purple-500/10 text-purple-200 hover:bg-purple-500/20 text-[11px] gap-1"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>{isAr ? 'إضافة مقاس' : 'Add Variant'}</span>
@@ -2513,13 +2520,13 @@ export function AdminMerch() {
                     type="button"
                     variant="outline"
                     onClick={() => setEditing(null)}
-                    className="h-10 px-5 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 text-xs"
+                    className="min-h-11 px-5 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 text-xs"
                   >
                     {isAr ? 'إلغاء' : 'Cancel'}
                   </Button>
                   <Button
                     type="submit"
-                    className="bubble-btn bubble-btn-primary h-10 px-6 text-xs font-bold gap-2"
+                    className="bubble-btn bubble-btn-primary min-h-11 px-6 text-xs font-bold gap-2"
                   >
                     <Save className="w-4 h-4" />
                     <span>
@@ -2547,7 +2554,7 @@ export function AdminMerch() {
         >
           <DialogContent
             dir={isRTL ? 'rtl' : 'ltr'}
-            className="max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-red-400/30 text-white"
+            className="w-[calc(100vw-2rem)] max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-red-400/30 text-white"
           >
             <DialogHeader className="text-start">
               <DialogTitle className="text-lg font-extrabold flex items-center gap-2 text-red-200">
@@ -2566,14 +2573,14 @@ export function AdminMerch() {
                 type="button"
                 variant="outline"
                 onClick={() => setConfirmDelete(null)}
-                className="h-10 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 text-xs"
+                className="min-h-11 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 text-xs"
               >
                 {isAr ? 'تراجع' : 'Cancel'}
               </Button>
               <Button
                 type="button"
                 onClick={handleConfirmDeleteProduct}
-                className="h-10 px-5 rounded-full bg-red-500/85 hover:bg-red-500 text-white text-xs font-bold gap-1.5"
+                className="min-h-11 px-5 rounded-full bg-red-500/85 hover:bg-red-500 text-white text-xs font-bold gap-1.5"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>{isAr ? 'تأكيد الحذف' : 'Delete Product'}</span>
@@ -2589,7 +2596,7 @@ export function AdminMerch() {
         >
           <DialogContent
             dir={isRTL ? 'rtl' : 'ltr'}
-            className="max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-amber-400/30 text-white"
+            className="w-[calc(100vw-2rem)] max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-amber-400/30 text-white"
           >
             <DialogHeader className="text-start">
               <DialogTitle className="text-lg font-extrabold flex items-center gap-2 text-amber-200">
@@ -2609,14 +2616,14 @@ export function AdminMerch() {
                 type="button"
                 variant="outline"
                 onClick={() => setConfirmResetCatalogOpen(false)}
-                className="h-10 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 text-xs"
+                className="min-h-11 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 text-xs"
               >
                 {isAr ? 'إلغاء' : 'Cancel'}
               </Button>
               <Button
                 type="button"
                 onClick={handleConfirmResetCatalog}
-                className="h-10 px-5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold gap-1.5"
+                className="min-h-11 px-5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold gap-1.5"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>{isAr ? 'استعادة الآن' : 'Reset Collection'}</span>
@@ -2629,7 +2636,7 @@ export function AdminMerch() {
         <Dialog open={confirmResetGwpOpen} onOpenChange={setConfirmResetGwpOpen}>
           <DialogContent
             dir={isRTL ? 'rtl' : 'ltr'}
-            className="max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-pink-400/30 text-white"
+            className="w-[calc(100vw-2rem)] max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-pink-400/30 text-white"
           >
             <DialogHeader className="text-start">
               <DialogTitle className="text-lg font-extrabold flex items-center gap-2 text-pink-200">
@@ -2649,14 +2656,14 @@ export function AdminMerch() {
                 type="button"
                 variant="outline"
                 onClick={() => setConfirmResetGwpOpen(false)}
-                className="h-10 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 text-xs"
+                className="min-h-11 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 text-xs"
               >
                 {isAr ? 'إلغاء' : 'Cancel'}
               </Button>
               <Button
                 type="button"
                 onClick={handleConfirmResetGwp}
-                className="h-10 px-5 rounded-full bg-pink-500 hover:bg-pink-400 text-white text-xs font-bold gap-1.5"
+                className="min-h-11 px-5 rounded-full bg-pink-500 hover:bg-pink-400 text-white text-xs font-bold gap-1.5"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>{isAr ? 'استعادة الافتراضي' : 'Reset Defaults'}</span>

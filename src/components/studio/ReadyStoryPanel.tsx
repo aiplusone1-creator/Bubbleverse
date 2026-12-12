@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, ChevronLeft, ChevronRight, FileDown, Loader2, Save, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -27,6 +27,7 @@ interface ReadyStoryPanelProps {
  * Trial mode: no AI likeness claim; art is from the existing library.
  */
 export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
+  const [searchParams] = useSearchParams();
   const [orderId, setOrderId] = useState('');
   const [childName, setChildName] = useState(isAr ? 'ليان' : 'Layan');
   const [childAge, setChildAge] = useState('6');
@@ -67,6 +68,22 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
     setLanguage(item.storyLanguage === 'en' ? 'en' : 'ar');
     setPageCount(item.pagesCount && item.pagesCount > 15 ? 25 : 15);
   };
+
+  // Preselect from /admin/studio?order=<id> (اعمل القصة buttons) — also
+  // accepts the older ?orderId= used by existing deep links.
+  const preselectedRef = useRef(false);
+  useEffect(() => {
+    if (preselectedRef.current) return;
+    const param = searchParams.get('order') ?? searchParams.get('orderId');
+    if (!param) return;
+    const match = orders.find((o) => o.id === param || o.reference === param);
+    if (match) {
+      preselectedRef.current = true;
+      applyOrder(match.id);
+    }
+    // applyOrder is stable enough for this one-shot preselect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [orders, searchParams]);
 
   const generate = () => {
     const name = childName.trim();
@@ -133,7 +150,7 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
 
   const scene = draft && previewIndex > 0 ? draft.pages[previewIndex - 1] : null;
   const selectClass =
-    'h-10 w-full rounded-xl bg-slate-950/75 border border-white/15 px-3 text-sm text-white';
+    'h-11 w-full rounded-xl bg-slate-950/75 border border-white/15 px-3 text-sm text-white';
 
   return (
     <section className="glass-card rounded-3xl p-5 sm:p-6 border-emerald-400/25 space-y-5" aria-label={isAr ? 'قصة جاهزة في خطوة واحدة' : 'Ready story in one step'}>
@@ -156,8 +173,12 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
         </Badge>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <label className="space-y-1 text-xs text-slate-200 col-span-2">
+      <h3 className="text-base font-extrabold text-white flex items-center gap-2">
+        <span className="w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-sm font-numeric flex items-center justify-center shrink-0">1</span>
+        {isAr ? 'البيانات' : 'Details'}
+      </h3>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <label className="space-y-1 text-xs text-slate-200 sm:col-span-2">
           {isAr ? 'من طلب موجود (اختياري)' : 'From an existing order (optional)'}
           <select className={selectClass} value={orderId} onChange={(e) => applyOrder(e.target.value)}>
             <option value="">{isAr ? 'إدخال يدوي' : 'Manual input'}</option>
@@ -170,11 +191,11 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
         </label>
         <label className="space-y-1 text-xs text-slate-200">
           {isAr ? 'اسم الطفل' : 'Child name'}
-          <Input value={childName} onChange={(e) => setChildName(e.target.value)} className="bg-slate-950/75 border-white/15 text-white" />
+          <Input value={childName} onChange={(e) => setChildName(e.target.value)} className="h-11 bg-slate-950/75 border-white/15 text-white" />
         </label>
         <label className="space-y-1 text-xs text-slate-200">
           {isAr ? 'العمر' : 'Age'}
-          <Input value={childAge} onChange={(e) => setChildAge(e.target.value)} inputMode="numeric" className="bg-slate-950/75 border-white/15 text-white" />
+          <Input value={childAge} onChange={(e) => setChildAge(e.target.value)} inputMode="numeric" className="h-11 bg-slate-950/75 border-white/15 text-white" />
         </label>
         <label className="space-y-1 text-xs text-slate-200">
           {isAr ? 'النوع' : 'Gender'}
@@ -207,12 +228,12 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
             <option value={25}>25</option>
           </select>
         </label>
-        <label className="space-y-1 text-xs text-slate-200 col-span-2">
+        <label className="space-y-1 text-xs text-slate-200 sm:col-span-2">
           {isAr ? 'صورة الطفل للإهداء (اختياري، بتفضل على الجهاز)' : 'Child photo for dedication (optional, stays on device)'}
           <Input
             type="file"
             accept="image/*"
-            className="bg-slate-950/75 border-white/15 text-white"
+            className="h-11 bg-slate-950/75 border-white/15 text-white"
             onChange={(e) => {
               const file = e.target.files?.[0];
               setPhotoUrl(file ? URL.createObjectURL(file) : null);
@@ -221,16 +242,24 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
         </label>
       </div>
 
-      <Button type="button" onClick={generate} className="h-11 px-6 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold gap-2">
+      <Button type="button" onClick={generate} className="h-11 w-full sm:w-auto px-6 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold gap-2">
         <BookOpen className="w-5 h-5" aria-hidden="true" />
         {isAr ? 'ولّد القصة الجاهزة' : 'Generate Ready Story'}
       </Button>
 
       {draft && (
+        <>
+        <h3 className="text-base font-extrabold text-white flex items-center gap-2">
+          <span className="w-7 h-7 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-sm font-numeric flex items-center justify-center shrink-0">2</span>
+          {isAr ? 'المعاينة والتعديل' : 'Preview & edit'}
+          <span className="text-slate-400 font-normal text-sm">·</span>
+          <span className="w-7 h-7 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-sm font-numeric flex items-center justify-center shrink-0">3</span>
+          {isAr ? 'التصدير' : 'Export'}
+        </h3>
         <div className="grid lg:grid-cols-2 gap-5 items-start">
           <div className="space-y-3">
             <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-slate-950">
-              <img
+              <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                 src={previewIndex === 0 ? draft.pages[0]?.imageUrl : scene?.imageUrl}
                 alt={draft.storyTitle}
                 className="w-full aspect-square object-cover"
@@ -243,7 +272,7 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
               )}
             </div>
             <div className="flex items-center justify-between gap-3">
-              <Button type="button" variant="outline" className="rounded-full" disabled={previewIndex === 0} onClick={() => setPreviewIndex((i) => Math.max(0, i - 1))}>
+              <Button type="button" variant="outline" className="rounded-full min-h-11 px-4" disabled={previewIndex === 0} onClick={() => setPreviewIndex((i) => Math.max(0, i - 1))}>
                 <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                 {isAr ? 'السابق' : 'Prev'}
               </Button>
@@ -252,7 +281,7 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
                   ? isAr ? 'الغلاف' : 'Cover'
                   : `${isAr ? 'مشهد' : 'Scene'} ${previewIndex} / ${draft.pages.length}`}
               </span>
-              <Button type="button" variant="outline" className="rounded-full" disabled={previewIndex >= draft.pages.length} onClick={() => setPreviewIndex((i) => Math.min(draft.pages.length, i + 1))}>
+              <Button type="button" variant="outline" className="rounded-full min-h-11 px-4" disabled={previewIndex >= draft.pages.length} onClick={() => setPreviewIndex((i) => Math.min(draft.pages.length, i + 1))}>
                 {isAr ? 'التالي' : 'Next'}
                 <ChevronLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
               </Button>
@@ -302,6 +331,7 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
             </div>
           </div>
         </div>
+        </>
       )}
     </section>
   );

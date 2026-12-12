@@ -401,7 +401,7 @@ export default function MerchDetail() {
           >
             <Link
               to="/"
-              className="hover:text-primary transition-colors min-h-[32px] inline-flex items-center"
+              className="hover:text-primary transition-colors min-h-[44px] inline-flex items-center"
             >
               {language === 'ar' ? 'الرئيسية' : 'Home'}
             </Link>
@@ -411,7 +411,7 @@ export default function MerchDetail() {
             />
             <Link
               to="/merch"
-              className="hover:text-primary transition-colors min-h-[32px] inline-flex items-center"
+              className="hover:text-primary transition-colors min-h-[44px] inline-flex items-center"
             >
               {language === 'ar' ? 'متجر بابل' : 'Bubbleverse Merch'}
             </Link>
@@ -596,7 +596,7 @@ export default function MerchDetail() {
                       <PackageCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>
                         {language === 'ar'
-                          ? 'متوفر للشحن السريع'
+                          ? 'معاينة — أكّد التوفر على واتساب قبل الدفع'
                           : 'In Stock — Fast Dispatch'}
                       </span>
                       {product.stockCount <= 10 && (
@@ -841,7 +841,7 @@ export default function MerchDetail() {
                           ? 'مثال: زين، ليلى، عمر...'
                           : 'e.g. Zain, Layla, Omar...'
                       }
-                      className="h-12 rounded-2xl bg-slate-950/80 border-white/15 text-white placeholder:text-slate-500 pe-11"
+                      className="h-12 rounded-2xl bg-slate-950/80 border-white/15 text-white placeholder:text-slate-400 pe-11"
                     />
                     {ribbonName && (
                       <button
@@ -850,7 +850,7 @@ export default function MerchDetail() {
                         aria-label={
                           language === 'ar' ? 'مسح الاسم' : 'Clear ribbon name'
                         }
-                        className="absolute inset-y-0 end-1 my-auto w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="absolute inset-y-0 end-1 my-auto w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <X className="w-4 h-4" aria-hidden="true" />
                       </button>

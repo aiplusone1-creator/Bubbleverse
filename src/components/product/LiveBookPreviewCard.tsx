@@ -107,8 +107,8 @@ export function LiveBookPreviewCard({
   const dedicationBody = trimmedDedication || fallbackDedication;
 
   const reassuranceText = isUiAr
-    ? 'معاينة فورية تفاعلية — وبعد الطلب بنرسملك كل الصفحات بملامح طفلك الحقيقية وتراجع المسودة 100% قبل الطباعة.'
-    : "Instant interactive preview — after ordering, we illustrate every page with your child's real likeness and you review 100% of the draft before printing.";
+    ? 'معاينة تفاعلية — وبعد الطلب بنرسم بطلاً مستوحى من ملامح طفلك وتراجع المسودة كاملة قبل الطباعة.'
+    : "Interactive preview — after ordering, we draw a hero inspired by your child's features and you review the full draft before printing.";
 
   const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     const isNextKey = isRTL ? e.key === 'ArrowLeft' : e.key === 'ArrowRight';

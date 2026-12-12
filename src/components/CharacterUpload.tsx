@@ -108,7 +108,7 @@ const CharacterUpload = ({ characters, onAddCharacter, onRemoveCharacter, onUpda
             <button 
               type="button"
               onClick={() => onRemoveCharacter(character.id)}
-              className="absolute top-2 right-2 w-8 h-8 rounded-full bg-destructive/20 hover:bg-destructive/40 flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-destructive focus:outline-none cursor-pointer"
+              className="absolute top-2 right-2 min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-destructive/20 hover:bg-destructive/40 flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-destructive focus:outline-none cursor-pointer"
               aria-label={t('removeCharacter')}
             >
               <X className="w-4 h-4 text-destructive" />

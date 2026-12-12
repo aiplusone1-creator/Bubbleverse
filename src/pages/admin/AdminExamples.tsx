@@ -284,7 +284,7 @@ export default function AdminExamples() {
                   </div>
                   {formData.cover_url && (
                     <div className="mt-2">
-                      <img
+                      <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                         src={formData.cover_url}
                         alt="Preview"
                         className="w-32 h-48 object-cover rounded-lg border border-slate-600"
@@ -350,7 +350,7 @@ export default function AdminExamples() {
                       </div>
                     </TableCell>
                     <TableCell>
-                      <img
+                      <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                         src={example.cover_url}
                         alt={example.title}
                         className="w-12 h-18 object-cover rounded"
@@ -370,7 +370,7 @@ export default function AdminExamples() {
                           variant="ghost"
                           size="icon"
                           onClick={() => handleEdit(example)}
-                          className="h-8 w-8 text-slate-400 hover:text-white"
+                          className="h-11 w-11 text-slate-400 hover:text-white"
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -378,7 +378,7 @@ export default function AdminExamples() {
                           variant="ghost"
                           size="icon"
                           onClick={() => { if (window.confirm('Delete this example permanently? / حذف هذا المثال نهائياً؟')) deleteMutation.mutate(example.id); }}
-                          className="h-8 w-8 text-red-400 hover:text-red-300"
+                          className="h-11 w-11 text-red-400 hover:text-red-300"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>

@@ -30,7 +30,7 @@ const FeatureCards = () => {
       titleAr: 'راجع المسودة ووافق عليها',
       titleEn: 'Review & Approve Your Draft',
       descAr:
-        'بنرسملك القصة كاملة بملامح طفلك ونبعتهالك تراجع كل صفحة براحتك وتطلب أي تعديل قبل ما نطبع.',
+        'بنرسم بطلاً مستوحى من ملامح طفلك ونبعتلك المسودة تراجع كل صفحة براحتك وتطلب أي تعديل قبل ما نطبع.',
       descEn:
         'We illustrate your child into every spread and send you the complete draft so you can review and tweak freely before printing.',
     },
@@ -50,7 +50,7 @@ const FeatureCards = () => {
 
   const guaranteePoints = isAr
     ? [
-        'بتشوف كل الصفحات بملامح طفلك قبل الطباعة',
+        'بتراجع المسودة كاملة وتوافق عليها قبل الطباعة',
         'تعديلات مرنة لحد ما تطمن وتفرح بالنتيجة',
         'مفيش أي مفاجآت — اللي بتوافق عليه هو اللي بيوصلك',
       ]
@@ -177,7 +177,7 @@ const FeatureCards = () => {
                 </h3>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                   {isAr
-                    ? 'حقك تشوف ملامح طفلك وكل صفحة في القصة وتطمن لكل تفصيلة قبل ما ندخل المطبعة. رضاك وفرحة طفلك أهم حاجة عندنا.'
+                    ? 'حقك تشوف المسودة كاملة صفحة صفحة وتطمن لكل تفصيلة قبل ما ندخل المطبعة. رضاك وفرحة طفلك أهم حاجة عندنا.'
                     : 'You review every single illustrated page first and approve your child’s likeness before we ever start printing. Zero risk, pure joy.'}
                 </p>
               </div>

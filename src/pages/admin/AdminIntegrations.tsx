@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminSectionTabs } from '@/components/admin/AdminSectionTabs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -208,7 +209,7 @@ function GatewayModeToggle({ mode, onChange, isAr }: ModeToggleProps) {
       <button
         type="button"
         onClick={() => onChange('sandbox')}
-        className={`h-8 px-3.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+        className={`min-h-11 px-3.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
           mode === 'sandbox'
             ? 'bg-amber-500/25 text-amber-200 border border-amber-400/40'
             : 'text-slate-400 hover:text-white'
@@ -219,7 +220,7 @@ function GatewayModeToggle({ mode, onChange, isAr }: ModeToggleProps) {
       <button
         type="button"
         onClick={() => onChange('live')}
-        className={`h-8 px-3.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+        className={`min-h-11 px-3.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
           mode === 'live'
             ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/40'
             : 'text-slate-400 hover:text-white'
@@ -800,6 +801,7 @@ export default function AdminIntegrations() {
   return (
     <AdminLayout>
       <div className="max-w-[min(100%,108rem)] mx-auto space-y-6">
+        <AdminSectionTabs group="settings" />
         {/* Page Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">

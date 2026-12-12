@@ -134,7 +134,7 @@ export default function AdminB2B() {
               المؤسسة / المدرسة
             </div>
             <div className="text-sm font-bold text-white truncate">{institutionName}</div>
-            <div className="text-[11px] text-slate-500 mt-1">{'🇪🇬 مصر — بيانات تجريبية Demo'}</div>
+            <div className="text-[11px] text-slate-400 mt-1">{'🇪🇬 مصر — بيانات تجريبية Demo'}</div>
           </div>
 
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
@@ -192,7 +192,7 @@ export default function AdminB2B() {
                 value={country}
                 onChange={() => undefined}
                 options={[{ value: 'EG', label: '🇪🇬 مصر (120 ج.م / طالب)' }]}
-                triggerClassName="h-10 text-xs"
+                triggerClassName="min-h-11 text-xs"
               />
             </div>
 
@@ -206,7 +206,7 @@ export default function AdminB2B() {
                   { value: 'cooperation_magic', label: 'قوة الصداقة والتعاون في الغابة السحرية' },
                   { value: 'graduation_heroes', label: 'حفل تخرج أبطال المستقبل (روضة النخبة)' },
                 ]}
-                triggerClassName="h-10 text-xs"
+                triggerClassName="min-h-11 text-xs"
               />
             </div>
           </div>
@@ -274,17 +274,17 @@ export default function AdminB2B() {
               <TableBody>
                 {roster.map((student) => (
                   <TableRow key={student.id} className="border-slate-800 hover:bg-slate-800/40">
-                    <TableCell className="text-xs font-mono text-slate-500">{student.id}</TableCell>
+                    <TableCell className="text-xs font-mono text-slate-400">{student.id}</TableCell>
                     <TableCell className="text-xs font-semibold text-white">{student.name}</TableCell>
                     <TableCell className="text-xs text-slate-400">{student.grade}</TableCell>
                     <TableCell>
-                      <Badge className="bg-emerald-950 text-emerald-300 border-emerald-500/30 text-[10px]">
+                      <Badge className="bg-emerald-950 text-emerald-300 border-emerald-500/30 text-[11px]">
                         جاهزة ومطابقة
                       </Badge>
                     </TableCell>
                     <TableCell>
                       <Badge
-                        className={`text-[10px] ${
+                        className={`text-[11px] ${
                           student.status === 'completed'
                             ? 'bg-cyan-950 text-cyan-300 border-cyan-500/30'
                             : student.status === 'generating'

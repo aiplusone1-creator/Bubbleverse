@@ -853,8 +853,8 @@ export default function ProductDetail() {
                   <span className="flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                     {language === 'ar'
-                      ? 'توصيل سريع داخل مصر'
-                      : 'Fast Delivery Across Egypt'}
+                      ? 'توصيل داخل مصر (تقديري)'
+                      : 'Delivery Across Egypt (Estimated)'}
                   </span>
                 </div>
               </div>
@@ -952,7 +952,7 @@ export default function ProductDetail() {
                         type="button"
                         onClick={() => setDeliveryCountry(country.id)}
                         aria-pressed={deliveryCountry === country.id}
-                        className={`min-h-[36px] px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                        className={`min-h-[44px] px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                           deliveryCountry === country.id
                             ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
                             : 'bg-slate-950/70 border-white/10 text-slate-400 hover:text-white'
@@ -1074,7 +1074,7 @@ export default function ProductDetail() {
                 </div>
               </div>
 
-              {/* 2. Photo Upload Dropzone, Guidelines & Zero-Retention Privacy Badge */}
+              {/* 2. Photo Upload Dropzone, Guidelines & Photo Privacy Badge */}
               <div className="glass-card rounded-3xl p-5 sm:p-6 border border-white/10 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-base sm:text-lg font-bold font-editorial text-white flex items-center gap-2">
@@ -1176,7 +1176,7 @@ export default function ProductDetail() {
                         </span>
                         <span className="text-xs text-slate-400 block">
                           {language === 'ar'
-                            ? 'فريقنا هيرسم ملامح طفلك بكل حب في كل مشهد'
+                            ? 'فريقنا هيرسم بطلاً مستوحى من ملامح طفلك، وتراجع المسودة قبل الطباعة'
                             : 'Our studio artists will illustrate your child across every page'}
                         </span>
                       </div>
@@ -1206,13 +1206,13 @@ export default function ProductDetail() {
                   </p>
                 )}
 
-                {/* Zero-Retention Photo Privacy Reassurance Badge */}
+                {/* Photo Privacy Reassurance Badge */}
                 <div className="rounded-2xl px-3.5 py-2.5 bg-emerald-950/35 border border-emerald-400/25 flex items-start gap-2.5 text-xs text-emerald-100/95 leading-relaxed">
                   <Lock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <p>
                     {language === 'ar'
-                      ? 'خصوصيتك أولويتنا: صورة طفلك تُستخدم لرسم قصته فقط، لا تُستخدم في أي إعلانات أبداً، وتُحذف بعد التسليم.'
-                      : 'Your privacy comes first: your child’s photo is used solely to illustrate their story, never used in any ads, and deleted after delivery.'}
+                      ? 'خصوصيتك أولويتنا: حالياً في مرحلة التجربة الصورة بتفضل على جهازك ولا تُرفع لخادم عندنا، ولا تُستخدم في أي إعلانات أبداً بدون موافقة كتابية. التفاصيل في سياسة الخصوصية.'
+                      : 'Your privacy comes first: during the current trial the photo stays on your device and is not uploaded to our server, and it is never used in ads without written consent. See the Privacy Policy.'}
                   </p>
                 </div>
               </div>
@@ -1380,7 +1380,7 @@ export default function ProductDetail() {
                             type="button"
                             onClick={() => setSelectedOccasion(occasion.id)}
                             aria-pressed={isActive}
-                            className={`min-h-[40px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                            className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                               isActive
                                 ? 'bg-gradient-to-r from-purple-600/40 to-pink-500/35 border-pink-400/70 text-white shadow-sm'
                                 : 'bg-slate-950/80 border-white/10 text-slate-300 hover:text-white hover:border-white/25'
@@ -1661,7 +1661,7 @@ export default function ProductDetail() {
                         </span>
                         <Link
                           to={gwpMerchHref}
-                          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-cyan-400/20 border border-white/15 hover:border-cyan-300/50 text-cyan-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                          className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-cyan-400/20 border border-white/15 hover:border-cyan-300/50 text-cyan-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                           <span>
                             {language === 'ar' ? 'تعرّف على كورة Bub' : 'Explore Bub Plush Ball'}
@@ -1822,7 +1822,7 @@ export default function ProductDetail() {
                       setIsPreviewOpen(false);
                       handleAddToCart();
                     }}
-                    className="bubble-btn bubble-btn-primary h-10 px-5 text-xs sm:text-sm font-bold gap-2"
+                    className="bubble-btn bubble-btn-primary min-h-[44px] h-11 px-5 text-xs sm:text-sm font-bold gap-2"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     <span>{language === 'ar' ? 'أضف القصة للسلة' : 'Add This Story'}</span>

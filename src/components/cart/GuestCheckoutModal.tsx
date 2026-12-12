@@ -659,7 +659,7 @@ export default function GuestCheckoutModal() {
               aria-label={language === 'ar' ? 'إغلاق نافذة الطلب' : 'Close checkout'}
               className={`absolute top-5 ${
                 isRTL ? 'left-5' : 'right-5'
-              } min-w-[40px] min-h-[40px] p-2.5 rounded-full bg-slate-800/90 text-slate-300 hover:text-white transition-colors cursor-pointer flex items-center justify-center`}
+              } min-w-[44px] min-h-[44px] p-2.5 rounded-full bg-slate-800/90 text-slate-300 hover:text-white transition-colors cursor-pointer flex items-center justify-center`}
             >
               <X className="w-4 h-4" />
             </button>
@@ -1045,7 +1045,7 @@ export default function GuestCheckoutModal() {
                     <div className="sm:col-span-2 rounded-2xl bg-slate-950/80 border border-pink-400/25 p-4 space-y-3">
                       <label
                         htmlFor="checkout-gift-mode"
-                        className="min-h-[40px] flex items-center justify-between gap-3 cursor-pointer"
+                        className="min-h-[44px] flex items-center justify-between gap-3 cursor-pointer"
                       >
                         <span className="flex items-center gap-2.5">
                           <span className="w-9 h-9 rounded-xl bg-pink-500/15 border border-pink-400/30 text-pink-300 flex items-center justify-center shrink-0">
@@ -1100,7 +1100,7 @@ export default function GuestCheckoutModal() {
 
                           <label
                             htmlFor="checkout-gift-hide-price"
-                            className="min-h-[40px] flex items-center gap-2.5 text-xs sm:text-sm text-slate-200 cursor-pointer"
+                            className="min-h-[44px] flex items-center gap-2.5 text-xs sm:text-sm text-slate-200 cursor-pointer"
                           >
                             <input
                               id="checkout-gift-hide-price"
@@ -1527,7 +1527,7 @@ export default function GuestCheckoutModal() {
                     type="button"
                     variant="outline"
                     onClick={handleClose}
-                    className="w-full h-10 text-xs sm:text-sm"
+                    className="w-full min-h-[44px] h-11 text-xs sm:text-sm"
                   >
                     {language === 'ar' ? 'إغلاق ومتابعة التصفح' : 'Close & Continue Browsing'}
                   </Button>

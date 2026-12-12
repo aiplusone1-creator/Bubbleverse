@@ -31,7 +31,7 @@ export default function NourStory() {
   }
 
   return (
-    <main dir={isAr ? 'rtl' : 'ltr'} className="min-h-screen bg-[#101527] px-4 py-6 text-white sm:py-9">
+    <main dir={isAr ? 'rtl' : 'ltr'} className="min-h-screen overflow-x-hidden bg-[#101527] px-4 py-6 text-white sm:py-9">
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="flex flex-wrap justify-between gap-3">
           <Button asChild variant="ghost" className="min-h-11">

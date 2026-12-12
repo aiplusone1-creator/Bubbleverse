@@ -23,6 +23,7 @@ import ImmersiveBackground from '@/components/ImmersiveBackground';
 import TiltBookCard from '@/components/ui/TiltBookCard';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/hooks/useLanguage';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import {
   CATALOG_STORIES,
   type CatalogStory,
@@ -51,6 +52,7 @@ function hydrateCatalogStories(): CatalogStory[] {
 
 export default function Stories() {
   const { language, isRTL } = useLanguage();
+  usePageMeta(language === 'ar' ? 'مكتبة القصص | بابل فيرس' : 'Story Catalog | Bubbleverse', language === 'ar' ? 'قصص أطفال مصورة مخصصة: رقمية 250 جنيه، مطبوعة 490/740 جنيه. توصيل داخل مصر.' : 'Personalized illustrated storybooks: digital 250 EGP, printed 490/740 EGP. Delivery within Egypt.');
   const navigate = useNavigate();
   const shouldReduceMotion = Boolean(useReducedMotion());
   const [catalogStories] = useState<CatalogStory[]>(() => hydrateCatalogStories());
@@ -172,7 +174,7 @@ export default function Stories() {
 
             <p className="text-sm sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               {language === 'ar'
-                ? 'كل قصة هنا بتتصمّم مخصوص باسم طفلكم وملامح وجهه الحقيقية — اختاروا حكاية تحبّوها، واطلبوها مطبوعة بغلاف فاخر أو نسخة رقمية فورية.'
+                ? 'كل قصة هنا بتتصمّم مخصوص باسم طفلكم وبطل مستوحى من ملامحه — اختاروا حكاية تحبّوها: رقمية بـ250 جنيه، أو مطبوعة بـ490 جنيه (15 صفحة) / 740 جنيه (25 صفحة)، وبتراجعوا المسودة قبل التنفيذ.'
                 : 'Every storybook is lovingly tailored around your child’s name and real likeness — pick a tale they’ll adore, printed as a keepsake hardcover or delivered digitally.'}
             </p>
 
@@ -180,7 +182,7 @@ export default function Stories() {
             <div className="flex flex-wrap justify-center items-center gap-5 sm:gap-9 pt-2 text-xs sm:text-sm text-foreground/85 font-medium">
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0" />
-                {language === 'ar' ? 'ملامح طفلك في كل صفحة' : 'Consistent likeness on every page'}
+                {language === 'ar' ? 'بطل مستوحى من ملامح طفلك + مراجعة مسودة' : 'Hero inspired by your child + draft review'}
               </span>
               <span className="inline-flex items-center gap-2">
                 <HeartHandshake className="w-5 h-5 text-pink-400 shrink-0" />
@@ -189,8 +191,8 @@ export default function Stories() {
               <span className="inline-flex items-center gap-2">
                 <Truck className="w-5 h-5 text-purple-400 shrink-0" />
                 {language === 'ar'
-                  ? 'توصيل سريع داخل مصر'
-                  : 'Fast delivery across Egypt'}
+                  ? 'توصيل داخل مصر (مواعيد تقديرية)'
+                  : 'Delivery in Egypt (estimated timing)'}
               </span>
             </div>
           </motion.div>
@@ -250,7 +252,7 @@ export default function Stories() {
                       key={g}
                       type="button"
                       onClick={() => setSelectedGender(g)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer min-h-[34px] ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer min-h-[44px] ${
                         selectedGender === g
                           ? 'bg-primary text-primary-foreground shadow-sm'
                           : 'text-muted-foreground hover:text-foreground'
@@ -282,7 +284,7 @@ export default function Stories() {
                       key={age}
                       type="button"
                       onClick={() => setSelectedAge(age)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold font-numeric transition-all cursor-pointer min-h-[34px] ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold font-numeric transition-all cursor-pointer min-h-[44px] ${
                         selectedAge === age
                           ? 'bg-primary text-primary-foreground shadow-sm'
                           : 'text-muted-foreground hover:text-foreground'
@@ -319,7 +321,7 @@ export default function Stories() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setSelectedOccasion(occ.id)}
-                    className={`whitespace-nowrap px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 ${
+                    className={`whitespace-nowrap px-4 py-2 min-h-[44px] rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 ${
                       isActive
                         ? 'bg-gradient-to-r from-[#F472B6] to-purple-600 text-white shadow-[0_0_16px_rgba(244,114,182,0.35)]'
                         : 'bg-slate-950/60 hover:bg-slate-900 text-muted-foreground hover:text-foreground border border-white/10'
@@ -349,7 +351,7 @@ export default function Stories() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`whitespace-nowrap px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 ${
+                    className={`whitespace-nowrap px-4 py-2 min-h-[44px] rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 ${
                       isActive
                         ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-[0_0_16px_rgba(0,217,255,0.3)]'
                         : 'bg-slate-950/60 hover:bg-slate-900 text-muted-foreground hover:text-foreground border border-white/10'

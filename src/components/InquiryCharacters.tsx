@@ -42,8 +42,8 @@ export default function InquiryCharacters({
         </h3>
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
           {language === 'ar'
-            ? 'اكتب اسم طفلك وارفع صورته عشان نرسم ملامحه وضحكته الحقيقية في كل صفحة من القصة.'
-            : 'Share your child’s name and photo so our artists capture their real smile across every page.'}
+            ? 'اكتب اسم طفلك وارفع صورته عشان نرسم بطلاً مستوحى من ملامحه وضحكته. حالياً الصورة بتفضل على جهازك في مرحلة التجربة.'
+            : 'Share your child’s name and photo so we can draw a hero inspired by their features and smile. During the trial, the photo stays on your device.'}
         </p>
       </div>
 
@@ -199,7 +199,7 @@ export default function InquiryCharacters({
                         </span>
                         <span className="text-xs text-slate-400 block mt-0.5">
                           {language === 'ar'
-                            ? 'هنرسم الملامح بدقة وحب في كل مشاهد الحكاية'
+                            ? 'هنرسم بطلاً مستوحى من الملامح بحب، وتراجع المسودة قبل الطباعة'
                             : 'Likeness will be lovingly illustrated across story scenes'}
                         </span>
                       </div>

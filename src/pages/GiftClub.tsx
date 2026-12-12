@@ -1022,7 +1022,7 @@ export default function GiftClub() {
                   type="button"
                   onClick={() => setCertLangOverride('ar')}
                   aria-pressed={certLang === 'ar'}
-                  className={`min-h-[40px] px-4 rounded-full text-xs sm:text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     certLang === 'ar'
                       ? 'bg-primary text-slate-950 shadow'
                       : 'text-slate-300 hover:text-white'
@@ -1034,7 +1034,7 @@ export default function GiftClub() {
                   type="button"
                   onClick={() => setCertLangOverride('en')}
                   aria-pressed={certLang === 'en'}
-                  className={`min-h-[40px] px-4 rounded-full text-xs sm:text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     certLang === 'en'
                       ? 'bg-primary text-slate-950 shadow'
                       : 'text-slate-300 hover:text-white'
@@ -1066,7 +1066,7 @@ export default function GiftClub() {
                     }}
                     maxLength={40}
                     placeholder={isAr ? 'اكتب اسم طفلك هنا (مثال: زين)' : 'Type your child’s name (e.g. Zain)'}
-                    className="min-h-[48px] bg-slate-950/85 border-white/20 rounded-2xl text-white text-base placeholder:text-slate-500"
+                    className="min-h-[48px] bg-slate-950/85 border-white/20 rounded-2xl text-white text-base placeholder:text-slate-400"
                     required
                   />
                 </div>
@@ -1129,7 +1129,7 @@ export default function GiftClub() {
                         value={certParentName}
                         onChange={(e) => setCertParentName(e.target.value)}
                         placeholder={isAr ? 'مثال: أم زين' : 'e.g. Sarah'}
-                        className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-500"
+                        className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-400"
                       />
                     </div>
 
@@ -1159,7 +1159,7 @@ export default function GiftClub() {
                           value={certWhatsapp}
                           onChange={(e) => setCertWhatsapp(e.target.value)}
                           placeholder="+20 10 0000 0000"
-                          className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-500"
+                          className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-400"
                         />
                       </div>
                     </div>
@@ -1216,7 +1216,7 @@ export default function GiftClub() {
                         <button
                           type="button"
                           onClick={() => handleCopy(BDAY_PROMO_CODE, 'cert')}
-                          className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 text-xs font-bold"
+                          className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 text-xs font-bold"
                         >
                           {copiedCertPromo ? (
                             <Check className="w-4 h-4 text-emerald-300" aria-hidden="true" />
@@ -1438,7 +1438,7 @@ export default function GiftClub() {
                           value={clubParentName}
                           onChange={(e) => setClubParentName(e.target.value)}
                           placeholder={isAr ? 'مثال: أم سيف' : 'e.g. Sarah'}
-                          className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-500"
+                          className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-400"
                         />
                       </div>
 
@@ -1454,7 +1454,7 @@ export default function GiftClub() {
                             if (clubError) setClubError('');
                           }}
                           placeholder={isAr ? 'مثال: آدم أو مريم' : 'e.g. Adam or Mariam'}
-                          className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-500"
+                          className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-400"
                           required
                         />
                       </div>
@@ -1493,7 +1493,7 @@ export default function GiftClub() {
                             if (clubError) setClubError('');
                           }}
                           placeholder="+20 10 0000 0000"
-                          className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-500"
+                          className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-400"
                           required
                         />
                       </div>
@@ -1641,7 +1641,7 @@ export default function GiftClub() {
                           if (refError) setRefError('');
                         }}
                         placeholder={isAr ? 'مثال: سارة أو كريم' : 'e.g. Sarah or Karim'}
-                        className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-500"
+                        className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-400"
                         required
                       />
                     </div>
@@ -1657,7 +1657,7 @@ export default function GiftClub() {
                         value={refWhatsapp}
                         onChange={(e) => setRefWhatsapp(e.target.value)}
                         placeholder="+20 10 0000 0000"
-                        className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-500"
+                        className="min-h-[44px] bg-slate-950/80 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-400"
                       />
                     </div>
 
