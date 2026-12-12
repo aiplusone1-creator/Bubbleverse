@@ -63,11 +63,17 @@ const Footer = ({ showMascot = true, onToggleMascot }: FooterProps) => {
             >
               {isAr ? 'للمدارس والحضانات' : 'For Schools & Nurseries'}
             </Link>
-            <Link to="/privacy" className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'الخصوصية' : 'Privacy'}</Link>
-            <Link to="/terms" className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'الشروط والأحكام' : 'Terms'}</Link>
-            <Link to="/refund" className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'الإلغاء والاسترداد' : 'Refunds'}</Link>
-            <Link to="/shipping" className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'الشحن والتسليم' : 'Shipping'}</Link>
-            <Link to="/contact" className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'تواصل معانا' : 'Contact'}</Link>
+            <details className="relative">
+              <summary className="inline-flex cursor-pointer list-none items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 [&::-webkit-details-marker]:hidden">
+                {isAr ? 'السياسات ▾' : 'Policies ▾'}
+              </summary>
+              <div className="absolute bottom-full mb-2 start-0 z-20 flex w-48 flex-col rounded-2xl border border-white/10 bg-slate-950/95 p-2 shadow-xl">
+                <Link to="/privacy" className="inline-flex items-center min-h-[44px] px-3 hover:text-primary">{isAr ? 'الخصوصية' : 'Privacy'}</Link>
+                <Link to="/terms" className="inline-flex items-center min-h-[44px] px-3 hover:text-primary">{isAr ? 'الشروط والأحكام' : 'Terms'}</Link>
+                <Link to="/refund" className="inline-flex items-center min-h-[44px] px-3 hover:text-primary">{isAr ? 'الإلغاء والاسترداد' : 'Refunds'}</Link>
+                <Link to="/shipping" className="inline-flex items-center min-h-[44px] px-3 hover:text-primary">{isAr ? 'الشحن والتسليم' : 'Shipping'}</Link>
+              </div>
+            </details>
             <a href="https://wa.me/201000644544" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-1 py-1 text-emerald-300 hover:text-emerald-200 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'واتساب +201000644544' : 'WhatsApp +201000644544'}</a>
             <Link
               to="/track"

@@ -64,6 +64,7 @@ import {
   type CurrencyCountry,
   type StoryOccasion,
 } from '@/features/commerce/pricingEngine';
+import FilterSelect from '@/components/ui/FilterSelect';
 
 type PdpOccasionId = Exclude<StoryOccasion, 'bedtime_values'>;
 
@@ -1300,97 +1301,35 @@ export default function ProductDetail() {
                     </div>
                   </div>
 
-                  {/* Child Age Group */}
-                  <div className="space-y-1.5 sm:col-span-2">
-                    <span className="text-xs font-semibold text-slate-200 block">
-                      {language === 'ar' ? 'عمر الطفل' : 'Child Age Group'}
-                    </span>
-                    <div className="grid grid-cols-3 gap-2.5 text-xs sm:text-sm">
-                      {[
-                        { id: '3', labelAr: '2–4 سنوات', labelEn: '2–4 Years' },
-                        { id: '6', labelAr: '5–7 سنوات', labelEn: '5–7 Years' },
-                        { id: '9', labelAr: '8–10 سنوات', labelEn: '8–10 Years' },
-                      ].map((age) => (
-                        <button
-                          key={age.id}
-                          type="button"
-                          onClick={() => setChildAge(age.id)}
-                          aria-pressed={childAge === age.id}
-                          className={`h-11 rounded-xl font-semibold font-numeric border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                            childAge === age.id
-                              ? 'bg-purple-600/30 border-purple-400 text-white shadow-sm'
-                              : 'bg-slate-950/80 border-white/10 text-slate-400 hover:text-white'
-                          }`}
-                        >
-                          {language === 'ar' ? age.labelAr : age.labelEn}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Story Language */}
-                  <div className="space-y-1.5 sm:col-span-2">
-                    <span className="text-xs font-semibold text-slate-200 block">
-                      {language === 'ar' ? 'لغة القصة المطبوعة' : 'Storybook Language'}
-                    </span>
-                    <div className="grid grid-cols-3 gap-2.5 text-xs sm:text-sm">
-                      {[
-                        { id: 'ar', label: language === 'ar' ? 'العربية' : 'Arabic' },
-                        { id: 'en', label: language === 'ar' ? 'الإنجليزية' : 'English' },
-                        {
-                          id: 'bilingual',
-                          label: language === 'ar' ? 'عربي وإنجليزي' : 'Bilingual',
-                        },
-                      ].map((langOpt) => (
-                        <button
-                          key={langOpt.id}
-                          type="button"
-                          onClick={() => {
-                            setStoryLanguageTouched(true);
-                            setStoryLanguage(langOpt.id as 'ar' | 'en' | 'bilingual');
-                          }}
-                          aria-pressed={storyLanguage === langOpt.id}
-                          className={`h-11 rounded-xl font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                            storyLanguage === langOpt.id
-                              ? 'bg-purple-600/30 border-purple-400 text-white shadow-sm'
-                              : 'bg-slate-950/80 border-white/10 text-slate-400 hover:text-white'
-                          }`}
-                        >
-                          {langOpt.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Occasion Selector Pills */}
-                  <div className="space-y-2 sm:col-span-2">
-                    <span className="text-xs font-semibold text-slate-200 block">
-                      {language === 'ar' ? 'مناسبة الهدية' : 'Gift Occasion'}
-                    </span>
-                    <div
-                      role="group"
-                      aria-label={language === 'ar' ? 'اختيار مناسبة الهدية' : 'Select gift occasion'}
-                      className="flex flex-wrap gap-2"
-                    >
-                      {OCCASION_OPTIONS.map((occasion) => {
-                        const isActive = selectedOccasion === occasion.id;
-                        return (
-                          <button
-                            key={occasion.id}
-                            type="button"
-                            onClick={() => setSelectedOccasion(occasion.id)}
-                            aria-pressed={isActive}
-                            className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                              isActive
-                                ? 'bg-gradient-to-r from-purple-600/40 to-pink-500/35 border-pink-400/70 text-white shadow-sm'
-                                : 'bg-slate-950/80 border-white/10 text-slate-300 hover:text-white hover:border-white/25'
-                            }`}
-                          >
-                            {language === 'ar' ? occasion.labelAr : occasion.labelEn}
-                          </button>
-                        );
-                      })}
-                    </div>
+                  {/* Age / language / occasion as tidy dropdowns */}
+                  <FilterSelect
+                    label={language === 'ar' ? 'عمر الطفل' : 'Child Age Group'}
+                    value={childAge}
+                    onChange={setChildAge}
+                    options={[
+                      { value: '3', label: language === 'ar' ? '2–4 سنوات' : '2–4 Years' },
+                      { value: '6', label: language === 'ar' ? '5–7 سنوات' : '5–7 Years' },
+                      { value: '9', label: language === 'ar' ? '8–10 سنوات' : '8–10 Years' },
+                    ]}
+                  />
+                  <FilterSelect
+                    label={language === 'ar' ? 'لغة القصة' : 'Storybook Language'}
+                    value={storyLanguage}
+                    onChange={(v) => { setStoryLanguageTouched(true); setStoryLanguage(v as 'ar' | 'en' | 'bilingual'); }}
+                    options={[
+                      { value: 'ar', label: language === 'ar' ? 'العربية' : 'Arabic' },
+                      { value: 'en', label: language === 'ar' ? 'الإنجليزية' : 'English' },
+                      { value: 'bilingual', label: language === 'ar' ? 'عربي وإنجليزي' : 'Bilingual' },
+                    ]}
+                  />
+                  <div className="sm:col-span-2">
+                    <FilterSelect
+                      label={language === 'ar' ? 'مناسبة الهدية' : 'Gift Occasion'}
+                      value={selectedOccasion}
+                      onChange={(v) => setSelectedOccasion(v as typeof selectedOccasion)}
+                      options={OCCASION_OPTIONS.map((o) => ({ value: o.id, label: language === 'ar' ? o.labelAr : o.labelEn }))}
+                      className="max-w-sm"
+                    />
                   </div>
                 </div>
 

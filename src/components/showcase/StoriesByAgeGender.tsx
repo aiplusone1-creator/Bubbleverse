@@ -15,6 +15,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 import { getCatalogStories } from '@/lib/localStore';
 import type { CatalogStory } from '@/features/stories/catalogStories';
 import TiltBookCard from '@/components/ui/TiltBookCard';
+import FilterSelect from '@/components/ui/FilterSelect';
 import BubbleButton from '@/components/BubbleButton';
 
 type StoryFilterId = 'all' | 'career' | 'boy' | 'girl' | '2-4' | '5+';
@@ -67,7 +68,7 @@ export default function StoriesByAgeGender() {
     id: StoryFilterId;
     icon: typeof Sparkles;
     highlight?: boolean;
-    label: React.ReactNode;
+    label: string;
   }[] = [
     {
       id: 'all',
@@ -93,28 +94,12 @@ export default function StoriesByAgeGender() {
     {
       id: '2-4',
       icon: Heart,
-      label: isAr ? (
-        <>
-          <span className="font-numeric">2–4</span> سنوات
-        </>
-      ) : (
-        <>
-          Ages <span className="font-numeric">2–4</span>
-        </>
-      ),
+      label: isAr ? '2–4 سنوات' : 'Ages 2–4',
     },
     {
       id: '5+',
       icon: Award,
-      label: isAr ? (
-        <>
-          <span className="font-numeric">5+</span> سنوات
-        </>
-      ) : (
-        <>
-          Ages <span className="font-numeric">5+</span>
-        </>
-      ),
+      label: isAr ? '5+ سنوات' : 'Ages 5+',
     },
   ];
 
@@ -177,35 +162,14 @@ export default function StoriesByAgeGender() {
           </p>
         </motion.div>
 
-        {/* Filter Bar (with Career Adventures Highlight Tab) */}
-        <div
-          role="tablist"
-          aria-label={isAr ? 'تصفية القصص حسب الفئة والعمر' : 'Filter stories by category and age'}
-          className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
-        >
-          {filterTabs.map((tab) => {
-            const Icon = tab.icon;
-            const isSelected = activeFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveFilter(tab.id)}
-                className={`min-h-[44px] lg:min-h-[44px] px-3.5 lg:px-4 xl:px-5 py-2 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                  isSelected
-                    ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white border-white/30 shadow-[0_0_24px_rgba(0,217,255,0.35)]'
-                    : tab.highlight
-                    ? 'bg-purple-500/15 text-cyan-100 border-cyan-400/40 hover:border-cyan-300/70 hover:bg-purple-500/25'
-                    : 'bg-slate-900/70 text-slate-300 border-white/10 hover:border-primary/40 hover:text-white'
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
+        {/* Filter dropdown instead of tab row */}
+        <div className="mx-auto w-full max-w-sm">
+          <FilterSelect
+            label={isAr ? 'تصفية القصص' : 'Filter stories'}
+            value={activeFilter}
+            onChange={(v) => setActiveFilter(v as StoryFilterId)}
+            options={filterTabs.map((t) => ({ value: t.id, label: t.label }))}
+          />
         </div>
 
         {/* Career Adventures Highlight Banner when Career Tab is Active */}

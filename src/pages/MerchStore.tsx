@@ -10,7 +10,6 @@ import {
   Heart,
   MoonStar,
   ArrowRight,
-  SlidersHorizontal,
   X,
   ShieldCheck,
   Truck,
@@ -23,6 +22,7 @@ import Footer from '@/components/Footer';
 import ImmersiveBackground from '@/components/ImmersiveBackground';
 import TiltBookCard from '@/components/ui/TiltBookCard';
 import { Button } from '@/components/ui/button';
+import FilterSelect from '@/components/ui/FilterSelect';
 import { useLanguage } from '@/hooks/useLanguage';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useCart } from '@/hooks/useCart';
@@ -522,34 +522,14 @@ export function MerchStore() {
               </div>
             </div>
 
-            {/* Category Pills Bar */}
-            <div
-              role="group"
-              aria-label={isAr ? 'تصفية حسب القسم' : 'Filter by category'}
-              className="flex items-center gap-2 overflow-x-auto pb-1 pt-3 border-t border-white/10 scrollbar-none"
-            >
-              <span className="text-xs text-muted-foreground shrink-0 inline-flex items-center gap-1.5 font-semibold me-1">
-                <SlidersHorizontal className="w-4 h-4 text-primary" aria-hidden="true" />
-                <span>{isAr ? 'القسم:' : 'Category:'}</span>
-              </span>
-              {categoryTabs.map((cat) => {
-                const isActive = selectedCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`whitespace-nowrap px-4 py-2 min-h-[44px] rounded-full text-xs sm:text-sm font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 ${
-                      isActive
-                        ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-[0_0_16px_rgba(0,217,255,0.3)]'
-                        : 'bg-slate-950/60 hover:bg-slate-900 text-slate-300 hover:text-white border border-white/10'
-                    }`}
-                  >
-                    {isAr ? cat.labelAr : cat.labelEn}
-                  </button>
-                );
-              })}
+            {/* Category dropdown instead of pill row */}
+            <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,16rem)]">
+              <FilterSelect
+                label={isAr ? 'القسم' : 'Category'}
+                value={selectedCategory}
+                onChange={(v) => setSelectedCategory(v as MerchCategoryFilter)}
+                options={categoryTabs.map((c) => ({ value: c.id, label: isAr ? c.labelAr : c.labelEn }))}
+              />
             </div>
           </div>
         </section>

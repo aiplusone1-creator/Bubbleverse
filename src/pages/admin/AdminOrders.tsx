@@ -83,6 +83,7 @@ import {
   normalizeCurrencyCode,
   type CurrencyCountry,
 } from '@/features/commerce/pricingEngine';
+import FilterSelect from '@/components/ui/FilterSelect';
 
 type ActiveTab = 'orders' | 'crm';
 type ManualFormatKey = '15p' | '25p' | 'pdf';
@@ -1672,34 +1673,19 @@ export default function AdminOrders() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setStatusFilter('all')}
-                  className={`px-3.5 py-2 min-h-11 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
-                    statusFilter === 'all'
-                      ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 border-cyan-300 shadow-[0_0_18px_rgba(0,217,255,0.28)]'
-                      : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-cyan-400/40 hover:text-white'
-                  }`}
-                >
-                  <span>{isAr ? 'الكل' : 'All'}</span>
-                  <span className="font-numeric opacity-85">({statusCounts.all})</span>
-                </button>
-                {ALL_STATUSES.map((st) => (
-                  <button
-                    key={st}
-                    type="button"
-                    onClick={() => setStatusFilter(st)}
-                    className={`px-3.5 py-2 min-h-11 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
-                      statusFilter === st
-                        ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-pink-400/50 shadow-[0_0_18px_rgba(168,85,247,0.35)]'
-                        : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-purple-400/40 hover:text-white'
-                    }`}
-                  >
-                    <span>{isAr ? STATUS_META[st].labelAr : STATUS_META[st].labelEn}</span>
-                    <span className="font-numeric opacity-80">({statusCounts[st] ?? 0})</span>
-                  </button>
-                ))}
+              <div className="max-w-xs">
+                <FilterSelect
+                  label={isAr ? 'حالة الطلب' : 'Order status'}
+                  value={statusFilter}
+                  onChange={(v) => setStatusFilter(v as typeof statusFilter)}
+                  options={[
+                    { value: 'all', label: `${isAr ? 'الكل' : 'All'} (${statusCounts.all})` },
+                    ...ALL_STATUSES.map((st) => ({
+                      value: st,
+                      label: `${isAr ? STATUS_META[st].labelAr : STATUS_META[st].labelEn} (${statusCounts[st] ?? 0})`,
+                    })),
+                  ]}
+                />
               </div>
             </div>
 

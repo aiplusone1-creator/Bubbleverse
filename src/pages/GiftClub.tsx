@@ -31,6 +31,7 @@ import {
   generateReferralCode,
   saveBirthdayClubLead,
 } from '@/lib/localStore';
+import FilterSelect from '@/components/ui/FilterSelect';
 
 type HeroTraitKey = 'courage' | 'kindness' | 'cleverness' | 'creativity';
 
@@ -1071,41 +1072,13 @@ export default function GiftClub() {
                   />
                 </div>
 
-                {/* Superpower / Trait Selector */}
-                <div className="space-y-2.5">
-                  <span className="block text-sm font-semibold text-white">
-                    {isAr ? 'اختر القوة الخارقة للطفل' : 'Choose Their Superpower'}
-                  </span>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {HERO_TRAITS.map((trait) => {
-                      const TraitIcon = trait.icon;
-                      const isSelected = trait.key === selectedTraitKey;
-                      return (
-                        <button
-                          key={trait.key}
-                          type="button"
-                          onClick={() => setSelectedTraitKey(trait.key)}
-                          aria-pressed={isSelected}
-                          className={`min-h-[52px] px-3.5 py-2.5 rounded-2xl border text-start flex items-center gap-2.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                            isSelected
-                              ? 'bg-primary/15 border-primary text-white shadow-[0_0_20px_rgba(0,217,255,0.2)]'
-                              : 'bg-slate-950/60 border-white/12 text-slate-300 hover:border-white/30 hover:text-white'
-                          }`}
-                        >
-                          <span
-                            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                              isSelected ? 'bg-primary/20 text-cyan-200' : 'bg-white/5 text-slate-400'
-                            }`}
-                          >
-                            <TraitIcon className="w-5 h-5" aria-hidden="true" />
-                          </span>
-                          <span className="text-sm font-bold">
-                            {isAr ? trait.labelAr : trait.labelEn}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div className="max-w-sm">
+                  <FilterSelect
+                    label={isAr ? 'اختر القوة الخارقة للطفل' : 'Choose Their Superpower'}
+                    value={selectedTraitKey}
+                    onChange={(v) => setSelectedTraitKey(v as typeof selectedTraitKey)}
+                    options={HERO_TRAITS.map((trait) => ({ value: trait.key, label: isAr ? trait.labelAr : trait.labelEn }))}
+                  />
                 </div>
 
                 {/* Optional Birthday + WhatsApp for 15% Gift Reminder */}
