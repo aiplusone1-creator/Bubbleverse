@@ -307,7 +307,7 @@ const translations: Record<Language, Record<string, string>> = {
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>(() => {
     const saved = localStorage.getItem('language');
-    return saved === 'ar' ? 'ar' : 'en';
+    return saved === 'en' ? 'en' : 'ar'; // Arabic default for new visitors; stored choice wins
   });
 
   const isRTL = language === 'ar';

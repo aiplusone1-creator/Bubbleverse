@@ -45,7 +45,7 @@ export default function CharacterControlShowcase() {
     ? [
         'بنحافظ على ابتسامة طفلك ولون عينيه وتفاصيل شعره بدقة فنية عالية.',
         'صورته محفوظة بأمان تام ومابتستخدمش غير لرسم كتابه الخاص.',
-        'بتستلم المسودة وتراجع شكل طفلك في كل صفحة قبل الطباعة.',
+        'بتستلم المسودة وتراجعها صفحة صفحة وتوافق عليها قبل الطباعة.',
       ]
     : [
         "Preserves your child's genuine smile, eyes, and hair with artisan care.",
@@ -187,7 +187,7 @@ export default function CharacterControlShowcase() {
                 <button
                   type="button"
                   onClick={() => setRevealPercent(84)}
-                  className={`min-h-[42px] xl:min-h-[44px] px-3 lg:px-3.5 xl:px-4 py-2 rounded-full text-xs xl:text-sm font-semibold inline-flex items-center gap-1.5 xl:gap-2 transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`min-h-[44px] xl:min-h-[44px] px-3 lg:px-3.5 xl:px-4 py-2 rounded-full text-xs xl:text-sm font-semibold inline-flex items-center gap-1.5 xl:gap-2 transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     revealPercent >= 70
                       ? 'bg-white/15 border-white/35 text-white'
                       : 'bg-slate-900/60 border-white/10 text-slate-300 hover:border-white/25 hover:text-white'
@@ -200,7 +200,7 @@ export default function CharacterControlShowcase() {
                 <button
                   type="button"
                   onClick={() => setRevealPercent(48)}
-                  className={`min-h-[42px] xl:min-h-[44px] px-3 lg:px-3.5 xl:px-4 py-2 rounded-full text-xs xl:text-sm font-semibold inline-flex items-center gap-1.5 xl:gap-2 transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`min-h-[44px] xl:min-h-[44px] px-3 lg:px-3.5 xl:px-4 py-2 rounded-full text-xs xl:text-sm font-semibold inline-flex items-center gap-1.5 xl:gap-2 transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     revealPercent > 30 && revealPercent < 70
                       ? 'bg-primary/20 border-primary/50 text-cyan-100'
                       : 'bg-slate-900/60 border-white/10 text-slate-300 hover:border-white/25 hover:text-white'
@@ -213,7 +213,7 @@ export default function CharacterControlShowcase() {
                 <button
                   type="button"
                   onClick={() => setRevealPercent(14)}
-                  className={`min-h-[42px] xl:min-h-[44px] px-3 lg:px-3.5 xl:px-4 py-2 rounded-full text-xs xl:text-sm font-semibold inline-flex items-center gap-1.5 xl:gap-2 transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`min-h-[44px] xl:min-h-[44px] px-3 lg:px-3.5 xl:px-4 py-2 rounded-full text-xs xl:text-sm font-semibold inline-flex items-center gap-1.5 xl:gap-2 transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     revealPercent <= 30
                       ? 'bg-gradient-to-r from-cyan-500/30 to-purple-500/30 border-cyan-400/50 text-white'
                       : 'bg-slate-900/60 border-white/10 text-slate-300 hover:border-white/25 hover:text-white'
@@ -235,7 +235,7 @@ export default function CharacterControlShowcase() {
                 </h3>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                   {isAr
-                    ? 'أحلى لحظة عندنا لما الطفل يفتح كتابه لأول مرة ويصرخ بفرحة: "ده أنا يا ماما!" — عشان كده بنهتم بأدق تفاصيل وشه وتعبيراته في كل صفحة.'
+                    ? 'أحلى لحظة عندنا لما الطفل يفتح كتابه لأول مرة ويصرخ بفرحة: "ده أنا يا ماما!" — عشان كده بنرسم بطلاً مستوحى من ملامحه ونخليك تراجع المسودة وتطلب تعديل أي تفصيلة قبل الطباعة.'
                     : 'Our favorite moment is when a child opens their book and gasps, "Wait — that is ME!" That is why we preserve every warm detail of their face across the entire adventure.'}
                 </p>
               </div>
@@ -315,7 +315,7 @@ export default function CharacterControlShowcase() {
                         key={v.labelEn}
                         type="button"
                         onClick={() => handleSelectVariation(card.id, vIdx)}
-                        className={`min-h-[36px] xl:min-h-[38px] px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                        className={`min-h-[44px] xl:min-h-[44px] px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                           isSelected
                             ? 'bg-gradient-to-r from-cyan-500/90 to-purple-600/90 text-white shadow-sm'
                             : 'bg-slate-900/75 text-slate-300 border border-white/10 hover:border-primary/40 hover:text-white'

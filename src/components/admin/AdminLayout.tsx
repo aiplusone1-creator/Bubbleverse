@@ -10,17 +10,17 @@ interface AdminLayoutProps {
 }
 
 const ROUTE_TITLES: Record<string, { ar: string; en: string }> = {
-  '/admin': { ar: 'النظرة العامة والتحليلات', en: 'Overview & Analytics' },
-  '/admin/orders': { ar: 'الطلبات والعملاء', en: 'Orders & Customers' },
-  '/admin/catalog': { ar: 'إدارة الكتالوج', en: 'Catalog Manager' },
-  '/admin/growth': { ar: 'النمو والعروض وB2B', en: 'Growth, Promos & B2B' },
-  '/admin/merch': { ar: 'متجر البراند وهدية Bub', en: 'Merch Store & Bub GWP' },
+  '/admin': { ar: 'الرئيسية', en: 'Home' },
+  '/admin/orders': { ar: 'الطلبات', en: 'Orders' },
+  '/admin/catalog': { ar: 'المتجر — القصص', en: 'Store — Stories' },
+  '/admin/growth': { ar: 'المتجر — أكواد الخصم', en: 'Store — Promo codes' },
+  '/admin/merch': { ar: 'المتجر — المنتجات', en: 'Store — Products' },
   '/admin/studio': { ar: 'استوديو القصص', en: 'Story Studio' },
   '/admin/studio/advanced': { ar: 'أدوات الإنتاج المتقدمة', en: 'Advanced production tools' },
   '/admin/pdf-builder': { ar: 'صانع كتب KDP (8.5×8.5)', en: 'KDP 8.5"×8.5" PDF Composer' },
-  '/admin/showcase': { ar: 'واجهة العرض', en: 'Hero & Showcase' },
-  '/admin/integrations': { ar: 'مركز الـ APIs', en: 'APIs & Integrations' },
-  '/admin/config': { ar: 'إعدادات المتجر', en: 'Store Settings' },
+  '/admin/showcase': { ar: 'المتجر — واجهة الموقع', en: 'Store — Storefront' },
+  '/admin/integrations': { ar: 'الإعدادات — الربط', en: 'Settings — Integrations' },
+  '/admin/config': { ar: 'الإعدادات', en: 'Settings' },
 };
 
 export function AdminLayout({ children }: AdminLayoutProps) {
@@ -45,7 +45,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
             <div className="flex items-center gap-3 min-w-0">
               <SidebarTrigger
                 aria-label={isAr ? 'فتح أو إغلاق القائمة الجانبية' : 'Toggle sidebar'}
-                className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 hover:text-white shrink-0"
+                className="h-11 w-11 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 hover:text-white shrink-0"
               />
               <div className="hidden sm:flex items-center gap-2 min-w-0">
                 <Sparkles className="w-5 h-5 text-cyan-400 shrink-0" />
@@ -61,7 +61,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                 type="button"
                 onClick={() => setLanguage(isAr ? 'en' : 'ar')}
                 aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
-                className="inline-flex items-center gap-2 h-10 px-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-slate-100 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 h-11 px-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-slate-100 transition-colors cursor-pointer"
               >
                 <Languages className="w-4 h-4 text-cyan-300 shrink-0" />
                 <span>{isAr ? 'English' : 'العربية'}</span>
@@ -70,7 +70,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
               {/* View Storefront Link */}
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 hover:from-cyan-500/30 hover:to-purple-500/30 border border-cyan-400/35 text-xs sm:text-sm font-semibold text-cyan-200 hover:text-white transition-all"
+                className="inline-flex items-center gap-2 h-11 px-4 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 hover:from-cyan-500/30 hover:to-purple-500/30 border border-cyan-400/35 text-xs sm:text-sm font-semibold text-cyan-200 hover:text-white transition-all"
               >
                 <ExternalLink className="w-4 h-4 shrink-0" />
                 <span className="hidden sm:inline">
@@ -80,7 +80,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
             </div>
           </header>
 
-          <div className="flex-1 p-4 sm:p-6 lg:p-8 2xl:p-10 overflow-x-hidden">
+          <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 2xl:p-10 overflow-x-hidden">
             {children}
           </div>
         </main>

@@ -23,6 +23,11 @@ const TrackOrder = lazy(() => import("./pages/TrackOrder"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Profile = lazy(() => import("./pages/Profile"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const PrivacyPage = lazy(() => import("./pages/PolicyPages").then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import("./pages/PolicyPages").then((m) => ({ default: m.TermsPage })));
+const RefundPage = lazy(() => import("./pages/PolicyPages").then((m) => ({ default: m.RefundPage })));
+const ShippingPage = lazy(() => import("./pages/PolicyPages").then((m) => ({ default: m.ShippingPage })));
+const ContactPage = lazy(() => import("./pages/PolicyPages").then((m) => ({ default: m.ContactPage })));
 const AdminOverview = lazy(() => import("./pages/admin/AdminOverview"));
 const AdminOrders = lazy(() => import("./pages/admin/AdminOrders"));
 const AdminCatalog = lazy(() => import("./pages/admin/AdminCatalog"));
@@ -38,6 +43,15 @@ const AdminConfig = lazy(() => import("./pages/admin/AdminConfig"));
 
 const queryClient = new QueryClient();
 
+const RouteFallback = () => (
+  <div role="status" aria-live="polite" className="min-h-screen grid place-items-center px-4 bg-background">
+    <div className="glass-card rounded-3xl border border-white/12 px-6 py-5 text-center space-y-2">
+      <div aria-hidden="true" className="mx-auto w-10 h-10 rounded-full border-4 border-primary/25 border-t-primary animate-spin motion-reduce:animate-none" />
+      <p className="text-sm text-slate-300">جاري التحميل… · Loading…</p>
+    </div>
+  </div>
+);
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
@@ -50,7 +64,7 @@ const App = () => (
               <BrowserRouter>
                 <CartDrawer />
                 <GuestCheckoutModal />
-                <Suspense fallback={<div role="status" className="min-h-screen grid place-items-center">Loading…</div>}>
+                <Suspense fallback={<RouteFallback />}>
                   <Routes>
                     <Route path="/" element={<Index />} />
                     <Route path="/stories" element={<Stories />} />
@@ -62,6 +76,11 @@ const App = () => (
                     <Route path="/schools" element={<SchoolsPortal />} />
                     <Route path="/club" element={<GiftClub />} />
                     <Route path="/track" element={<TrackOrder />} />
+                    <Route path="/privacy" element={<PrivacyPage />} />
+                    <Route path="/terms" element={<TermsPage />} />
+                    <Route path="/refund" element={<RefundPage />} />
+                    <Route path="/shipping" element={<ShippingPage />} />
+                    <Route path="/contact" element={<ContactPage />} />
                     <Route path="/auth" element={<Auth />} />
                     <Route path="/profile" element={<Profile />} />
                     <Route element={<RequireAdmin />}>

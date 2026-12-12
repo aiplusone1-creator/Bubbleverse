@@ -482,8 +482,8 @@ export default function SchoolsPortal() {
             num: '02',
             titleAr: 'استلام بيانات الأطفال بسهولة',
             titleEn: 'Simple Roster or Parent Link',
-            descAr: 'كشف إكسل من الإدارة أو روابط خاصة لأولياء الأمور مع حذف تلقائي للصور.',
-            descEn: 'Upload a class sheet or let parents submit privately with zero photo retention.',
+            descAr: 'كشف إكسل من الإدارة أو روابط خاصة لأولياء الأمور، وحالياً الصور تفضل على الجهاز في مرحلة التجربة.',
+            descEn: 'Upload a class sheet or let parents submit privately; during the current trial photos stay on the device.',
           },
           {
             num: '03',
@@ -966,7 +966,7 @@ export default function SchoolsPortal() {
                     <button
                       type="button"
                       onClick={() => setQuantity(nextTier.minQty)}
-                      className="min-h-[36px] px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-cyan-200 font-bold shrink-0 transition-colors"
+                      className="min-h-[44px] px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-cyan-200 font-bold shrink-0 transition-colors"
                     >
                       {isAr ? `جرّب ${nextTier.minQty}` : `Try ${nextTier.minQty}`}
                     </button>
@@ -1349,8 +1349,8 @@ export default function SchoolsPortal() {
                     </Button>
                     <p className="text-center text-xs text-muted-foreground">
                       {text(
-                        'Zero upfront obligation • Child photos are never used in ads and auto-purged after delivery.',
-                        'بدون أي التزام مالي مسبق • صور الأطفال لا تُستخدم في الإعلانات وتُحذف تلقائياً بعد التسليم.'
+                        'Zero upfront obligation • Child photos are never used in ads; during the current trial photos stay on the device (see Privacy Policy).',
+                        'بدون أي التزام مالي مسبق • صور الأطفال لا تُستخدم في الإعلانات، وحالياً تفضل على الجهاز في مرحلة التجربة (راجع سياسة الخصوصية).'
                       )}
                     </p>
                   </div>

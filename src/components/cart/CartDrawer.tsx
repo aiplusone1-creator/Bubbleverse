@@ -505,7 +505,7 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={closeCart}
-                  className="min-w-[40px] min-h-[40px] p-2.5 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer flex items-center justify-center"
+                  className="min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer flex items-center justify-center"
                   aria-label={language === 'ar' ? 'إغلاق السلة' : 'Close cart'}
                 >
                   <X className="w-4 h-4" />
@@ -999,7 +999,7 @@ export default function CartDrawer() {
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
                                 aria-label={language === 'ar' ? 'تقليل الكمية' : 'Decrease quantity'}
-                                className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
+                                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
                               >
                                 <Minus className="w-4 h-4" />
                               </button>
@@ -1010,7 +1010,7 @@ export default function CartDrawer() {
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
                                 aria-label={language === 'ar' ? 'زيادة الكمية' : 'Increase quantity'}
-                                className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
+                                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
                               >
                                 <Plus className="w-4 h-4" />
                               </button>

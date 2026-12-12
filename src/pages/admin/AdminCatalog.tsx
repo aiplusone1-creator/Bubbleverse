@@ -17,6 +17,7 @@ import {
   CalendarHeart,
 } from 'lucide-react';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminSectionTabs } from '@/components/admin/AdminSectionTabs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -390,6 +391,7 @@ export default function AdminCatalog() {
   return (
     <AdminLayout>
       <div className="space-y-6 max-w-[min(100%,108rem)] mx-auto" dir={isRTL ? 'rtl' : 'ltr'}>
+        <AdminSectionTabs group="store" />
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
@@ -420,7 +422,7 @@ export default function AdminCatalog() {
               type="button"
               variant="outline"
               onClick={() => setConfirmResetOpen(true)}
-              className="h-10 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white text-xs font-semibold gap-2"
+              className="min-h-11 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white text-xs font-semibold gap-2"
             >
               <RotateCcw className="w-4 h-4" />
               <span>{isAr ? 'استعادة الافتراضي' : 'Reset Defaults'}</span>
@@ -428,7 +430,7 @@ export default function AdminCatalog() {
             <Button
               type="button"
               onClick={openAddDialog}
-              className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2"
+              className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2"
             >
               <Plus className="w-4 h-4" />
               <span>{isAr ? 'إضافة قصة جديدة' : 'Add New Story'}</span>
@@ -537,7 +539,7 @@ export default function AdminCatalog() {
               <Button
                 type="button"
                 onClick={openAddDialog}
-                className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2"
+                className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2"
               >
                 <Plus className="w-4 h-4" />
                 <span>{isAr ? 'إضافة قصة' : 'Add Story'}</span>
@@ -557,7 +559,7 @@ export default function AdminCatalog() {
                 >
                   {/* Cover Preview */}
                   <div className="relative h-52 bg-slate-950/90 overflow-hidden">
-                    <img
+                    <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                       src={story.coverImage}
                       alt={primaryTitle}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -607,7 +609,7 @@ export default function AdminCatalog() {
                     {((story.occasions && story.occasions.length > 0) || story.supportsCoHero) && (
                       <div className="flex flex-wrap items-center gap-1.5">
                         {story.supportsCoHero && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pink-500/15 text-pink-200 border border-pink-400/30">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-pink-500/15 text-pink-200 border border-pink-400/30">
                             <Users className="w-3 h-3 shrink-0" />
                             <span>{isAr ? 'يدعم بطل مشارك' : 'Co-Hero'}</span>
                           </span>
@@ -615,7 +617,7 @@ export default function AdminCatalog() {
                         {(story.occasions ?? []).slice(0, 3).map((occ) => (
                           <span
                             key={occ}
-                            className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.06] text-slate-300 border border-white/10"
+                            className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/[0.06] text-slate-300 border border-white/10"
                           >
                             {isAr ? OCCASION_LABELS[occ].ar : OCCASION_LABELS[occ].en}
                           </span>
@@ -630,7 +632,7 @@ export default function AdminCatalog() {
                           {isAr ? 'نسخة رقمية' : 'Digital PDF'}
                         </span>
                         <span className="block text-sm font-extrabold text-cyan-300">
-                          {story.pricePdfEgp} <span className="text-[10px] font-semibold">{egpLabel}</span>
+                          {story.pricePdfEgp} <span className="text-[11px] font-semibold">{egpLabel}</span>
                         </span>
                       </div>
 
@@ -639,7 +641,7 @@ export default function AdminCatalog() {
                           {isAr ? '15 صفحة' : '15 Pages'}
                         </span>
                         <span className="block text-sm font-extrabold text-white">
-                          {story.priceEgp15Pages} <span className="text-[10px] font-semibold">{egpLabel}</span>
+                          {story.priceEgp15Pages} <span className="text-[11px] font-semibold">{egpLabel}</span>
                         </span>
                       </div>
 
@@ -648,7 +650,7 @@ export default function AdminCatalog() {
                           {isAr ? '25 صفحة' : '25 Pages'}
                         </span>
                         <span className="block text-sm font-extrabold text-purple-300">
-                          {story.priceEgp25Pages} <span className="text-[10px] font-semibold">{egpLabel}</span>
+                          {story.priceEgp25Pages} <span className="text-[11px] font-semibold">{egpLabel}</span>
                         </span>
                       </div>
                     </div>
@@ -704,7 +706,7 @@ export default function AdminCatalog() {
         >
           <DialogContent
             dir={isRTL ? 'rtl' : 'ltr'}
-            className="max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-cyan-400/25 text-white shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
+            className="w-[calc(100vw-2rem)] max-w-3xl max-h-[90dvh] overflow-y-auto rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-cyan-400/25 text-white shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
           >
             {editing && (
               <form onSubmit={handleSave} className="space-y-5">
@@ -731,7 +733,7 @@ export default function AdminCatalog() {
                 {/* Cover Upload & Quick Presets */}
                 <div className="glass-card-inner p-4 space-y-3">
                   <div className="flex flex-col sm:flex-row gap-4 items-center">
-                    <img
+                    <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                       src={editing.coverImage || '/artwork/career-astronaut.webp'}
                       alt={isAr ? 'معاينة الغلاف' : 'Cover preview'}
                       className="w-28 h-28 rounded-2xl object-cover border border-cyan-400/35 shrink-0 bg-slate-950"
@@ -761,7 +763,7 @@ export default function AdminCatalog() {
                           type="button"
                           variant="outline"
                           onClick={() => fileInputRef.current?.click()}
-                          className="h-10 px-4 rounded-xl border-cyan-400/40 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 hover:text-white shrink-0 text-xs font-semibold gap-2"
+                          className="min-h-11 px-4 rounded-xl border-cyan-400/40 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 hover:text-white shrink-0 text-xs font-semibold gap-2"
                         >
                           <Upload className="w-4 h-4" />
                           <span>{isAr ? 'رفع صورة' : 'Upload'}</span>
@@ -785,7 +787,7 @@ export default function AdminCatalog() {
                             }`}
                             aria-label={preset}
                           >
-                            <img src={preset} alt="" className="w-full h-full object-cover" />
+                            <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }} src={preset} alt="" className="w-full h-full object-cover" />
                           </button>
                         ))}
                       </div>
@@ -885,7 +887,7 @@ export default function AdminCatalog() {
                         value: cat,
                         label: isAr ? CATEGORY_LABELS[cat].ar : CATEGORY_LABELS[cat].en,
                       }))}
-                      triggerClassName="h-10 text-xs"
+                      triggerClassName="min-h-11 text-xs"
                     />
                   </div>
 
@@ -905,7 +907,7 @@ export default function AdminCatalog() {
                         value: g,
                         label: isAr ? GENDER_LABELS[g].ar : GENDER_LABELS[g].en,
                       }))}
-                      triggerClassName="h-10 text-xs"
+                      triggerClassName="min-h-11 text-xs"
                     />
                   </div>
 
@@ -925,7 +927,7 @@ export default function AdminCatalog() {
                         value: age,
                         label: isAr ? AGE_LABELS[age].ar : AGE_LABELS[age].en,
                       }))}
-                      triggerClassName="h-10 text-xs"
+                      triggerClassName="min-h-11 text-xs"
                     />
                   </div>
                 </div>
@@ -959,7 +961,7 @@ export default function AdminCatalog() {
                             type="button"
                             aria-pressed={selected}
                             onClick={() => toggleOccasion(occ)}
-                            className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                            className={`min-h-11 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                               selected
                                 ? 'bg-gradient-to-r from-purple-500/85 to-pink-500/85 text-white border-pink-300/60 shadow-[0_0_16px_rgba(168,85,247,0.35)]'
                                 : 'bg-slate-950/70 text-slate-300 border-white/15 hover:border-purple-400/45 hover:text-white'
@@ -1101,13 +1103,13 @@ export default function AdminCatalog() {
                     type="button"
                     variant="outline"
                     onClick={() => setEditing(null)}
-                    className="h-10 px-5 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 text-xs"
+                    className="min-h-11 px-5 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 text-xs"
                   >
                     {isAr ? 'إلغاء' : 'Cancel'}
                   </Button>
                   <Button
                     type="submit"
-                    className="bubble-btn bubble-btn-primary h-10 px-6 text-xs font-bold gap-2"
+                    className="bubble-btn bubble-btn-primary min-h-11 px-6 text-xs font-bold gap-2"
                   >
                     <Save className="w-4 h-4" />
                     <span>{isAr ? 'حفظ في المكتبة' : 'Save to Catalog'}</span>
@@ -1127,7 +1129,7 @@ export default function AdminCatalog() {
         >
           <DialogContent
             dir={isRTL ? 'rtl' : 'ltr'}
-            className="max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-red-500/30 text-white"
+            className="w-[calc(100vw-2rem)] max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-red-500/30 text-white"
           >
             {confirmDelete && (
               <div className="space-y-4">
@@ -1169,7 +1171,7 @@ export default function AdminCatalog() {
         <Dialog open={confirmResetOpen} onOpenChange={setConfirmResetOpen}>
           <DialogContent
             dir={isRTL ? 'rtl' : 'ltr'}
-            className="max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-amber-500/30 text-white"
+            className="w-[calc(100vw-2rem)] max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-amber-500/30 text-white"
           >
             <div className="space-y-4">
               <DialogHeader className="text-start">

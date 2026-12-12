@@ -14,12 +14,14 @@ import Footer from '../components/Footer';
 import StoryWizard from '../components/StoryWizard';
 import { useMascotVisibility } from '@/hooks/useMascotVisibility';
 import { useLanguage } from '@/hooks/useLanguage';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 const Index = () => {
   const [params, setParams] = useSearchParams();
   const [showWizard, setShowWizard] = useState(params.get('inquiry') === 'resume');
   const { showMascot, setShowMascot } = useMascotVisibility();
-  const { isRTL } = useLanguage();
+  const { isRTL, language } = useLanguage();
+  usePageMeta(language === 'ar' ? 'بابل فيرس — قصص أطفال مصورة مخصصة لطفلك' : 'Bubbleverse — Personalized Illustrated Children\'s Stories', language === 'ar' ? 'قصة مصورة مخصصة باسم طفلك وبطل مستوحى من ملامحه: رقمية 250 جنيه، مطبوعة 490/740 جنيه. مراجعة مسودة قبل الطباعة وتوصيل داخل مصر.' : 'A personalized illustrated storybook starring your child: digital 250 EGP, printed 490/740 EGP. Draft approval before printing, delivery within Egypt.');
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   const openWizard = () => {
@@ -73,7 +75,7 @@ const Index = () => {
               {/* 6. Parent Testimonials + Closing Conversion CTA */}
               <CustomerReviewsSection onStartCreating={openWizard} />
 
-              {/* 7. Zero-Retention Child Photo Privacy Shield & FAQ */}
+              {/* 7. Child Photo Privacy & FAQ */}
               <PrivacyAndFaqSection />
 
               <Footer showMascot={showMascot} onToggleMascot={setShowMascot} />

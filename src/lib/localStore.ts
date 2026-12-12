@@ -415,11 +415,13 @@ const DEFAULT_UAE_PAYMENT_DETAILS: UaePaymentDetails = {
   bankIban: '',
 };
 
-// Contact/payment handles start EMPTY (= NOT CONFIGURED). Never seed fake
-// numbers: checkout must say "not configured" until real ones are entered
-// in Store Settings.
+// Temporary official WhatsApp (Samuel, Phase A): +201000644544.
+// Payment handles still start EMPTY (= NOT CONFIGURED): never seed fake
+// payment numbers; checkout must say "not configured" until real ones are
+// entered in Store Settings.
+export const DEFAULT_WHATSAPP_PHONE = '201000644544';
 const DEFAULT_STORE_CONFIG: StoreConfigRecord = {
-  whatsappPhone: '',
+  whatsappPhone: DEFAULT_WHATSAPP_PHONE,
   egyptPaymentDetails: {
     instapayUsername: '',
     vodafoneCashNumber: '',
@@ -645,7 +647,7 @@ export function getStoreConfig(): StoreConfigRecord {
     return {
       ...DEFAULT_STORE_CONFIG,
       ...parsed,
-      whatsappPhone: cleanHandle(parsed.whatsappPhone),
+      whatsappPhone: cleanHandle(parsed.whatsappPhone) || DEFAULT_WHATSAPP_PHONE,
       egyptPaymentDetails: {
         instapayUsername: cleanHandle(parsed.egyptPaymentDetails?.instapayUsername),
         vodafoneCashNumber: cleanHandle(parsed.egyptPaymentDetails?.vodafoneCashNumber),

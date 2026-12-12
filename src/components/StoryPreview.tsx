@@ -175,7 +175,7 @@ const StoryPreview = ({ title, pages, artStyle, format, onBack, onCreateNew }: S
               <button
                 onClick={handlePrevPage}
                 disabled={currentPage === 0}
-                className="w-10 h-10 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
@@ -208,7 +208,7 @@ const StoryPreview = ({ title, pages, artStyle, format, onBack, onCreateNew }: S
               <button
                 onClick={handleNextPage}
                 disabled={currentPage === pages.length - 1}
-                className="w-10 h-10 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
                 <ArrowRight className="w-5 h-5" />
               </button>

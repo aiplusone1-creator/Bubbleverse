@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminSectionTabs } from '@/components/admin/AdminSectionTabs';
 import { StatsCard } from '@/components/admin/StatsCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -534,6 +535,7 @@ export function AdminGrowth() {
   return (
     <AdminLayout>
       <div dir={isRTL ? 'rtl' : 'ltr'} className="max-w-[min(100%,108rem)] mx-auto space-y-6">
+        <AdminSectionTabs group="store" />
         {/* Page Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
@@ -683,7 +685,7 @@ export function AdminGrowth() {
                 aria-selected={isSelected}
                 aria-controls={`growth-panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 min-w-[180px] min-h-[44px] px-4 py-2.5 rounded-2xl flex items-center justify-center gap-2.5 text-sm font-bold transition-all cursor-pointer border ${
+                className={`flex-1 min-w-[140px] min-h-[44px] px-4 py-2.5 rounded-2xl flex items-center justify-center gap-2.5 text-sm font-bold transition-all cursor-pointer border ${
                   isSelected
                     ? 'bg-gradient-to-r from-cyan-500/20 via-purple-500/20 to-pink-500/15 text-white border-cyan-400/40 shadow-[0_0_24px_rgba(0,217,255,0.16)]'
                     : 'bg-transparent text-slate-300 border-transparent hover:bg-white/5 hover:text-white'
@@ -828,7 +830,7 @@ export function AdminGrowth() {
 
               {promos.length === 0 ? (
                 <div className="glass-card-inner rounded-2xl py-10 px-6 text-center space-y-2">
-                  <Tag className="w-8 h-8 text-slate-500 mx-auto" />
+                  <Tag className="w-8 h-8 text-slate-400 mx-auto" />
                   <p className="text-sm font-bold text-white">
                     {isAr ? 'لا توجد أكواد خصم حالياً' : 'No promo codes yet'}
                   </p>
@@ -1003,7 +1005,7 @@ export function AdminGrowth() {
                 <button
                   type="button"
                   onClick={() => setB2bStatusFilter('all')}
-                  className={`h-9 px-3.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`min-h-11 px-3.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                     b2bStatusFilter === 'all'
                       ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/40'
                       : 'bg-white/5 text-slate-300 border-white/10 hover:text-white'
@@ -1019,7 +1021,7 @@ export function AdminGrowth() {
                       key={status}
                       type="button"
                       onClick={() => setB2bStatusFilter(status)}
-                      className={`h-9 px-3 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                      className={`min-h-11 px-3 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                         b2bStatusFilter === status
                           ? meta.badgeClass
                           : 'bg-white/5 text-slate-300 border-white/10 hover:text-white'
@@ -1056,7 +1058,7 @@ export function AdminGrowth() {
                 </div>
                 <div className="pt-1">
                   <Link to="/schools">
-                    <Button className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2">
+                    <Button className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2">
                       <Building2 className="w-4 h-4" />
                       <span>
                         {isAr ? 'فتح حاسبة المدارس والشركات' : 'Open Schools & Corporate Portal'}
@@ -1208,7 +1210,7 @@ export function AdminGrowth() {
                               type="button"
                               disabled={!hasValidWa}
                               onClick={() => handleB2BWhatsAppFollowUp(lead)}
-                              className="h-10 px-4 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold gap-2"
+                              className="min-h-11 px-4 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold gap-2"
                             >
                               <MessageCircle className="w-4 h-4 shrink-0" />
                               <span>
@@ -1255,7 +1257,7 @@ export function AdminGrowth() {
                 <button
                   type="button"
                   onClick={() => setRetentionSourceFilter('all')}
-                  className={`h-9 px-3.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`min-h-11 px-3.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                     retentionSourceFilter === 'all'
                       ? 'bg-pink-500/20 text-pink-200 border-pink-400/40'
                       : 'bg-white/5 text-slate-300 border-white/10 hover:text-white'
@@ -1273,7 +1275,7 @@ export function AdminGrowth() {
                       key={source}
                       type="button"
                       onClick={() => setRetentionSourceFilter(source)}
-                      className={`h-9 px-3 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                      className={`min-h-11 px-3 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                         retentionSourceFilter === source
                           ? meta.badgeClass
                           : 'bg-white/5 text-slate-300 border-white/10 hover:text-white'
@@ -1310,7 +1312,7 @@ export function AdminGrowth() {
                 </div>
                 <div className="pt-1">
                   <Link to="/club">
-                    <Button className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2">
+                    <Button className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2">
                       <Cake className="w-4 h-4" />
                       <span>
                         {isAr ? 'فتح نادي الهدايا والشهادة' : 'Open Gift Club & Free Certificate'}
@@ -1402,7 +1404,7 @@ export function AdminGrowth() {
                           type="button"
                           disabled={!hasValidWa}
                           onClick={() => handleSendBirthdayOffer(lead)}
-                          className="h-9 px-4 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold gap-2"
+                          className="min-h-11 px-4 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold gap-2"
                         >
                           <MessageCircle className="w-4 h-4 shrink-0" />
                           <span>

@@ -23,8 +23,8 @@ const Footer = ({ showMascot = true, onToggleMascot }: FooterProps) => {
         <div className={`space-y-3 text-center ${isRTL ? 'sm:text-right' : 'sm:text-left'}`}>
           <p className="text-foreground/90 text-sm sm:text-base font-medium leading-relaxed">
             {isAr
-              ? 'نصنع حكايات مصورة تخلي طفلك بطل عالمه الصغير، باسمه وملامحه الحقيقية.'
-              : 'Handcrafted personalized storybooks where your child leads every magical page.'}
+              ? 'نصنع حكايات مصورة تخلي طفلك بطل عالمه الصغير، باسمه وبطل مستوحى من ملامحه.'
+              : 'Personalized storybooks where your child — name and all — leads the adventure.'}
           </p>
 
           <nav
@@ -35,13 +35,13 @@ const Footer = ({ showMascot = true, onToggleMascot }: FooterProps) => {
           >
             <Link
               to="/stories"
-              className="py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
+              className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
             >
               {isAr ? 'مكتبة القصص' : 'Story Catalog'}
             </Link>
             <Link
               to="/merch"
-              className="py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
+              className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
             >
               {isAr ? (
                 <>
@@ -53,19 +53,25 @@ const Footer = ({ showMascot = true, onToggleMascot }: FooterProps) => {
             </Link>
             <Link
               to="/club"
-              className="py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
+              className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
             >
               {isAr ? 'نادي أعياد الميلاد والهدايا المجانية' : 'Birthday Club & Freebies'}
             </Link>
             <Link
               to="/schools"
-              className="py-1 text-muted-foreground/85 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
+              className="inline-flex items-center min-h-[44px] px-1 py-1 text-muted-foreground/85 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
             >
               {isAr ? 'للمدارس والحضانات' : 'For Schools & Nurseries'}
             </Link>
+            <Link to="/privacy" className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'الخصوصية' : 'Privacy'}</Link>
+            <Link to="/terms" className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'الشروط والأحكام' : 'Terms'}</Link>
+            <Link to="/refund" className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'الإلغاء والاسترداد' : 'Refunds'}</Link>
+            <Link to="/shipping" className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'الشحن والتسليم' : 'Shipping'}</Link>
+            <Link to="/contact" className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'تواصل معانا' : 'Contact'}</Link>
+            <a href="https://wa.me/201000644544" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-1 py-1 text-emerald-300 hover:text-emerald-200 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80">{isAr ? 'واتساب +201000644544' : 'WhatsApp +201000644544'}</a>
             <Link
               to="/track"
-              className="py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
+              className="inline-flex items-center min-h-[44px] px-1 py-1 hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80"
             >
               {isAr ? 'تتبع طلبك' : 'Track Order'}
             </Link>

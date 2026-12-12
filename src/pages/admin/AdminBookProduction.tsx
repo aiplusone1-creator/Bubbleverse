@@ -61,12 +61,74 @@ export default function AdminBookProduction() {
   const order = orderId ? getOrders().find((item) => item.id === orderId || item.reference === orderId) : undefined;
   const draftKey = draftParam ?? order?.id ?? orderId;
   const bookId = draftKey ? `draft:${draftKey}` : NOUR_BOOK_ID;
+  const steps = isAr
+    ? ['البيانات', 'المعاينة والتعديل', 'التصدير']
+    : ['Details', 'Preview & edit', 'Export'];
   return (
     <AdminLayout>
-      <div className="space-y-6 max-w-[min(100%,108rem)] mx-auto mb-6">
+      <div className="space-y-6 max-w-[min(100%,108rem)] mx-auto">
+        <div className="space-y-4">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-editorial">
+            {isAr ? 'استوديو القصص' : 'Story Studio'}
+          </h1>
+          <ol className="flex flex-col sm:flex-row gap-2" aria-label={isAr ? 'خطوات عمل القصة' : 'Story steps'}>
+            {steps.map((label, index) => (
+              <li
+                key={label}
+                className="flex-1 min-h-11 flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-bold text-slate-100"
+              >
+                <span className="w-7 h-7 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-numeric flex items-center justify-center shrink-0">
+                  {index + 1}
+                </span>
+                {label}
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm text-slate-300">
+            {isAr
+              ? 'امشِ بالترتيب: عبّي البيانات، ولّد القصة وعاينها وعدّل نصها، وبعدين نزّل الـ PDF. محتاج ضبط طباعة أدق؟ '
+              : 'Go in order: fill the details, generate and edit the story, then download the PDF. Need finer print control? '}
+            <Link
+              to="/admin/pdf-builder"
+              className="font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 inline-flex min-h-11 items-center"
+            >
+              {isAr ? 'افتح صانع PDF' : 'Open the PDF Builder'}
+            </Link>
+          </p>
+        </div>
+
         <ReadyStoryPanel isAr={isAr} orders={getOrders()} />
+
+        <details
+          open={Boolean(orderId || draftParam)}
+          className="glass-card rounded-3xl border-white/10 group"
+        >
+          <summary className="min-h-11 flex items-center gap-2 cursor-pointer px-5 sm:px-6 py-4 text-base font-extrabold text-white list-none [&::-webkit-details-marker]:hidden">
+            <Settings2 className="w-5 h-5 text-purple-300 shrink-0" aria-hidden="true" />
+            {isAr ? 'أدوات متقدمة: معاينة الكتاب الرقمي وإنتاجه' : 'Advanced: digital book preview & production'}
+          </summary>
+          <div className="px-4 sm:px-6 pb-6 space-y-4">
+            <p className="text-sm text-slate-300">
+              {isAr ? 'أدوات الإنتاج الكاملة (مشاهد، رسومات، اعتماد) موجودة في ' : 'Full production tools (scenes, art, approval) live in '}
+              <Link
+                to="/admin/studio/advanced"
+                className="font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 inline-flex min-h-11 items-center"
+              >
+                {isAr ? 'الاستوديو المتقدم' : 'the advanced studio'}
+              </Link>
+              {isAr ? '، وضبط الطباعة في ' : ', and print setup in '}
+              <Link
+                to="/admin/pdf-builder"
+                className="font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 inline-flex min-h-11 items-center"
+              >
+                {isAr ? 'صانع PDF' : 'the PDF Builder'}
+              </Link>
+              .
+            </p>
+            <BookWorkspace key={bookId} bookId={bookId} draftKey={draftKey} order={order} isAr={isAr} />
+          </div>
+        </details>
       </div>
-      <BookWorkspace key={bookId} bookId={bookId} draftKey={draftKey} order={order} isAr={isAr} />
     </AdminLayout>
   );
 }

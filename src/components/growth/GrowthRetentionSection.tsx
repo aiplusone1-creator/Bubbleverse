@@ -348,7 +348,7 @@ export default function GrowthRetentionSection() {
                       if (bdayError) setBdayError('');
                     }}
                     placeholder={isAr ? 'مثال: زين أو ليلى' : 'e.g. Zain or Layla'}
-                    className="min-h-[44px] bg-slate-950/75 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-500"
+                    className="min-h-[44px] bg-slate-950/75 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-400"
                     required
                   />
                 </div>
@@ -387,7 +387,7 @@ export default function GrowthRetentionSection() {
                         if (bdayError) setBdayError('');
                       }}
                       placeholder="+20 10..."
-                      className="min-h-[44px] bg-slate-950/75 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-500"
+                      className="min-h-[44px] bg-slate-950/75 border-white/15 rounded-xl text-white text-sm font-numeric placeholder:text-slate-400"
                       required
                     />
                   </div>
@@ -515,7 +515,7 @@ export default function GrowthRetentionSection() {
                       if (refError) setRefError('');
                     }}
                     placeholder={isAr ? 'مثال: أم سيف أو أحمد' : 'e.g. Sarah or Ahmed'}
-                    className="min-h-[44px] bg-slate-950/75 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-500"
+                    className="min-h-[44px] bg-slate-950/75 border-white/15 rounded-xl text-white text-sm placeholder:text-slate-400"
                     required
                   />
                 </div>

@@ -138,7 +138,7 @@ const Header: React.FC<HeaderProps> = () => {
               key={item.to}
               to={item.to}
               aria-current={item.isActive ? 'page' : undefined}
-              className={`whitespace-nowrap px-2 lg:px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 ${
+              className={`whitespace-nowrap inline-flex items-center min-h-[44px] px-2 lg:px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 ${
                 item.isActive
                   ? 'bg-primary/15 text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'
                   : 'text-foreground/80 hover:text-foreground hover:bg-white/5'
@@ -156,7 +156,7 @@ const Header: React.FC<HeaderProps> = () => {
             type="button"
             variant="ghost"
             onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
-            className={`h-10 px-2.5 sm:px-3 xl:px-4 rounded-full border hover:border-primary/40 hover:bg-primary/10 text-foreground/90 hover:text-foreground text-xs xl:text-sm font-medium inline-flex items-center gap-1.5 touch-manipulation transition-colors duration-200 ${
+            className={`min-h-[44px] h-11 px-2.5 sm:px-3 xl:px-4 rounded-full border hover:border-primary/40 hover:bg-primary/10 text-foreground/90 hover:text-foreground text-xs xl:text-sm font-medium inline-flex items-center gap-1.5 touch-manipulation transition-colors duration-200 ${
               isScrolled
                 ? 'bg-white/5 border-white/12'
                 : 'bg-background/55 backdrop-blur-xl border-white/12'
@@ -174,7 +174,7 @@ const Header: React.FC<HeaderProps> = () => {
               variant="ghost"
               size="icon"
               onClick={openCart}
-              className={`h-10 w-10 rounded-full border hover:border-primary/40 hover:bg-primary/10 text-primary touch-manipulation transition-colors duration-200 ${
+              className={`min-h-[44px] min-w-[44px] h-11 w-11 rounded-full border hover:border-primary/40 hover:bg-primary/10 text-primary touch-manipulation transition-colors duration-200 ${
                 isScrolled
                   ? 'bg-white/5 border-white/12'
                   : 'bg-background/55 backdrop-blur-xl border-white/12'
@@ -215,7 +215,7 @@ const Header: React.FC<HeaderProps> = () => {
             variant="ghost"
             size="icon"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className={`min-[900px]:hidden h-10 w-10 rounded-full border hover:border-primary/40 hover:bg-primary/10 text-foreground/90 touch-manipulation transition-colors duration-200 ${
+            className={`min-[900px]:hidden min-h-[44px] min-w-[44px] h-11 w-11 rounded-full border hover:border-primary/40 hover:bg-primary/10 text-foreground/90 touch-manipulation transition-colors duration-200 ${
               isScrolled
                 ? 'bg-white/5 border-white/12'
                 : 'bg-background/55 backdrop-blur-xl border-white/12'

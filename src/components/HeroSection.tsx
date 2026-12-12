@@ -198,7 +198,7 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
             <Sparkles className="w-5 h-5 lg:w-6 lg:h-6 text-primary shrink-0" aria-hidden="true" />
             <span className="text-xs sm:text-sm lg:text-base font-semibold text-cyan-200/95">
               {isAr
-                ? 'حكاية مرسومة بملامح طفلك الحقيقية'
+                ? 'حكاية مرسومة مستوحاة من ملامح طفلك'
                 : "Handcrafted Around Your Child's Real Smile"}
             </span>
           </motion.div>
@@ -265,7 +265,7 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
 
 
           <motion.p {...reveal(0.32)} className="text-sm font-semibold text-cyan-200/90">
-            {isAr ? 'القصص تبدأ من 250 جنيه بس — وبتوافق على المسودة كاملة قبل الطباعة' : 'Stories start from just 250 EGP — approve the full draft before printing'}
+            {isAr ? 'النسخة الرقمية 250 جنيه، والمطبوعة 490 جنيه (15 صفحة) أو 740 جنيه (25 صفحة) — وبتوافق على المسودة كاملة قبل الطباعة' : 'Digital edition 250 EGP · Printed 490 EGP (15 pages) or 740 EGP (25 pages) — approve the full draft before printing'}
           </motion.p>
 
           {/* Clean Product-Truth Trust Highlights */}
@@ -352,7 +352,7 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
                   type="button"
                   onClick={goPrev}
                   aria-label={isAr ? 'القصة السابقة' : 'Previous story'}
-                  className="bubble-btn w-11 h-11 md:w-9 md:h-9 lg:w-11 lg:h-11 xl:w-12 xl:h-12 rounded-full bg-slate-950/75 backdrop-blur-xl text-white border border-cyan-300/45 shadow-[0_8px_26px_rgba(0,217,255,0.34),inset_0_2px_2px_rgba(255,255,255,0.55),inset_0_-2px_5px_rgba(0,0,0,0.35)] hover:border-cyan-200/80 hover:bg-cyan-500/25 hover:-translate-y-0.5 hover:scale-105 active:translate-y-0.5 active:scale-95 motion-reduce:hover:transform-none motion-reduce:active:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="bubble-btn w-11 h-11 md:w-11 md:h-11 lg:w-11 lg:h-11 xl:w-12 xl:h-12 rounded-full bg-slate-950/75 backdrop-blur-xl text-white border border-cyan-300/45 shadow-[0_8px_26px_rgba(0,217,255,0.34),inset_0_2px_2px_rgba(255,255,255,0.55),inset_0_-2px_5px_rgba(0,0,0,0.35)] hover:border-cyan-200/80 hover:bg-cyan-500/25 hover:-translate-y-0.5 hover:scale-105 active:translate-y-0.5 active:scale-95 motion-reduce:hover:transform-none motion-reduce:active:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <PrevIcon className="w-4 h-4 relative z-10" aria-hidden="true" />
                 </button>
@@ -366,7 +366,7 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
                   type="button"
                   onClick={goNext}
                   aria-label={isAr ? 'القصة التالية' : 'Next story'}
-                  className="bubble-btn bubble-btn-primary w-11 h-11 md:w-9 md:h-9 lg:w-11 lg:h-11 xl:w-12 xl:h-12 rounded-full text-white shadow-[0_10px_30px_rgba(0,217,255,0.48),0_12px_36px_rgba(124,58,237,0.38),inset_0_2px_2px_rgba(255,255,255,0.82),inset_0_-2px_5px_rgba(0,0,0,0.28)] motion-reduce:hover:transform-none motion-reduce:active:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="bubble-btn bubble-btn-primary w-11 h-11 md:w-11 md:h-11 lg:w-11 lg:h-11 xl:w-12 xl:h-12 rounded-full text-white shadow-[0_10px_30px_rgba(0,217,255,0.48),0_12px_36px_rgba(124,58,237,0.38),inset_0_2px_2px_rgba(255,255,255,0.82),inset_0_-2px_5px_rgba(0,0,0,0.28)] motion-reduce:hover:transform-none motion-reduce:active:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <NextIcon className="w-4 h-4 relative z-10" aria-hidden="true" />
                 </button>

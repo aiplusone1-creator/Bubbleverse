@@ -2054,7 +2054,7 @@ export default function AdminStudio() {
                 type="button"
                 variant="outline"
                 onClick={() => persistCurrentDraft(true)}
-                className="bubble-btn-outline h-10 px-4 text-xs font-bold gap-2"
+                className="bubble-btn-outline min-h-11 px-4 text-xs font-bold gap-2"
               >
                 <Save className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{isAr ? 'حفظ المسودة' : 'Save Draft'}</span>
@@ -2064,7 +2064,7 @@ export default function AdminStudio() {
                 type="button"
                 variant="outline"
                 onClick={handleDownloadPromptPack}
-                className="h-10 px-4 rounded-full bg-cyan-500/15 border-cyan-400/35 text-cyan-100 hover:bg-cyan-500/25 text-xs font-bold gap-2"
+                className="min-h-11 px-4 rounded-full bg-cyan-500/15 border-cyan-400/35 text-cyan-100 hover:bg-cyan-500/25 text-xs font-bold gap-2"
               >
                 <FileDown className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{isAr ? 'تحميل الأوامر (.txt)' : 'Download Prompts (.txt)'}</span>
@@ -2074,7 +2074,7 @@ export default function AdminStudio() {
                 type="button"
                 variant="outline"
                 onClick={() => void handleCopyAllPrompts()}
-                className="h-10 px-4 rounded-full bg-slate-900/75 border-white/15 text-slate-100 hover:bg-slate-800/90 hover:border-cyan-400/40 text-xs font-semibold gap-2"
+                className="min-h-11 px-4 rounded-full bg-slate-900/75 border-white/15 text-slate-100 hover:bg-slate-800/90 hover:border-cyan-400/40 text-xs font-semibold gap-2"
               >
                 <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{isAr ? 'نسخ الأوامر' : 'Copy All'}</span>
@@ -2084,7 +2084,7 @@ export default function AdminStudio() {
                 <Button
                   type="button"
                   onClick={handleSendWhatsAppDraftApproval}
-                  className="bubble-btn-emerald h-10 px-4 text-xs font-bold gap-2"
+                  className="bubble-btn-emerald min-h-11 px-4 text-xs font-bold gap-2"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>
@@ -2096,7 +2096,7 @@ export default function AdminStudio() {
               <Button
                 type="button"
                 onClick={handleOpenKdpPdfBuilder}
-                className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2"
+                className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2"
               >
                 <BookCopy className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>
@@ -2116,7 +2116,7 @@ export default function AdminStudio() {
                 type="button"
                 variant="outline"
                 onClick={handleOpenDigitalBook}
-                className="h-10 px-3.5 rounded-full bg-slate-900/75 border-white/15 text-slate-200 hover:bg-slate-800/90 text-xs font-semibold gap-1.5"
+                className="min-h-11 px-3.5 rounded-full bg-slate-900/75 border-white/15 text-slate-200 hover:bg-slate-800/90 text-xs font-semibold gap-1.5"
               >
                 <Printer className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{isAr ? 'افتح الكتاب الرقمي' : 'Open digital book'}</span>
@@ -2259,7 +2259,7 @@ export default function AdminStudio() {
                         ? 'كيف يعمل استوديو القصص — دليل خط الإنتاج في 4 خطوات'
                         : 'How Story Studio Works — 4-Step Production Pipeline Guide'}
                     </span>
-                    <Badge className="bg-cyan-500/20 text-cyan-200 border-cyan-400/30 text-[10px] font-bold">
+                    <Badge className="bg-cyan-500/20 text-cyan-200 border-cyan-400/30 text-[11px] font-bold">
                       {isAr ? 'خطوات موجهة' : 'Guided Workflow'}
                     </Badge>
                   </h2>
@@ -2336,7 +2336,7 @@ export default function AdminStudio() {
                         <Icon className="w-4 h-4 text-cyan-300" aria-hidden="true" />
                       </div>
                       <Badge
-                        className={`text-[10px] font-bold px-2 py-0.5 ${
+                        className={`text-[11px] font-bold px-2 py-0.5 ${
                           step.isComplete
                             ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'
                             : step.isInProgress
@@ -2451,7 +2451,7 @@ export default function AdminStudio() {
                         {isAr ? step.titleAr : step.titleEn}
                       </span>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${
+                        className={`text-[11px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${
                           step.isComplete
                             ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200'
                             : step.isInProgress
@@ -2595,7 +2595,7 @@ export default function AdminStudio() {
                       {isAr ? 'الصورة المرجعية للطفل' : 'Child Reference Photo'}
                     </span>
                     {childRefPhoto && (
-                      <Badge className="bg-emerald-500/15 text-emerald-200 border border-emerald-400/30 text-[10px]">
+                      <Badge className="bg-emerald-500/15 text-emerald-200 border border-emerald-400/30 text-[11px]">
                         {isAr ? 'مرفوعة من الطلب' : 'From Order'}
                       </Badge>
                     )}
@@ -2603,7 +2603,7 @@ export default function AdminStudio() {
 
                   {childRefPhoto ? (
                     <div className="flex items-center gap-3.5">
-                      <img
+                      <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                         src={childRefPhoto}
                         alt={childName}
                         className="w-20 h-20 rounded-2xl object-cover border-2 border-cyan-400/60 shrink-0"
@@ -2614,12 +2614,12 @@ export default function AdminStudio() {
                           <a
                             href={childRefPhoto}
                             download={`${sanitizeFileSlug(childName)}-reference.png`}
-                            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-100 text-[11px] font-bold transition-colors"
+                            className="inline-flex items-center gap-1.5 min-h-11 px-2.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-100 text-[11px] font-bold transition-colors"
                           >
                             <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             <span>{isAr ? 'تحميل' : 'Download'}</span>
                           </a>
-                          <label className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/35 text-purple-100 text-[11px] font-bold cursor-pointer transition-colors">
+                          <label className="inline-flex items-center gap-1.5 min-h-11 px-2.5 rounded-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/35 text-purple-100 text-[11px] font-bold cursor-pointer transition-colors">
                             <Upload className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             <span>{isAr ? 'استبدال' : 'Replace'}</span>
                             <input
@@ -2634,7 +2634,7 @@ export default function AdminStudio() {
                             size="sm"
                             variant="ghost"
                             onClick={() => void handleRemoveChildReferencePhoto()}
-                            className="h-8 px-2 rounded-full text-rose-300 hover:text-rose-200 hover:bg-rose-500/15"
+                            className="min-h-11 px-2 rounded-full text-rose-300 hover:text-rose-200 hover:bg-rose-500/15"
                             aria-label={isAr ? 'حذف الصورة' : 'Remove photo'}
                           >
                             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -2651,7 +2651,7 @@ export default function AdminStudio() {
                             ? 'رفع صورة الطفل المرجعية (واتساب / ملف)'
                             : 'Upload Child Reference Photo (WhatsApp / Local)'}
                         </span>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-[11px] text-slate-400">
                           {isAr
                             ? 'تُحفظ بدقتها الكاملة في الخزنة وتعتمد المعيار 1 تلقائياً'
                             : 'Saves full-res to PhotoVault & passes Check 1'}
@@ -2663,7 +2663,7 @@ export default function AdminStudio() {
                           className="hidden"
                         />
                       </label>
-                      <p className="text-[10px] text-slate-400 leading-relaxed text-center">
+                      <p className="text-[11px] text-slate-400 leading-relaxed text-center">
                         {selectedOrder
                           ? isAr
                             ? 'لم يرفع ولي الأمر صورة عند الدفع — ارفع الصورة المستلمة عبر واتساب هنا.'
@@ -2700,13 +2700,13 @@ export default function AdminStudio() {
                         {isAr ? 'ورقة ثبات الشخصية المولّدة (3 وضعيات)' : 'Character Turnaround Sheet (3 Poses)'}
                       </span>
                       {characterSheetCandidates.length > 0 && (
-                        <span className="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/35 text-[10px] text-purple-200 font-numeric">
+                        <span className="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/35 text-[11px] text-purple-200 font-numeric">
                           {isAr ? `${characterSheetCandidates.length} بدائل` : `${characterSheetCandidates.length} Candidates`}
                         </span>
                       )}
                     </div>
                     {checklist.characterSheetLocked && (
-                      <Badge className="bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-[10px]">
+                      <Badge className="bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-[11px]">
                         {isAr ? 'مقفولة ومطابقة ✓' : 'Locked & Verified ✓'}
                       </Badge>
                     )}
@@ -2716,7 +2716,7 @@ export default function AdminStudio() {
                     <div className="space-y-3">
                       {/* Active Character Sheet Preview */}
                       <div className="relative aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden border border-emerald-400/40 bg-slate-900 group">
-                        <img
+                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={characterSheetPreview}
                           alt={
                             isAr
@@ -2725,7 +2725,7 @@ export default function AdminStudio() {
                           }
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                         />
-                        <div className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-emerald-400/40 text-[10px] text-emerald-200 font-bold flex items-center gap-1.5 shadow-md">
+                        <div className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-emerald-400/40 text-[11px] text-emerald-200 font-bold flex items-center gap-1.5 shadow-md">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                           <span>{isAr ? 'البديل المعتمد حالياً' : 'Active Winning Sheet'}</span>
                         </div>
@@ -2742,7 +2742,7 @@ export default function AdminStudio() {
                               <button
                                 type="button"
                                 onClick={() => void handlePurgeOtherCandidates()}
-                                className="text-[10px] text-slate-400 hover:text-rose-300 transition-colors cursor-pointer"
+                                className="text-[11px] text-slate-400 hover:text-rose-300 transition-colors cursor-pointer"
                                 title={isAr ? 'حذف البدائل الأخرى والاحتفاظ بالمعتمد' : 'Keep only active winner'}
                               >
                                 {isAr ? 'تنظيف البدائل غير المعتمدة' : 'Purge Rejected'}
@@ -2764,10 +2764,10 @@ export default function AdminStudio() {
                                   onClick={() => handleSelectCandidate(cand.id)}
                                 >
                                   <div className="w-14 h-14 rounded-lg overflow-hidden bg-slate-950 border border-white/10">
-                                    <img src={cand.url} alt="" className="w-full h-full object-cover" />
+                                    <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }} src={cand.url} alt="" className="w-full h-full object-cover" />
                                   </div>
                                   <div className="flex items-center justify-between w-full px-1">
-                                    <span className="text-[10px] font-numeric text-slate-200">
+                                    <span className="text-[11px] font-numeric text-slate-200">
                                       {isAr ? `بديل 0${idx + 1}` : `Cand 0${idx + 1}`}
                                     </span>
                                     {isActive ? (
@@ -2779,7 +2779,7 @@ export default function AdminStudio() {
                                           e.stopPropagation();
                                           void handleDeleteCandidate(cand.id);
                                         }}
-                                        className="text-slate-500 hover:text-rose-400 p-0.5"
+                                        className="text-slate-400 hover:text-rose-400 p-2.5 -m-1.5 rounded-full"
                                         title={isAr ? 'حذف هذا البديل' : 'Delete candidate'}
                                       >
                                         <Trash2 className="w-2.5 h-2.5" />
@@ -2799,7 +2799,7 @@ export default function AdminStudio() {
                         <Button
                           type="button"
                           onClick={() => setIsComparatorOpen(true)}
-                          className="bubble-btn-cyan h-9 px-3.5 text-xs font-bold gap-1.5 flex-1 min-w-[140px]"
+                          className="bubble-btn-cyan min-h-11 px-3.5 text-xs font-bold gap-1.5 flex-1 min-w-[140px]"
                         >
                           <Eye className="w-4 h-4 shrink-0" />
                           <span>{isAr ? 'مقارنة الملامح جنباً إلى جنب' : 'Side-by-Side Likeness Audit'}</span>
@@ -2811,7 +2811,7 @@ export default function AdminStudio() {
                           variant="outline"
                           onClick={() => void handleGenerateCharacterSheet()}
                           disabled={isGeneratingSheet}
-                          className="h-9 px-3 rounded-full bg-purple-500/15 hover:bg-purple-500/25 border-purple-400/40 text-purple-100 text-xs font-bold gap-1.5"
+                          className="min-h-11 px-3 rounded-full bg-purple-500/15 hover:bg-purple-500/25 border-purple-400/40 text-purple-100 text-xs font-bold gap-1.5"
                         >
                           <Sparkles className={`w-3.5 h-3.5 ${isGeneratingSheet ? 'animate-spin text-cyan-300' : ''}`} />
                           <span>{isAr ? 'توليد بديل إضافي' : 'Generate Another'}</span>
@@ -2821,14 +2821,14 @@ export default function AdminStudio() {
                         <a
                           href={characterSheetPreview}
                           download={`${sanitizeFileSlug(childName)}-character-sheet.png`}
-                          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold transition-colors"
+                          className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold transition-colors"
                         >
                           <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{isAr ? 'تحميل' : 'Download'}</span>
                         </a>
 
                         {/* Upload Manual */}
-                        <label className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/15 text-slate-200 text-xs font-medium cursor-pointer transition-colors">
+                        <label className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/15 text-slate-200 text-xs font-medium cursor-pointer transition-colors">
                           <Upload className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span>{isAr ? 'رفع مخصص' : 'Upload Custom'}</span>
                           <input
@@ -2844,7 +2844,7 @@ export default function AdminStudio() {
                           variant="ghost"
                           size="sm"
                           onClick={() => void handleRemoveCharacterSheet()}
-                          className="h-9 px-2.5 rounded-full text-rose-300 hover:text-rose-100 hover:bg-rose-500/15 text-xs"
+                          className="min-h-11 px-2.5 rounded-full text-rose-300 hover:text-rose-100 hover:bg-rose-500/15 text-xs"
                           aria-label={isAr ? 'حذف الورقة الحالية' : 'Remove current sheet'}
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -2874,7 +2874,7 @@ export default function AdminStudio() {
                             type="button"
                             onClick={() => void handleGenerateCharacterSheet()}
                             disabled={isGeneratingSheet}
-                            className="bubble-btn-purple h-10 px-5 text-xs font-bold gap-2"
+                            className="bubble-btn-purple min-h-11 px-5 text-xs font-bold gap-2"
                           >
                             <Sparkles className={`w-4 h-4 ${isGeneratingSheet ? 'animate-spin' : ''}`} />
                             <span>
@@ -2892,13 +2892,13 @@ export default function AdminStudio() {
                             type="button"
                             variant="outline"
                             onClick={handleCopyCharacterSheetPrompt}
-                            className="h-10 px-4 rounded-full border-cyan-400/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 text-xs font-semibold gap-1.5"
+                            className="min-h-11 px-4 rounded-full border-cyan-400/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 text-xs font-semibold gap-1.5"
                           >
                             <Copy className="w-3.5 h-3.5 text-cyan-300" />
                             <span>{isAr ? 'نسخ البرومبت' : 'Copy Prompt'}</span>
                           </Button>
 
-                          <label className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/15 text-slate-300 text-xs font-medium cursor-pointer transition-colors">
+                          <label className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-full bg-slate-800 hover:bg-slate-700 border border-white/15 text-slate-300 text-xs font-medium cursor-pointer transition-colors">
                             <Upload className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             <span>{isAr ? 'رفع ورقة مولدة' : 'Upload Sheet'}</span>
                             <input
@@ -2987,7 +2987,7 @@ export default function AdminStudio() {
                         <label htmlFor="studio-dna-hair" className="text-xs text-slate-300 font-medium">
                           {isAr ? 'الشعر وملامح الوجه (بالإنجليزية للأمر)' : 'Hair & Facial Features (in English for AI)'}
                         </label>
-                        <span className="px-2 py-0.5 rounded-full bg-slate-800 border border-white/10 text-[10px] text-slate-400">
+                        <span className="px-2 py-0.5 rounded-full bg-slate-800 border border-white/10 text-[11px] text-slate-400">
                           {isAr ? 'قالب مقترح — قابل للتعديل' : 'Template Baseline — Editable'}
                         </span>
                       </div>
@@ -3027,7 +3027,7 @@ export default function AdminStudio() {
 
                     {/* Quick Presets Bar */}
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="text-[10px] text-slate-400 shrink-0 font-medium">
+                      <span className="text-[11px] text-slate-400 shrink-0 font-medium">
                         {isAr ? 'إضافات وتعديلات سريعة للملامح:' : 'Quick Presets:'}
                       </span>
                       {LIKENESS_FEATURE_PRESETS.map((preset) => (
@@ -3035,7 +3035,7 @@ export default function AdminStudio() {
                           key={preset.id}
                           type="button"
                           onClick={() => handleApplyLikenessPreset(preset)}
-                          className="px-2 py-0.5 rounded-full bg-slate-900/90 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/40 text-[10px] text-slate-300 hover:text-cyan-200 transition-all cursor-pointer"
+                          className="px-2 py-0.5 rounded-full bg-slate-900/90 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/40 text-[11px] text-slate-300 hover:text-cyan-200 transition-all cursor-pointer"
                           title={preset.descEn}
                         >
                           + {isAr ? preset.labelAr : preset.labelEn}
@@ -3054,7 +3054,7 @@ export default function AdminStudio() {
                         <div>
                           <label className="text-xs sm:text-sm font-bold text-white tracking-wide flex items-center gap-1.5">
                             <span>{isAr ? 'فقاعات بابل فيرس السلوكية (The 7 Bubbles)' : 'The 7 Bubbles (Behavioral Arcs)'}</span>
-                            <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300">
+                            <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300">
                               {isAr ? 'القلب السلوكي والتربوي' : 'Core Therapeutic Engine'}
                             </span>
                           </label>
@@ -3072,7 +3072,7 @@ export default function AdminStudio() {
                           <span className="font-semibold text-cyan-200">
                             {isAr ? activeSevenBubble.labelAr : activeSevenBubble.labelEn}
                           </span>
-                          <span className="text-[10px] text-emerald-400 font-medium">({isAr ? 'مُتزامن' : 'Synced'})</span>
+                          <span className="text-[11px] text-emerald-400 font-medium">({isAr ? 'مُتزامن' : 'Synced'})</span>
                         </div>
                       )}
                     </div>
@@ -3109,7 +3109,7 @@ export default function AdminStudio() {
                                   {bubble.icon}
                                 </span>
                                 <span
-                                  className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg"
+                                  className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg"
                                   style={{
                                     backgroundColor: `${bubble.colorHex}22`,
                                     color: bubble.colorHex,
@@ -3139,7 +3139,7 @@ export default function AdminStudio() {
                               <h4 className="text-xs font-bold text-white line-clamp-1 group-hover:text-cyan-200 transition-colors">
                                 {isAr ? bubble.labelAr : bubble.labelEn}
                               </h4>
-                              <p className="text-[10px] text-slate-300 leading-snug line-clamp-2">
+                              <p className="text-[11px] text-slate-300 leading-snug line-clamp-2">
                                 <span className="text-slate-400 font-semibold">{isAr ? 'التحدي: ' : 'Struggle: '}</span>
                                 {isAr ? bubble.struggleAr : bubble.struggleEn}
                               </p>
@@ -3187,7 +3187,7 @@ export default function AdminStudio() {
                               <div className="text-xs font-bold text-white flex items-center gap-2">
                                 <span>{isAr ? activeSevenBubble.labelAr : activeSevenBubble.labelEn}</span>
                                 <span
-                                  className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                                  className="text-[11px] font-bold px-2 py-0.5 rounded-full"
                                   style={{
                                     backgroundColor: `${activeSevenBubble.colorHex}25`,
                                     color: activeSevenBubble.colorHex,
@@ -3207,7 +3207,7 @@ export default function AdminStudio() {
                           <div className="flex flex-wrap items-center gap-2 shrink-0">
                             {/* 5-Color Palette preview */}
                             <div className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-950/80 border border-white/10">
-                              <span className="text-[10px] text-slate-400 mr-1">{isAr ? 'الباليت:' : 'Palette:'}</span>
+                              <span className="text-[11px] text-slate-400 mr-1">{isAr ? 'الباليت:' : 'Palette:'}</span>
                               {activeSevenBubble.colorPalette.map((hex, idx) => (
                                 <span
                                   key={idx}
@@ -3224,7 +3224,7 @@ export default function AdminStudio() {
                               variant="outline"
                               size="sm"
                               onClick={() => handleApplySevenBubbleArc(activeSevenBubble)}
-                              className="h-8 px-3 rounded-xl text-xs font-medium bg-slate-900/90 hover:bg-slate-800 text-cyan-200 border-cyan-400/35 hover:border-cyan-400/60 gap-1.5 shadow-sm"
+                              className="min-h-11 px-3 rounded-xl text-xs font-medium bg-slate-900/90 hover:bg-slate-800 text-cyan-200 border-cyan-400/35 hover:border-cyan-400/60 gap-1.5 shadow-sm"
                             >
                               <Sparkles className="w-3.5 h-3.5 text-cyan-300" aria-hidden="true" />
                               <span>
@@ -3394,7 +3394,7 @@ export default function AdminStudio() {
                             'Master Character Sheet Prompt copied ✓'
                           )
                         }
-                        className="bubble-btn-outline h-9 px-3.5 text-xs font-bold gap-1.5"
+                        className="bubble-btn-outline min-h-11 px-3.5 text-xs font-bold gap-1.5"
                       >
                         <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>{isAr ? 'نسخ أمر ورقة الشخصية' : 'Copy Sheet Prompt'}</span>
@@ -3537,7 +3537,7 @@ export default function AdminStudio() {
                   <Button
                     type="button"
                     onClick={handleAutoGenerate}
-                    className="bubble-btn-secondary h-10 px-4 text-xs font-bold gap-2"
+                    className="bubble-btn-secondary min-h-11 px-4 text-xs font-bold gap-2"
                   >
                     <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>
@@ -3558,7 +3558,7 @@ export default function AdminStudio() {
                       type="button"
                       disabled={isEnhancingAi}
                       onClick={() => void handleEnhanceWithAi()}
-                      className="h-10 px-4 rounded-full bg-gradient-to-r from-purple-500/25 to-pink-500/25 hover:from-purple-500/35 hover:to-pink-500/35 border border-purple-400/45 text-purple-100 text-xs font-bold gap-2"
+                      className="min-h-11 px-4 rounded-full bg-gradient-to-r from-purple-500/25 to-pink-500/25 hover:from-purple-500/35 hover:to-pink-500/35 border border-purple-400/45 text-purple-100 text-xs font-bold gap-2"
                     >
                       {isEnhancingAi ? (
                         <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
@@ -3578,7 +3578,7 @@ export default function AdminStudio() {
                   ) : (
                     <Link
                       to="/admin/integrations"
-                      className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/35 text-amber-200 text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/35 text-amber-200 text-xs font-semibold transition-colors"
                     >
                       <PlugZap className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>
@@ -3605,7 +3605,7 @@ export default function AdminStudio() {
                   type="button"
                   size="sm"
                   onClick={handleAddPage}
-                  className="h-9 px-3 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 text-white text-xs font-semibold gap-1.5"
+                  className="min-h-11 px-3 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 text-white text-xs font-semibold gap-1.5"
                 >
                   <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{isAr ? 'إضافة مشهد جديد' : 'Add Scene'}</span>
@@ -3727,7 +3727,7 @@ export default function AdminStudio() {
                         }`}
                       >
                         <span className="block text-xs font-extrabold">{opt.labelEn}</span>
-                        <span className="block text-[10px] text-cyan-200/85 mt-0.5">
+                        <span className="block text-[11px] text-cyan-200/85 mt-0.5">
                           {isAr ? opt.tagAr : opt.tagEn}
                         </span>
                       </button>
@@ -3783,7 +3783,7 @@ export default function AdminStudio() {
                   type="button"
                   onClick={() => void handleBatchGeneratePages(false)}
                   disabled={isBatchGenerating}
-                  className="bubble-btn-purple h-10 px-4 text-xs font-bold gap-2 shadow-md"
+                  className="bubble-btn-purple min-h-11 px-4 text-xs font-bold gap-2 shadow-md"
                 >
                   <Sparkles className={`w-4 h-4 ${isBatchGenerating ? 'animate-spin text-cyan-300' : ''}`} />
                   <span>
@@ -3802,7 +3802,7 @@ export default function AdminStudio() {
                   onClick={() => void handleBatchGeneratePages(true)}
                   disabled={isBatchGenerating}
                   variant="outline"
-                  className="h-10 px-3.5 rounded-2xl bg-slate-900/80 border-cyan-400/35 hover:border-cyan-400 text-xs font-semibold text-cyan-200 hover:text-white gap-1.5 transition-all cursor-pointer"
+                  className="min-h-11 px-3.5 rounded-2xl bg-slate-900/80 border-cyan-400/35 hover:border-cyan-400 text-xs font-semibold text-cyan-200 hover:text-white gap-1.5 transition-all cursor-pointer"
                   title={isAr ? 'إعادة توليد كافة مشاهد القصة وتثبيت ملامح البطل بدقة' : 'Regenerate all scenes with locked child likeness'}
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -3829,7 +3829,7 @@ export default function AdminStudio() {
                     type="button"
                     size="sm"
                     onClick={handleAddPage}
-                    className="h-9 px-3 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 text-white text-xs font-semibold gap-1.5"
+                    className="min-h-11 px-3 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 text-white text-xs font-semibold gap-1.5"
                   >
                     <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{isAr ? 'إضافة' : 'Add'}</span>
@@ -3838,7 +3838,7 @@ export default function AdminStudio() {
 
                 {/* Bulk Upload Scenes (Natural Numeric Sort + Full 300 DPI Vault) */}
                 <div className="space-y-1.5 pb-2 border-b border-white/10">
-                  <label className="bubble-btn-secondary w-full h-10 px-3 text-xs font-bold gap-2 cursor-pointer flex items-center justify-center">
+                  <label className="bubble-btn-secondary w-full min-h-11 px-3 text-xs font-bold gap-2 cursor-pointer flex items-center justify-center">
                     {isBulkUploading ? (
                       <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
                     ) : (
@@ -3862,7 +3862,7 @@ export default function AdminStudio() {
                       className="hidden"
                     />
                   </label>
-                  <p className="text-[10px] text-slate-400 leading-snug text-center font-numeric">
+                  <p className="text-[11px] text-slate-400 leading-snug text-center font-numeric">
                     {isAr
                       ? 'ترتيب تلقائي (01-cover.png, 02-scene.png…) بدون تصغير الدقة'
                       : 'Natural sort (01-cover.png, 02-scene.png…) • No downscaling'}
@@ -3891,7 +3891,7 @@ export default function AdminStudio() {
                             : 'bg-slate-950/55 border-white/10 text-slate-300 hover:border-white/25 hover:text-white'
                         }`}
                       >
-                        <img
+                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={p.imageUrl}
                           alt={isAr ? `صفحة ${p.pageNumber}` : `Page ${p.pageNumber}`}
                           className="w-11 h-11 rounded-xl object-cover shrink-0 border border-white/15"
@@ -3974,7 +3974,7 @@ export default function AdminStudio() {
                           disabled={activePageIndex <= 0}
                           onClick={() => setActivePageIndex((i) => Math.max(0, i - 1))}
                           aria-label={isAr ? 'الصفحة السابقة' : 'Previous page'}
-                          className="h-9 px-3 rounded-full bg-slate-900/75 border-white/15 text-slate-200 hover:bg-slate-800 disabled:opacity-40"
+                          className="min-h-11 px-3 rounded-full bg-slate-900/75 border-white/15 text-slate-200 hover:bg-slate-800 disabled:opacity-40"
                         >
                           <PrevSpreadIcon className="w-4 h-4" aria-hidden="true" />
                         </Button>
@@ -3985,7 +3985,7 @@ export default function AdminStudio() {
                           disabled={activePageIndex >= pages.length - 1}
                           onClick={() => setActivePageIndex((i) => Math.min(pages.length - 1, i + 1))}
                           aria-label={isAr ? 'الصفحة التالية' : 'Next page'}
-                          className="h-9 px-3 rounded-full bg-slate-900/75 border-white/15 text-slate-200 hover:bg-slate-800 disabled:opacity-40"
+                          className="min-h-11 px-3 rounded-full bg-slate-900/75 border-white/15 text-slate-200 hover:bg-slate-800 disabled:opacity-40"
                         >
                           <NextSpreadIcon className="w-4 h-4" aria-hidden="true" />
                         </Button>
@@ -3995,7 +3995,7 @@ export default function AdminStudio() {
                             size="sm"
                             variant="ghost"
                             onClick={() => handleDeletePage(activePageIndex)}
-                            className="h-9 px-3 rounded-full text-xs text-rose-300 hover:text-rose-200 hover:bg-rose-500/15 gap-1.5"
+                            className="min-h-11 px-3 rounded-full text-xs text-rose-300 hover:text-rose-200 hover:bg-rose-500/15 gap-1.5"
                           >
                             <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span>{isAr ? 'حذف الصفحة' : 'Delete Page'}</span>
@@ -4026,7 +4026,7 @@ export default function AdminStudio() {
                             size="sm"
                             onClick={() => void handleGeneratePageImage(activePageIndex)}
                             disabled={generatingPageIndexes[activePageIndex]}
-                            className="h-8 px-2.5 rounded-full bg-slate-950/80 hover:bg-purple-600/80 backdrop-blur-md border border-purple-400/40 text-purple-100 text-[11px] font-bold gap-1 shadow-md transition-all"
+                            className="min-h-11 px-2.5 rounded-full bg-slate-950/80 hover:bg-purple-600/80 backdrop-blur-md border border-purple-400/40 text-purple-100 text-[11px] font-bold gap-1 shadow-md transition-all"
                             title={isAr ? 'توليد هذه الصفحة بالـ AI' : 'Generate with AI'}
                           >
                             <Sparkles className={`w-3.5 h-3.5 ${generatingPageIndexes[activePageIndex] ? 'animate-spin text-cyan-300' : ''}`} />
@@ -4034,7 +4034,7 @@ export default function AdminStudio() {
                           </Button>
                         </div>
 
-                        <img
+                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={activePreviewImageUrl}
                           alt={
                             isAr
@@ -4048,7 +4048,7 @@ export default function AdminStudio() {
                             8.5&quot; × 8.5&quot; • 1:1
                           </span>
                           {activePage.imageVaultId && (
-                            <span className="px-2.5 py-1 rounded-full bg-emerald-950/80 backdrop-blur-md border border-emerald-400/35 text-[10px] font-bold text-emerald-200">
+                            <span className="px-2.5 py-1 rounded-full bg-emerald-950/80 backdrop-blur-md border border-emerald-400/35 text-[11px] font-bold text-emerald-200">
                               {isAr ? 'محفوظة بدقتها الكاملة' : 'Full-Res Vault'}
                             </span>
                           )}
@@ -4137,7 +4137,7 @@ export default function AdminStudio() {
                             size="sm"
                             onClick={() => void handleGeneratePageImage(activePageIndex)}
                             disabled={generatingPageIndexes[activePageIndex]}
-                            className="bubble-btn-purple h-8 px-3.5 text-xs font-bold gap-1.5 shadow-md"
+                            className="bubble-btn-purple min-h-11 px-3.5 text-xs font-bold gap-1.5 shadow-md"
                           >
                             <Sparkles
                               className={`w-3.5 h-3.5 ${
@@ -4172,7 +4172,7 @@ export default function AdminStudio() {
                                 ),
                               })
                             }
-                            className="h-8 px-3 rounded-full bg-slate-900/75 border-white/15 text-slate-200 hover:bg-slate-800 text-xs font-semibold gap-1.5"
+                            className="min-h-11 px-3 rounded-full bg-slate-900/75 border-white/15 text-slate-200 hover:bg-slate-800 text-xs font-semibold gap-1.5"
                           >
                             <RefreshCw className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span>{isAr ? 'تحديث القالب' : 'Reformat'}</span>
@@ -4187,7 +4187,7 @@ export default function AdminStudio() {
                                 `Copied Page ${activePage.pageNumber} Stage 2 prompt ✓`
                               )
                             }
-                            className="bubble-btn-outline h-8 px-3.5 text-xs font-bold gap-1.5"
+                            className="bubble-btn-outline min-h-11 px-3.5 text-xs font-bold gap-1.5"
                           >
                             <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span>{isAr ? 'نسخ الأمر' : 'Copy Prompt'}</span>
@@ -4307,7 +4307,7 @@ export default function AdminStudio() {
                                 : 'border-white/15 opacity-75 hover:opacity-100'
                             }`}
                           >
-                            <img src={imgPath} alt="" className="w-full h-full object-cover" />
+                            <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }} src={imgPath} alt="" className="w-full h-full object-cover" />
                           </button>
                         ))}
                       </div>
@@ -4426,7 +4426,7 @@ export default function AdminStudio() {
                           aria-hidden="true"
                         />
                       ) : (
-                        <Circle className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+                        <Circle className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
                       )}
                       <div className="min-w-0 flex-1">
                         <span className="block text-xs font-bold leading-snug">
@@ -4636,7 +4636,7 @@ export default function AdminStudio() {
                           onClick={() => handleResumeDraftFromList(draft)}
                           className="flex items-center gap-2 text-start cursor-pointer focus-visible:outline-none"
                         >
-                          <span className="px-2 py-0.5 rounded-full bg-white/10 text-cyan-200 font-semibold font-numeric text-[10px]">
+                          <span className="px-2 py-0.5 rounded-full bg-white/10 text-cyan-200 font-semibold font-numeric text-[11px]">
                             {badgeLabel}
                           </span>
                           <span className="font-semibold text-white max-w-[140px] truncate">

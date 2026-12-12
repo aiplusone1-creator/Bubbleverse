@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ShoppingBag,
   Search,
@@ -210,6 +210,15 @@ const ALL_STATUSES: OrderStatus[] = [
   'cancelled',
 ];
 
+/** Single forward step offered in the order detail (full picker stays below). */
+const NEXT_STATUS: Partial<Record<OrderStatus, { status: OrderStatus; labelAr: string; labelEn: string }>> = {
+  pending_deposit: { status: 'deposit_confirmed', labelAr: 'أكّد العربون', labelEn: 'Confirm deposit' },
+  deposit_confirmed: { status: 'in_preparation', labelAr: 'ابدأ التجهيز', labelEn: 'Start preparation' },
+  in_preparation: { status: 'draft_ready', labelAr: 'المسودة جاهزة', labelEn: 'Mark draft ready' },
+  draft_ready: { status: 'sent_to_print', labelAr: 'ابعت للطباعة والشحن', labelEn: 'Send to print & ship' },
+  sent_to_print: { status: 'delivered', labelAr: 'أكّد التوصيل', labelEn: 'Confirm delivery' },
+};
+
 function isGwpItem(item: OrderItemRecord): boolean {
   return item.itemType === 'gwp_gift' || Boolean(item.isFreeGift);
 }
@@ -357,6 +366,7 @@ export default function AdminOrders() {
   const { language, isRTL } = useLanguage();
   const isAr = language === 'ar';
 
+  const [searchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState<ActiveTab>('orders');
   const [orders, setOrders] = useState<OrderRecord[]>(() => getOrders());
   const [search, setSearch] = useState('');
@@ -385,6 +395,21 @@ export default function AdminOrders() {
       setSelectedOrder(updated);
     }
   };
+
+  // Deep links from الرئيسية: ?order=<id> opens the detail, ?status= filters.
+  useEffect(() => {
+    const statusParam = searchParams.get('status');
+    if (statusParam && (ALL_STATUSES as string[]).includes(statusParam)) {
+      setStatusFilter(statusParam as OrderStatus);
+    }
+    const orderParam = searchParams.get('order');
+    if (orderParam) {
+      const match = getOrders().find((o) => o.id === orderParam || o.reference === orderParam);
+      if (match) setSelectedOrder(match);
+    }
+    // Run once on mount for the incoming link only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const handleFocus = () => {
@@ -1466,7 +1491,7 @@ export default function AdminOrders() {
               type="button"
               onClick={refreshOrders}
               variant="outline"
-              className="h-10 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white text-xs font-semibold gap-2"
+              className="min-h-11 px-4 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white text-xs font-semibold gap-2"
             >
               <RefreshCw className="w-4 h-4" />
               <span>{isAr ? 'تحديث' : 'Refresh'}</span>
@@ -1476,7 +1501,7 @@ export default function AdminOrders() {
               type="button"
               onClick={handleExportCsv}
               variant="outline"
-              className="h-10 px-4 rounded-full border-cyan-400/35 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 hover:text-white text-xs font-semibold gap-2"
+              className="min-h-11 px-4 rounded-full border-cyan-400/35 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 hover:text-white text-xs font-semibold gap-2"
             >
               <FileSpreadsheet className="w-4 h-4" />
               <span>{isAr ? 'تصدير CSV' : 'Export CSV'}</span>
@@ -1485,7 +1510,7 @@ export default function AdminOrders() {
             <Button
               type="button"
               onClick={handleOpenManualModal}
-              className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2"
+              className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2"
             >
               <Plus className="w-4 h-4" />
               <span>{isAr ? 'إضافة طلب يدوي' : 'Add Manual Order'}</span>
@@ -1651,7 +1676,7 @@ export default function AdminOrders() {
                 <button
                   type="button"
                   onClick={() => setStatusFilter('all')}
-                  className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
+                  className={`px-3.5 py-2 min-h-11 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
                     statusFilter === 'all'
                       ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 border-cyan-300 shadow-[0_0_18px_rgba(0,217,255,0.28)]'
                       : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-cyan-400/40 hover:text-white'
@@ -1665,7 +1690,7 @@ export default function AdminOrders() {
                     key={st}
                     type="button"
                     onClick={() => setStatusFilter(st)}
-                    className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
+                    className={`px-3.5 py-2 min-h-11 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
                       statusFilter === st
                         ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-pink-400/50 shadow-[0_0_18px_rgba(168,85,247,0.35)]'
                         : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-purple-400/40 hover:text-white'
@@ -1721,7 +1746,7 @@ export default function AdminOrders() {
                   <Button
                     type="button"
                     onClick={handleOpenManualModal}
-                    className="bubble-btn bubble-btn-primary h-10 px-5 text-xs font-bold gap-2"
+                    className="bubble-btn bubble-btn-primary min-h-11 px-5 text-xs font-bold gap-2"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{isAr ? 'إضافة طلب يدوي' : 'Add Manual Order'}</span>
@@ -1873,14 +1898,14 @@ export default function AdminOrders() {
                             value: st,
                             label: isAr ? STATUS_META[st].labelAr : STATUS_META[st].labelEn,
                           }))}
-                          triggerClassName="h-10 text-xs w-[145px]"
+                          triggerClassName="min-h-11 text-xs w-[160px] max-w-full"
                         />
 
                         <Button
                           type="button"
                           size="sm"
                           onClick={() => setSelectedOrder(order)}
-                          className="h-10 px-3.5 rounded-full bg-white/10 hover:bg-cyan-500/20 border border-white/15 text-white text-xs font-semibold gap-1.5"
+                          className="min-h-11 px-3.5 rounded-full bg-white/10 hover:bg-cyan-500/20 border border-white/15 text-white text-xs font-semibold gap-1.5"
                         >
                           {merchOnly ? (
                             <>
@@ -1900,7 +1925,7 @@ export default function AdminOrders() {
                             type="button"
                             size="sm"
                             onClick={() => handlePrintInvoice(order)}
-                            className="h-10 px-3.5 rounded-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/35 text-purple-100 text-xs font-bold gap-1.5"
+                            className="min-h-11 px-3.5 rounded-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/35 text-purple-100 text-xs font-bold gap-1.5"
                           >
                             <Printer className="w-4 h-4" />
                             <span>
@@ -1917,11 +1942,11 @@ export default function AdminOrders() {
                           <Button
                             type="button"
                             size="sm"
-                            onClick={() => navigate(`/admin/studio?orderId=${order.id}`)}
-                            className="bubble-btn bubble-btn-secondary h-10 px-3.5 text-xs font-bold gap-1.5"
+                            onClick={() => navigate(`/admin/studio?order=${encodeURIComponent(order.id)}`)}
+                            className="bubble-btn bubble-btn-secondary min-h-11 px-3.5 text-xs font-bold gap-1.5"
                           >
                             <Wand2 className="w-4 h-4" />
-                            <span>{isAr ? 'الاستوديو' : 'Studio'}</span>
+                            <span>{isAr ? 'اعمل القصة' : 'Make the story'}</span>
                           </Button>
                         )}
 
@@ -1929,7 +1954,7 @@ export default function AdminOrders() {
                           href={buildCustomerWhatsAppUrl(order)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="bubble-btn bubble-btn-emerald h-10 px-3.5 text-xs font-bold gap-1.5"
+                          className="bubble-btn bubble-btn-emerald min-h-11 px-3.5 text-xs font-bold gap-1.5"
                         >
                           <MessageCircle className="w-4 h-4" />
                           <span>{isAr ? 'واتساب' : 'WhatsApp'}</span>
@@ -2056,7 +2081,7 @@ export default function AdminOrders() {
                               {customer.customerName}
                             </h3>
                             {customer.totalOrders > 1 && (
-                              <Badge className="bg-pink-500/20 text-pink-200 border border-pink-400/35 text-[10px] rounded-full px-2 py-0.5">
+                              <Badge className="bg-pink-500/20 text-pink-200 border border-pink-400/35 text-[11px] rounded-full px-2 py-0.5">
                                 {isAr ? 'عميل متكرر' : 'Repeat'}
                               </Badge>
                             )}
@@ -2131,7 +2156,7 @@ export default function AdminOrders() {
                           </span>
                         ))
                       ) : (
-                        <span className="text-xs text-slate-500">—</span>
+                        <span className="text-xs text-slate-400">—</span>
                       )}
                     </div>
 
@@ -2141,7 +2166,7 @@ export default function AdminOrders() {
                         href={buildDirectCustomerWhatsAppUrl(customer)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bubble-btn bubble-btn-emerald h-10 px-4 text-xs font-bold gap-2 flex-1"
+                        className="bubble-btn bubble-btn-emerald min-h-11 px-4 text-xs font-bold gap-2 flex-1"
                       >
                         <MessageCircle className="w-4 h-4" />
                         <span>{isAr ? 'تواصل عبر واتساب' : 'WhatsApp Contact'}</span>
@@ -2150,7 +2175,7 @@ export default function AdminOrders() {
                         type="button"
                         variant="outline"
                         onClick={() => handleFilterOrdersByCustomer(customer)}
-                        className="h-10 px-4 rounded-full border-cyan-400/35 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 hover:text-white text-xs font-semibold gap-2 flex-1"
+                        className="min-h-11 px-4 rounded-full border-cyan-400/35 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 hover:text-white text-xs font-semibold gap-2 flex-1"
                       >
                         <Filter className="w-4 h-4" />
                         <span>{isAr ? 'عرض طلبات العميل' : 'View Their Orders'}</span>
@@ -2519,13 +2544,13 @@ export default function AdminOrders() {
                   type="button"
                   variant="outline"
                   onClick={() => setManualOpen(false)}
-                  className="h-10 px-5 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 text-xs"
+                  className="min-h-11 px-5 rounded-full border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 text-xs"
                 >
                   {isAr ? 'إلغاء' : 'Cancel'}
                 </Button>
                 <Button
                   type="submit"
-                  className="bubble-btn bubble-btn-primary h-10 px-6 text-xs font-bold gap-2"
+                  className="bubble-btn bubble-btn-primary min-h-11 px-6 text-xs font-bold gap-2"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{isAr ? 'إنشاء الطلب وتوليد كود التتبع' : 'Create Order & Tracking Code'}</span>
@@ -2546,7 +2571,7 @@ export default function AdminOrders() {
         >
           <DialogContent
             dir={isRTL ? 'rtl' : 'ltr'}
-            className="max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-cyan-400/25 text-white shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
+            className="w-[calc(100vw-2rem)] max-w-3xl max-h-[90dvh] overflow-y-auto overflow-x-hidden rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-cyan-400/25 text-white shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
           >
             {selectedOrder && (() => {
               const selectedIsMerchOnly = isMerchOnlyOrder(selectedOrder);
@@ -2564,7 +2589,7 @@ export default function AdminOrders() {
 
               return (
               <>
-                <DialogHeader className="text-start pr-10">
+                <DialogHeader className="text-start pe-10">
                   <DialogTitle className="text-xl font-extrabold flex flex-wrap items-center gap-2.5">
                     <span className="font-mono font-numeric text-cyan-300" dir="ltr">
                       {selectedOrder.reference}
@@ -2572,7 +2597,7 @@ export default function AdminOrders() {
                     <button
                       type="button"
                       onClick={() => handleCopyRef(selectedOrder.reference)}
-                      className="text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+                      className="text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer inline-flex items-center justify-center min-w-11 min-h-11 -my-2 rounded-full"
                       aria-label={isAr ? 'نسخ رقم الطلب' : 'Copy reference'}
                     >
                       <Copy className="w-4 h-4" />
@@ -2603,6 +2628,41 @@ export default function AdminOrders() {
                 </DialogHeader>
 
                 <div className="space-y-5 pt-2">
+                  {/* الخطوة الجاية: one forward status step + make the story */}
+                  {(NEXT_STATUS[selectedOrder.status] || !selectedIsMerchOnly) && (
+                    <div className="flex flex-col sm:flex-row gap-2.5">
+                      {NEXT_STATUS[selectedOrder.status] && (
+                        <Button
+                          type="button"
+                          onClick={() =>
+                            handleStatusChange(
+                              selectedOrder.id,
+                              NEXT_STATUS[selectedOrder.status]!.status,
+                            )
+                          }
+                          className="flex-1 min-h-11 px-5 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-extrabold"
+                        >
+                          {isAr
+                            ? `الخطوة الجاية: ${NEXT_STATUS[selectedOrder.status]!.labelAr}`
+                            : `Next step: ${NEXT_STATUS[selectedOrder.status]!.labelEn}`}
+                        </Button>
+                      )}
+                      {!selectedIsMerchOnly && (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() =>
+                            navigate(`/admin/studio?order=${encodeURIComponent(selectedOrder.id)}`)
+                          }
+                          className="flex-1 min-h-11 px-5 rounded-full border-purple-400/40 bg-purple-500/15 hover:bg-purple-500/25 text-purple-100 text-sm font-extrabold gap-1.5"
+                        >
+                          <Wand2 className="w-4 h-4" aria-hidden="true" />
+                          {isAr ? 'اعمل القصة' : 'Make the story'}
+                        </Button>
+                      )}
+                    </div>
+                  )}
+
                   {/* Gift Order & Hide-Price Fulfillment Alert Banner */}
                   {(selectedOrder.isGiftOrder ||
                     selectedOrder.giftHidePrice ||
@@ -2796,7 +2856,7 @@ export default function AdminOrders() {
                           value: st,
                           label: isAr ? STATUS_META[st].labelAr : STATUS_META[st].labelEn,
                         }))}
-                        triggerClassName="h-10 text-xs w-[160px]"
+                        triggerClassName="min-h-11 text-xs w-[160px]"
                       />
                       <a
                         href={`/track?ref=${encodeURIComponent(selectedOrder.reference)}`}
@@ -2848,7 +2908,7 @@ export default function AdminOrders() {
                             className="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-400/40 shadow-[0_0_24px_rgba(16,185,129,0.12)] flex flex-col sm:flex-row gap-4"
                           >
                             <div className="w-24 shrink-0">
-                              <img
+                              <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                                 src={item.coverImage || '/placeholder.svg'}
                                 alt={itemTitle}
                                 loading="lazy"
@@ -2914,7 +2974,7 @@ export default function AdminOrders() {
                             className="glass-card-inner p-4 flex flex-col sm:flex-row gap-4 border border-fuchsia-400/25"
                           >
                             <div className="w-24 shrink-0">
-                              <img
+                              <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                                 src={item.coverImage || '/placeholder.svg'}
                                 alt={itemTitle}
                                 loading="lazy"
@@ -3013,7 +3073,7 @@ export default function AdminOrders() {
                           <div className="w-28 shrink-0 space-y-2">
                             {vaultPhoto ? (
                               <>
-                                <img
+                                <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                                   src={vaultPhoto}
                                   alt={item.childName}
                                   className="w-28 h-28 rounded-2xl object-cover border-2 border-cyan-400/50"
@@ -3047,10 +3107,10 @@ export default function AdminOrders() {
                                 <div className="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
                                   <ImageIcon className="w-4 h-4" />
                                 </div>
-                                <span className="text-[10px] text-slate-400 leading-tight">
+                                <span className="text-[11px] text-slate-400 leading-tight">
                                   {isAr ? 'لا توجد صورة' : 'No photo yet'}
                                 </span>
-                                <label className="w-full h-7 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-100 flex items-center justify-center gap-1 cursor-pointer transition-colors text-[10px] font-bold">
+                                <label className="w-full h-7 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-100 flex items-center justify-center gap-1 cursor-pointer transition-colors text-[11px] font-bold">
                                   <Upload className="w-3 h-3" />
                                   <span>{isAr ? 'رفع (واتساب)' : 'Upload'}</span>
                                   <input
@@ -3082,7 +3142,7 @@ export default function AdminOrders() {
                                 }
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 hover:text-amber-100 text-xs font-semibold transition-colors shrink-0"
+                                className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 hover:text-amber-100 text-xs font-semibold transition-colors shrink-0"
                               >
                                 <Camera className="w-4 h-4 shrink-0" aria-hidden="true" />
                                 <span>
@@ -3133,7 +3193,7 @@ export default function AdminOrders() {
                           href={buildCustomerWhatsAppUrl(selectedOrder)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="bubble-btn bubble-btn-emerald h-10 px-4 text-xs font-bold gap-1.5"
+                          className="bubble-btn bubble-btn-emerald min-h-11 px-4 text-xs font-bold gap-1.5"
                         >
                           <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{isAr ? 'إرسال تحديث واتساب' : 'Send WhatsApp Update'}</span>
@@ -3148,7 +3208,7 @@ export default function AdminOrders() {
                             }
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 hover:text-white text-xs font-bold transition-colors"
+                            className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 hover:text-white text-xs font-bold transition-colors"
                           >
                             <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span>
@@ -3168,7 +3228,7 @@ export default function AdminOrders() {
                               <Button
                                 type="button"
                                 onClick={() => handleStatusChange(selectedOrder.id, 'sent_to_print')}
-                                className="bubble-btn bubble-btn-secondary h-10 px-4 text-xs font-bold gap-1.5"
+                                className="bubble-btn bubble-btn-secondary min-h-11 px-4 text-xs font-bold gap-1.5"
                               >
                                 <Package className="w-4 h-4 shrink-0" aria-hidden="true" />
                                 <span>{isAr ? 'تم التغليف وجاهز للشحن' : 'Mark Packed & Shipped'}</span>
@@ -3179,7 +3239,7 @@ export default function AdminOrders() {
                               <Button
                                 type="button"
                                 onClick={() => handleStatusChange(selectedOrder.id, 'delivered')}
-                                className="bubble-btn bubble-btn-primary h-10 px-4 text-xs font-bold gap-1.5"
+                                className="bubble-btn bubble-btn-primary min-h-11 px-4 text-xs font-bold gap-1.5"
                               >
                                 <Truck className="w-4 h-4 shrink-0" aria-hidden="true" />
                                 <span>{isAr ? 'تأكيد التوصيل' : 'Mark Delivered'}</span>
@@ -3195,7 +3255,7 @@ export default function AdminOrders() {
                               setSelectedOrder(null);
                               navigate(`/admin/studio?orderId=${targetId}`);
                             }}
-                            className="bubble-btn bubble-btn-primary h-10 px-4 text-xs font-bold gap-1.5"
+                            className="bubble-btn bubble-btn-primary min-h-11 px-4 text-xs font-bold gap-1.5"
                           >
                             <Wand2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span>{isAr ? 'فتح في استوديو القصص' : 'Open in Story Studio'}</span>
@@ -3208,7 +3268,7 @@ export default function AdminOrders() {
                               setSelectedOrder(null);
                               navigate(`/admin/pdf-builder?orderId=${targetId}`);
                             }}
-                            className="bubble-btn bubble-btn-secondary h-10 px-4 text-xs font-bold gap-1.5"
+                            className="bubble-btn bubble-btn-secondary min-h-11 px-4 text-xs font-bold gap-1.5"
                           >
                             <BookCopy className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span className="font-numeric">
@@ -3227,7 +3287,7 @@ export default function AdminOrders() {
                         type="button"
                         variant="ghost"
                         onClick={() => setOrderToDelete(selectedOrder)}
-                        className="h-10 px-4 rounded-full text-red-300 hover:text-red-200 hover:bg-red-500/15 border border-red-500/25 text-xs font-semibold gap-1.5"
+                        className="min-h-11 px-4 rounded-full text-red-300 hover:text-red-200 hover:bg-red-500/15 border border-red-500/25 text-xs font-semibold gap-1.5"
                       >
                         <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>{isAr ? 'حذف الطلب' : 'Delete Order'}</span>
@@ -3237,7 +3297,7 @@ export default function AdminOrders() {
                         type="button"
                         variant="outline"
                         onClick={() => handlePrintInvoice(selectedOrder)}
-                        className={`h-10 px-4 rounded-full text-xs font-semibold gap-1.5 ${
+                        className={`min-h-11 px-4 rounded-full text-xs font-semibold gap-1.5 ${
                           selectedOrder.giftHidePrice
                             ? 'border-pink-400/50 bg-pink-500/15 text-pink-100 hover:bg-pink-500/25 hover:text-white'
                             : 'border-cyan-400/40 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 hover:text-white'
@@ -3278,7 +3338,7 @@ export default function AdminOrders() {
         >
           <DialogContent
             dir={isRTL ? 'rtl' : 'ltr'}
-            className="max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-red-500/30 text-white"
+            className="w-[calc(100vw-2rem)] max-w-md rounded-3xl bg-[#0b1024]/95 backdrop-blur-2xl border border-red-500/30 text-white"
           >
             {orderToDelete && (
               <div className="space-y-4">
