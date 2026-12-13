@@ -116,10 +116,10 @@ const Header: React.FC<HeaderProps> = () => {
     >
       <div
         className={`bv-container-wide flex items-center justify-between gap-2 xl:gap-4 rounded-full border ${
-          shouldReduceMotion ? '' : 'transition-[background-color,border-color,box-shadow,padding,backdrop-filter] duration-300 ease-out'
+          shouldReduceMotion ? '' : 'transition-[background-color,border-color,box-shadow,padding] duration-300 ease-out'
         } ${
           isScrolled
-            ? 'pointer-events-auto bg-background/65 backdrop-blur-2xl border-white/15 shadow-[0_12px_36px_rgba(4,9,24,0.52),inset_0_1px_0_rgba(255,255,255,0.14)] px-3.5 sm:px-5 py-2'
+            ? 'pointer-events-auto bg-background/85 backdrop-blur-md border-white/15 shadow-[0_12px_36px_rgba(4,9,24,0.52),inset_0_1px_0_rgba(255,255,255,0.14)] px-3.5 sm:px-5 py-2'
             : 'bg-transparent border-transparent shadow-none px-0 py-0'
         }`}
       >

@@ -139,15 +139,15 @@ export default function Stories() {
 
       <Header />
 
-      <main className="relative z-10 pt-24 sm:pt-28 pb-20">
+      <main className="relative z-10 pt-20 sm:pt-24 pb-20">
 
         {/* Warm Conversational Hero Intro */}
-        <section className="px-4 bv-container pt-4 pb-10 sm:pb-12 text-center">
+        <section className="px-4 bv-container pt-2 pb-4 sm:pb-5 text-center">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
-            className="space-y-5"
+            className="space-y-3"
           >
             <div className="inline-flex items-center gap-2 px-3.5 xl:px-4 py-1 xl:py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs xl:text-sm font-semibold">
               <Sparkles className="w-4 h-4 text-primary shrink-0" />
@@ -158,7 +158,7 @@ export default function Stories() {
               </span>
             </div>
 
-            <h1 className="text-[clamp(2rem,4.5vw,3.75rem)] font-extrabold font-editorial leading-[1.15] text-balance">
+            <h1 className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-extrabold font-editorial leading-[1.15] text-balance">
               {language === 'ar' ? (
                 <>
                   اختاروا المغامرة، وخلّوا <span className="text-magical">طفلكم هو البطل!</span>
@@ -197,10 +197,9 @@ export default function Stories() {
           </motion.div>
         </section>
 
-        <NourStoryFeature />
 
         {/* Clean, Breathable Filter Bar */}
-        <section className="px-4 bv-container mb-10">
+        <section className="px-4 bv-container mb-6">
           <div className="glass-card rounded-3xl p-4 sm:p-6 border border-white/10 shadow-xl space-y-4">
             <div className="flex flex-col gap-4">
               {/* Search Input */}
@@ -286,7 +285,7 @@ export default function Stories() {
         {/* Sibling Multi-Book Savings Banner */}
         <section
           aria-label={language === 'ar' ? 'عرض باقات الإخوة والكتب المتعددة' : 'Sibling multi-book savings'}
-          className="px-4 bv-container mb-8"
+          className="px-4 bv-container mb-6"
         >
           <div className="glass-card rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 border border-cyan-400/25 bg-gradient-to-r from-cyan-500/10 via-purple-500/10 to-pink-500/10 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-3 text-center sm:text-start">
@@ -443,6 +442,7 @@ export default function Stories() {
             </div>
           )}
         </section>
+        <NourStoryFeature />
 
         {/* Warm Custom Concept WhatsApp Banner */}
         <section className="px-4 bv-container mt-16">

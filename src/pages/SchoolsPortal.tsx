@@ -526,14 +526,14 @@ export default function SchoolsPortal() {
       <ImmersiveBackground />
       <Header />
 
-      <main className="relative z-10 pt-24 sm:pt-28 pb-20 px-4 sm:px-6">
-        <div className="bv-container space-y-12 sm:space-y-16">
+      <main className="relative z-10 pt-20 sm:pt-24 pb-20 px-4 sm:px-6">
+        <div className="bv-container space-y-8 sm:space-y-12">
           {/* Hero Header — Zero Login Wall */}
           <motion.section
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.23, 1, 0.32, 1] }}
-            className="text-center space-y-5 max-w-4xl mx-auto"
+            className="text-center space-y-3 max-w-4xl mx-auto"
           >
             <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/12 border border-cyan-400/30 text-cyan-200 text-xs sm:text-sm font-semibold">
               <Building2 className="w-4 h-4 text-cyan-300 shrink-0" />
@@ -545,7 +545,7 @@ export default function SchoolsPortal() {
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-editorial text-balance leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-editorial text-balance leading-tight">
               {isAr ? (
                 <>
                   قصص مصورة مخصصة{' '}

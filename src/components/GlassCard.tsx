@@ -14,7 +14,7 @@ const GlassCard = ({ children, className = '', delay = 0 }: GlassCardProps) => {
 
   return (
     <motion.div
-      className={`p-6 rounded-2xl border backdrop-blur-xl ${className}`}
+      className={`p-6 rounded-2xl border ${className}`}
       style={{
         background: isDark 
           ? 'hsla(240, 20%, 15%, 0.6)' 
