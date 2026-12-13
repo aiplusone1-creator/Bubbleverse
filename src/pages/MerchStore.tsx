@@ -211,9 +211,9 @@ export function MerchStore() {
       <ImmersiveBackground />
       <Header />
 
-      <main className="relative z-10 pt-24 sm:pt-28 pb-20">
+      <main className="relative z-10 pt-20 sm:pt-24 pb-20">
         {/* Brand Split Hero Section */}
-        <section className="px-4 bv-container pt-4 pb-12 sm:pb-16">
+        <section className="px-4 bv-container pt-2 pb-6 sm:pb-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 lg:gap-10 xl:gap-14 items-center">
             {/* Hero Copy & Free Bub GWP Banner */}
             <motion.div
@@ -229,7 +229,7 @@ export function MerchStore() {
                 </span>
               </div>
 
-              <h1 className="text-[clamp(2.25rem,4.6vw,3.75rem)] font-extrabold font-editorial leading-[1.15] text-white text-balance max-w-[18ch] mx-auto md:mx-0 md:max-w-none">
+              <h1 className="text-[clamp(1.9rem,3.8vw,2.9rem)] font-extrabold font-editorial leading-[1.15] text-white text-balance max-w-[18ch] mx-auto md:mx-0 md:max-w-none">
                 {isAr ? (
                   <>
                     خلّي حكاية طفلك تنزل من الكتاب...{' '}

@@ -225,9 +225,9 @@ export default function TrackOrder() {
 
       <Header />
 
-      <main className="relative z-10 pt-24 sm:pt-28 pb-20 px-4 sm:px-6">
+      <main className="relative z-10 pt-20 sm:pt-24 pb-20 px-4 sm:px-6">
 
-        <div className="bv-container-narrow space-y-8">
+        <div className="bv-container-narrow space-y-5">
           {/* Calm Reassuring Page Header */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
@@ -241,7 +241,7 @@ export default function TrackOrder() {
                 {language === 'ar' ? 'متابعة حالة الطلبات مباشرة' : 'Live Order Status Tracking'}
               </span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-editorial text-balance">
+            <h1 className="text-3xl sm:text-4xl font-extrabold font-editorial text-balance">
               {language === 'ar' ? 'تابع رحلة قصتكم خطوة بخطوة' : 'Track Your Story’s Journey'}
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">

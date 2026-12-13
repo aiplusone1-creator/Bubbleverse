@@ -957,14 +957,14 @@ export default function GiftClub() {
       <ImmersiveBackground />
       <Header />
 
-      <main className="relative z-10 pt-24 sm:pt-28 pb-20 px-4 sm:px-6">
-        <div className="bv-container space-y-14 sm:space-y-20">
+      <main className="relative z-10 pt-20 sm:pt-24 pb-20 px-4 sm:px-6">
+        <div className="bv-container space-y-8 sm:space-y-12">
           {/* Page Hero Header */}
           <motion.section
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: EASE_OUT }}
-            className="text-center max-w-4xl mx-auto space-y-4"
+            className="text-center max-w-4xl mx-auto space-y-3"
           >
             <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/12 border border-amber-300/35 text-amber-200 text-xs sm:text-sm font-semibold">
               <Award className="w-5 h-5 text-amber-300 shrink-0" aria-hidden="true" />
@@ -973,7 +973,7 @@ export default function GiftClub() {
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-editorial leading-tight text-white text-balance">
+            <h1 className="text-3xl sm:text-4xl font-extrabold font-editorial leading-tight text-white text-balance">
               {isAr ? (
                 <>
                   صمّم شهادة بطل مجانية...{' '}
