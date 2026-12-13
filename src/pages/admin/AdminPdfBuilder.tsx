@@ -1461,7 +1461,7 @@ export default function AdminPdfBuilder() {
                             className="w-4 h-4 text-slate-400 shrink-0 cursor-grab"
                             aria-hidden="true"
                           />
-                          <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                          <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                             src={pg.imageUrl}
                             alt={`Scene ${idx + 1}`}
                             onLoad={(e) => {

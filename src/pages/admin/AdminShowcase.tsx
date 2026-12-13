@@ -567,13 +567,13 @@ export default function AdminShowcase() {
                           boxShadow: `0 12px 30px ${slide.accentColor || '#00D9FF'}22`,
                         }}
                       >
-                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                        <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={slide.coverImage}
                           alt={isAr ? slide.titleAr : slide.titleEn}
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/20" />
-                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                        <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={slide.miniPreviewImage}
                           alt=""
                           className="absolute top-2.5 end-2.5 w-11 h-11 rounded-xl object-cover border-2 border-white/60 shadow-lg"
@@ -956,7 +956,7 @@ export default function AdminShowcase() {
                           {isAr ? 'قبل: الصورة الحقيقية' : 'Before: Real Photo'}
                         </Label>
                         <div className="flex items-center gap-2">
-                          <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                          <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                             src={card.primaryImage}
                             alt=""
                             className="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
@@ -995,7 +995,7 @@ export default function AdminShowcase() {
                           {isAr ? 'بعد: رسم بطل الحكاية' : 'After: Illustrated Hero'}
                         </Label>
                         <div className="flex items-center gap-2">
-                          <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                          <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                             src={card.secondaryImage}
                             alt=""
                             className="w-12 h-12 rounded-xl object-cover border border-cyan-400/40 shrink-0"
@@ -1058,7 +1058,7 @@ export default function AdminShowcase() {
                           className="glass-card-inner rounded-2xl p-3 space-y-2.5"
                         >
                           <div className="flex items-center gap-2.5">
-                            <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                            <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                               src={v.image}
                               alt=""
                               className="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
@@ -1233,7 +1233,7 @@ export default function AdminShowcase() {
                     {/* Review Header: Avatar + Parent Name + Rating + Delete */}
                     <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
                       <div className="flex items-center gap-3 min-w-0">
-                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                        <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={rev.avatarUrl || '/placeholder.svg'}
                           alt={rev.parentName}
                           className="w-12 h-12 rounded-2xl object-cover border border-white/20 shrink-0"

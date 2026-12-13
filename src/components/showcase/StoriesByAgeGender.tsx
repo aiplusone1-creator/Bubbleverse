@@ -254,7 +254,7 @@ export default function StoriesByAgeGender() {
                         {isAr ? story.titleAr : story.titleEn}
                       </h3>
 
-                      <p className="text-xs lg:text-sm text-slate-300 leading-relaxed line-clamp-2">
+                      <p className="text-sm lg:text-sm text-slate-300 leading-relaxed line-clamp-2">
                         {isAr ? story.subtitleAr : story.subtitleEn}
                       </p>
                     </div>

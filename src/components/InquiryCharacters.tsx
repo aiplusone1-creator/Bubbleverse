@@ -167,7 +167,7 @@ export default function InquiryCharacters({
                           ? 'اضغط هنا لاختيار صورة واضحة من جهازك'
                           : 'Tap to choose a clear photo'}
                       </p>
-                      <p className="text-xs text-slate-400 mt-0.5">
+                      <p className="text-sm text-slate-400 mt-0.5">
                         {language === 'ar'
                           ? 'أي صورة واضحة من موبايلك أو جهازك (حتى 10 ميجابايت)'
                           : 'JPG, PNG, or WEBP up to 10MB'}
@@ -178,7 +178,7 @@ export default function InquiryCharacters({
                   <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-950/90 border border-cyan-400/35">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-xl overflow-hidden border border-white/15 shrink-0">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={character.imageUrl}
                           alt={
                             language === 'ar'

@@ -744,7 +744,7 @@ export default function GuestCheckoutModal() {
                             className="flex items-center justify-between gap-3 text-xs rounded-xl bg-emerald-950/45 border border-emerald-400/40 p-2.5 text-emerald-100"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={it.coverImage || '/placeholder.svg'}
                                 alt={language === 'ar' ? it.titleAr : it.titleEn}
                                 className="w-10 h-10 rounded-xl object-cover border border-emerald-300/45 shrink-0"
@@ -754,12 +754,12 @@ export default function GuestCheckoutModal() {
                                   <span className="truncate">
                                     🎁 {language === 'ar' ? it.titleAr : it.titleEn}
                                   </span>
-                                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-[10px] font-extrabold font-numeric shrink-0">
+                                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-extrabold font-numeric shrink-0">
                                     <Lock className="w-2.5 h-2.5" />
                                     <span dir="ltr">×{it.quantity}</span>
                                   </span>
                                 </p>
-                                <p className="text-[11px] text-emerald-200/90 truncate">
+                                <p className="text-sm text-emerald-200/90 truncate">
                                   {language === 'ar'
                                     ? it.variantLabelAr || 'هدية مجانية مضافة تلقائياً'
                                     : it.variantLabelEn || 'Auto-added complimentary gift'}
@@ -770,7 +770,7 @@ export default function GuestCheckoutModal() {
                               <span className="font-extrabold text-emerald-300 block">
                                 {zeroFormatted}
                               </span>
-                              <span className="text-[10px] text-slate-400 line-through block">
+                              <span className="text-xs text-slate-400 line-through block">
                                 {worthFormatted}
                               </span>
                             </div>
@@ -790,7 +790,7 @@ export default function GuestCheckoutModal() {
                           className="flex items-center justify-between gap-3 text-xs text-slate-200"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={it.coverImage}
                               alt={language === 'ar' ? it.titleAr : it.titleEn}
                               className="w-10 h-10 rounded-xl object-cover border border-white/10 shrink-0"
@@ -805,7 +805,7 @@ export default function GuestCheckoutModal() {
                                 )}
                               </p>
                               {isMerch ? (
-                                <p className="text-xs text-cyan-200/80 truncate">
+                                <p className="text-sm text-cyan-200/80 truncate">
                                   {language === 'ar' ? 'منتج براند' : 'Official Merch'}
                                   {(it.variantLabelAr || it.variantLabelEn) &&
                                     ` • ${
@@ -819,7 +819,7 @@ export default function GuestCheckoutModal() {
                                     }${it.ribbonName.trim()}`}
                                 </p>
                               ) : (
-                                <p className="text-xs text-slate-400 truncate">
+                                <p className="text-sm text-slate-400 truncate">
                                   {language === 'ar' ? 'البطل: ' : 'Hero: '}
                                   <bdi>{it.childName}</bdi>
                                   {addonsList.length > 0 && ` • +${addonsList.join(' + ')}`}
@@ -903,7 +903,7 @@ export default function GuestCheckoutModal() {
                         </span>
 
                         {requiresPhysicalShipping && pricing.freeShippingUnlocked && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-[11px] font-bold">
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-bold">
                             {language === 'ar' ? 'شحن سريع مجاني' : 'FREE Fast Shipping'}
                           </span>
                         )}
@@ -1192,7 +1192,7 @@ export default function GuestCheckoutModal() {
                       {promoFeedback && (
                         <p
                           role={promoFeedback.type === 'error' ? 'alert' : 'status'}
-                          className={`text-xs flex items-center gap-1.5 ${
+                          className={`text-sm flex items-center gap-1.5 ${
                             promoFeedback.type === 'error'
                               ? 'text-red-300'
                               : 'text-emerald-300'
@@ -1288,7 +1288,7 @@ export default function GuestCheckoutModal() {
                         </span>
                         <span className="font-numeric">
                           {formatMoney(0, country, language)}{' '}
-                          <span className="text-slate-400 line-through text-[11px]">
+                          <span className="text-slate-400 line-through text-xs">
                             {formatMoney(gwpStatus.retailValue, country, language)}
                           </span>
                         </span>
@@ -1319,7 +1319,7 @@ export default function GuestCheckoutModal() {
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-300 pt-2 border-t border-white/10 leading-relaxed">
+                    <p className="text-sm text-slate-300 pt-2 border-t border-white/10 leading-relaxed">
                       {paymentHintDisplay}
                     </p>
                   </div>
@@ -1465,7 +1465,7 @@ export default function GuestCheckoutModal() {
                             ? 'شارك صديقك كود FRIEND15 لخصم 15% على أول قصة!'
                             : 'Share code FRIEND15 with a friend for 15% OFF their first story!'}
                         </p>
-                        <p className="text-xs text-slate-300">
+                        <p className="text-sm text-slate-300">
                           {language === 'ar'
                             ? 'أرسل الكود لأي أم أو أب يحبوا يهدوا طفلهم حكاية باسمه.'
                             : 'Send this code to another parent so their little hero gets 15% off too.'}

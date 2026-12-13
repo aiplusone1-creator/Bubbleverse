@@ -117,7 +117,7 @@ const BubbleverseLogo = () => {
         {/* Tagline rule */}
         <div className="mt-1 flex items-center gap-1.5">
           <span className="h-px w-5 sm:w-6 bg-gradient-to-r from-cyan-400/80 to-fuchsia-400/80" />
-          <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-muted-foreground font-medium">
+          <span className="text-xs sm:text-xs uppercase tracking-[0.22em] text-muted-foreground font-medium">
             stories in bubbles
           </span>
         </div>

@@ -299,7 +299,7 @@ export default function Stories() {
                   : 'Order 2 books & save 15% • 3+ books & save 25% + free shipping across Egypt'}
               </p>
             </div>
-            <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-background/60 border border-white/15 text-[11px] sm:text-xs font-semibold text-cyan-300 whitespace-nowrap">
+            <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-background/60 border border-white/15 text-xs sm:text-xs font-semibold text-cyan-300 whitespace-nowrap">
               <Sparkles className="w-4 h-4 shrink-0" />
               <span>{language === 'ar' ? 'يُطبّق تلقائياً في السلة' : 'Auto-applied in cart'}</span>
             </span>
@@ -395,13 +395,13 @@ export default function Stories() {
                         {(studioBadge || story.supportsCoHero) && (
                           <div className="flex flex-wrap items-center gap-1.5">
                             {studioBadge && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-[11px] font-semibold text-cyan-300">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-xs font-semibold text-cyan-300">
                                 <Sparkles className="w-4 h-4 shrink-0" />
                                 <span>{studioBadge}</span>
                               </span>
                             )}
                             {story.supportsCoHero && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-pink-500/12 border border-pink-400/25 text-[11px] font-semibold text-pink-200">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-pink-500/12 border border-pink-400/25 text-xs font-semibold text-pink-200">
                                 <Users className="w-4 h-4 shrink-0" />
                                 <span>{language === 'ar' ? 'يدعم بطلين' : 'Co-Hero'}</span>
                               </span>

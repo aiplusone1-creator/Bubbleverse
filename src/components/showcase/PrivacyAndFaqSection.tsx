@@ -431,7 +431,7 @@ business days after draft approval and print start — confirmed on WhatsApp.
                           <Icon className="w-4 h-4" />
                         </span>
                         <span className="flex flex-col items-start gap-1 min-w-0">
-                          <span className="text-[11px] sm:text-xs font-semibold text-cyan-300/90">
+                          <span className="text-xs sm:text-xs font-semibold text-cyan-300/90">
                             {isAr ? item.badgeAr : item.badgeEn}
                           </span>
                           <span className="text-sm sm:text-base font-bold font-editorial text-white leading-snug">

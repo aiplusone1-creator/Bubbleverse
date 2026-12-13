@@ -231,44 +231,40 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
               : 'From one simple phone photo, we illustrate your little one into a luminous hardcover keepsake — and you approve every single page before we ever print.'}
           </motion.p>
 
-          {/* Primary + Secondary 3D Bubble CTAs (proportionally scaled so H1 always dominates) */}
+          {/* One primary CTA (create); catalog demoted to a quiet text link */}
           <motion.div
             {...reveal(0.28)}
-            className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 lg:gap-3.5 xl:gap-4 justify-center md:justify-start items-stretch sm:items-center pt-1 lg:pt-2"
+            className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 lg:gap-3.5 justify-center md:justify-start items-center pt-1 lg:pt-2"
           >
-            {/* Primary Glowing 3D Bubble CTA -> /stories */}
             <BubbleButton
               variant="primary"
               size="lg"
-              onClick={() => navigate('/stories')}
-              className="w-full sm:w-auto min-h-[44px] xl:min-h-[54px] px-4 lg:px-5 xl:px-7 py-2.5 xl:py-3.5 text-sm md:text-xs lg:text-sm xl:text-base gap-1.5 lg:gap-2 whitespace-nowrap shadow-[0_0_28px_rgba(0,217,255,0.4)]"
+              onClick={onStartCreating}
+              className="w-full sm:w-auto min-h-[44px] xl:min-h-[54px] px-5 lg:px-7 xl:px-8 py-2.5 xl:py-3.5 text-sm lg:text-base gap-2 whitespace-nowrap shadow-[0_0_28px_rgba(0,217,255,0.4)]"
             >
-              <BookOpen className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0" aria-hidden="true" />
-              <span>{isAr ? 'تصفح مكتبة القصص' : 'Explore Story Catalog'}</span>
+              <Wand2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{isAr ? 'صمّم قصتك من الصفر' : 'Create Custom Story'}</span>
               <ArrowRight
-                className={`w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 ${isRTL ? 'rotate-180' : ''}`}
+                className={`w-4 h-4 shrink-0 ${isRTL ? 'rotate-180' : ''}`}
                 aria-hidden="true"
               />
             </BubbleButton>
 
-            {/* Secondary 3D Bubble CTA -> Custom Story Wizard */}
-            <BubbleButton
-              variant="secondary"
-              size="lg"
-              onClick={onStartCreating}
-              className="w-full sm:w-auto min-h-[44px] xl:min-h-[54px] px-4 lg:px-5 xl:px-7 py-2.5 xl:py-3.5 text-sm md:text-xs lg:text-sm xl:text-base gap-1.5 lg:gap-2 whitespace-nowrap"
+            <button
+              type="button"
+              onClick={() => navigate('/stories')}
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm font-semibold text-cyan-200/90 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full"
             >
-              <Wand2 className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0" aria-hidden="true" />
-              <span>{isAr ? 'صمّم قصتك من الصفر' : 'Create Custom Story'}</span>
-            </BubbleButton>
+              <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{isAr ? 'أو تصفح مكتبة القصص' : 'or explore the story catalog'}</span>
+            </button>
           </motion.div>
 
-
           <motion.p {...reveal(0.32)} className="text-sm font-semibold text-cyan-200/90">
-            {isAr ? 'النسخة الرقمية 250 جنيه، والمطبوعة 490 جنيه (15 صفحة) أو 740 جنيه (25 صفحة) — وبتوافق على المسودة كاملة قبل الطباعة' : 'Digital edition 250 EGP · Printed 490 EGP (15 pages) or 740 EGP (25 pages) — approve the full draft before printing'}
+            {isAr ? 'ابتداءً من 250 جنيه — وبتوافق على المسودة كاملة قبل الطباعة' : 'From 250 EGP — approve the full draft before printing'}
           </motion.p>
 
-          {/* Trust highlights: one quiet line instead of three cards */}
+{/* Trust highlights: one quiet line instead of three cards */}
           <motion.ul
             {...reveal(0.36)}
             className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-slate-300"
@@ -421,7 +417,7 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
                         {/* Story Cover Personalized Plate */}
                         <div className="absolute inset-x-2.5 bottom-2.5 p-2.5 lg:inset-x-4 lg:bottom-4 lg:p-4 z-10 rounded-xl lg:rounded-2xl bg-slate-950/78 backdrop-blur-md border border-white/15 text-center space-y-0.5 lg:space-y-1">
                           <span
-                            className="block text-[10px] lg:text-xs font-semibold"
+                            className="block text-xs lg:text-xs font-semibold"
                             style={{ color: activeBook.accentColor || '#67E8F9' }}
                           >
                             {activeBadge}

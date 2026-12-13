@@ -13,7 +13,7 @@ export default function StoryLengthSelector({ value, onChange }: { value: string
         onChange={onChange}
         options={ids.map((id) => ({ value: id, label: `${t('inquiryOption_' + id)} — ${t('inquiryLength_' + id)}` }))}
       />
-      <p className="mt-1.5 text-xs text-muted-foreground">{t('inquiryDescription_' + value)}</p>
+      <p className="mt-1.5 text-sm text-muted-foreground">{t('inquiryDescription_' + value)}</p>
     </div>
   );
 }

@@ -2894,11 +2894,9 @@ export default function AdminOrders() {
                             className="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-400/40 shadow-[0_0_24px_rgba(16,185,129,0.12)] flex flex-col sm:flex-row gap-4"
                           >
                             <div className="w-24 shrink-0">
-                              <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                              <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                                 src={item.coverImage || '/placeholder.svg'}
                                 alt={itemTitle}
-                                loading="lazy"
-                                decoding="async"
                                 className="w-24 h-24 rounded-2xl object-cover border-2 border-emerald-400/50"
                               />
                             </div>
@@ -2960,11 +2958,9 @@ export default function AdminOrders() {
                             className="glass-card-inner p-4 flex flex-col sm:flex-row gap-4 border border-fuchsia-400/25"
                           >
                             <div className="w-24 shrink-0">
-                              <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                              <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                                 src={item.coverImage || '/placeholder.svg'}
                                 alt={itemTitle}
-                                loading="lazy"
-                                decoding="async"
                                 className="w-24 h-24 rounded-2xl object-cover border-2 border-fuchsia-400/40"
                               />
                             </div>
@@ -3059,7 +3055,7 @@ export default function AdminOrders() {
                           <div className="w-28 shrink-0 space-y-2">
                             {vaultPhoto ? (
                               <>
-                                <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                                <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                                   src={vaultPhoto}
                                   alt={item.childName}
                                   className="w-28 h-28 rounded-2xl object-cover border-2 border-cyan-400/50"

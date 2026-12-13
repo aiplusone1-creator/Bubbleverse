@@ -354,7 +354,7 @@ export function BubSizeAndSafetyWidget({
                   <span
                     dir="ltr"
                     className={cn(
-                      'num-tabular text-[11px] sm:text-xs font-semibold',
+                      'num-tabular text-xs sm:text-xs font-semibold',
                       isSelected ? 'text-cyan-200' : 'text-muted-foreground',
                     )}
                   >
@@ -761,33 +761,33 @@ export function BubSizeAndSafetyWidget({
             {/* 3-Column Localized Comparison Legend */}
             <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-white/10">
               <div className="rounded-xl bg-slate-900/60 border border-white/10 p-2.5 text-center">
-                <div className="inline-flex items-center justify-center gap-1 text-slate-300 text-[11px] sm:text-xs font-bold">
+                <div className="inline-flex items-center justify-center gap-1 text-slate-300 text-xs sm:text-xs font-bold">
                   <Smartphone className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
                   <span>{isAr ? 'موبايل قياسي' : 'Smartphone'}</span>
                 </div>
-                <p dir="ltr" className="num-tabular text-[11px] text-muted-foreground mt-1">
+                <p dir="ltr" className="num-tabular text-sm text-muted-foreground mt-1">
                   14.5 cm • 5.7&quot;
                 </p>
               </div>
 
               <div className="rounded-xl bg-purple-950/35 border border-purple-400/25 p-2.5 text-center">
-                <div className="inline-flex items-center justify-center gap-1 text-purple-200 text-[11px] sm:text-xs font-bold">
+                <div className="inline-flex items-center justify-center gap-1 text-purple-200 text-xs sm:text-xs font-bold">
                   <BookOpen className="w-3.5 h-3.5 text-purple-300 shrink-0" aria-hidden="true" />
                   <span>{isAr ? 'كتاب بابل' : 'Storybook'}</span>
                 </div>
-                <p dir="ltr" className="num-tabular text-[11px] text-purple-200/80 mt-1">
+                <p dir="ltr" className="num-tabular text-sm text-purple-200/80 mt-1">
                   21.6 cm • 8.5&quot;×8.5&quot;
                 </p>
               </div>
 
               <div className="rounded-xl bg-cyan-500/15 border border-cyan-300/40 p-2.5 text-center">
-                <div className="inline-flex items-center justify-center gap-1 text-cyan-200 text-[11px] sm:text-xs font-bold">
+                <div className="inline-flex items-center justify-center gap-1 text-cyan-200 text-xs sm:text-xs font-bold">
                   <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
                   <span>
                     {isAr ? `باب ${activePreset.labelAr}` : `Bub ${activePreset.labelEn}`}
                   </span>
                 </div>
-                <p dir="ltr" className="num-tabular text-[11px] text-cyan-100 font-semibold mt-1">
+                <p dir="ltr" className="num-tabular text-sm text-cyan-100 font-semibold mt-1">
                   {formatCmValue(previewCm)} cm • {previewInches}&quot;
                 </p>
               </div>
@@ -861,26 +861,26 @@ export function BubSizeAndSafetyWidget({
                   <p className="text-sm text-foreground/90 leading-relaxed">{displayRitual}</p>
                   <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
                     <div className="rounded-xl bg-slate-950/50 px-2.5 py-2 text-center border border-white/5">
-                      <span className="block text-[11px] font-bold text-cyan-200">
+                      <span className="block text-xs font-bold text-cyan-200">
                         {isAr ? '1. القصة' : '1. Story'}
                       </span>
-                      <span className="block text-[10px] text-muted-foreground mt-0.5">
+                      <span className="block text-xs text-muted-foreground mt-0.5">
                         {isAr ? 'قراءة دافئة' : 'Cozy read'}
                       </span>
                     </div>
                     <div className="rounded-xl bg-slate-950/50 px-2.5 py-2 text-center border border-white/5">
-                      <span className="block text-[11px] font-bold text-purple-200">
+                      <span className="block text-xs font-bold text-purple-200">
                         {isAr ? '2. احتضان باب' : '2. Hug Bub'}
                       </span>
-                      <span className="block text-[10px] text-muted-foreground mt-0.5">
+                      <span className="block text-xs text-muted-foreground mt-0.5">
                         {isAr ? 'أمان ملموس' : 'Tactile calm'}
                       </span>
                     </div>
                     <div className="rounded-xl bg-slate-950/50 px-2.5 py-2 text-center border border-white/5">
-                      <span className="block text-[11px] font-bold text-pink-200">
+                      <span className="block text-xs font-bold text-pink-200">
                         {isAr ? '3. نوم هادئ' : '3. Sweet Sleep'}
                       </span>
-                      <span className="block text-[10px] text-muted-foreground mt-0.5">
+                      <span className="block text-xs text-muted-foreground mt-0.5">
                         {isAr ? 'ثقة وخيال' : 'Safe dreams'}
                       </span>
                     </div>
@@ -908,7 +908,7 @@ export function BubSizeAndSafetyWidget({
                 <span className="font-display text-sm sm:text-base font-bold text-foreground">
                   {isAr ? 'الأمان والخامات الآمنة للأطفال' : 'Safety & Child-Safe Materials'}
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-200 border border-emerald-400/30">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-200 border border-emerald-400/30">
                   <Baby className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span>{displayAgeRating}</span>
                 </span>
@@ -925,7 +925,7 @@ export function BubSizeAndSafetyWidget({
                   {SAFETY_STANDARDS.map((code) => (
                     <span
                       key={code}
-                      className="num-tabular px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-950/75 text-emerald-300 border border-emerald-400/30"
+                      className="num-tabular px-2 py-0.5 rounded-md text-xs font-bold bg-slate-950/75 text-emerald-300 border border-emerald-400/30"
                     >
                       {code}
                     </span>
@@ -977,13 +977,13 @@ export function BubSizeAndSafetyWidget({
               <div className="grid grid-cols-3 gap-2">
                 <div className="glass-card-inner p-2.5 border border-cyan-400/15 flex flex-col items-center text-center gap-1.5">
                   <Droplets className="w-4 h-4 text-cyan-300" aria-hidden="true" />
-                  <span className="text-[11px] font-bold text-foreground">
+                  <span className="text-xs font-bold text-foreground">
                     {isAr ? 'غسيل لطيف' : 'Gentle Wash'}
                   </span>
                 </div>
                 <div className="glass-card-inner p-2.5 border border-purple-400/15 flex flex-col items-center text-center gap-1.5">
                   <Snowflake className="w-4 h-4 text-purple-300" aria-hidden="true" />
-                  <span className="text-[11px] font-bold text-foreground">
+                  <span className="text-xs font-bold text-foreground">
                     {isAr ? (
                       <>
                         ماء بارد{' '}
@@ -1003,7 +1003,7 @@ export function BubSizeAndSafetyWidget({
                 </div>
                 <div className="glass-card-inner p-2.5 border border-pink-400/15 flex flex-col items-center text-center gap-1.5">
                   <Wind className="w-4 h-4 text-pink-300" aria-hidden="true" />
-                  <span className="text-[11px] font-bold text-foreground">
+                  <span className="text-xs font-bold text-foreground">
                     {isAr ? 'تجفيف بالهواء' : 'Air Dry'}
                   </span>
                 </div>

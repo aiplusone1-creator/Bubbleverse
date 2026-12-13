@@ -163,7 +163,7 @@ export function RequireAdmin() {
             {error && (
               <p
                 role="alert"
-                className="text-xs text-red-300 bg-red-950/50 border border-red-400/35 rounded-xl px-3 py-2 text-center"
+                className="text-sm text-red-300 bg-red-950/50 border border-red-400/35 rounded-xl px-3 py-2 text-center"
               >
                 {error}
               </p>

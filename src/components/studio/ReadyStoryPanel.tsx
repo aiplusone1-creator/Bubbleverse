@@ -259,7 +259,7 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
         <div className="grid lg:grid-cols-2 gap-5 items-start">
           <div className="space-y-3">
             <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-slate-950">
-              <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+              <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                 src={previewIndex === 0 ? draft.pages[0]?.imageUrl : scene?.imageUrl}
                 alt={draft.storyTitle}
                 className="w-full aspect-square object-cover"
@@ -309,7 +309,7 @@ export function ReadyStoryPanel({ isAr, orders }: ReadyStoryPanelProps) {
                   : `Interior pages: ${preflight.interiorPageCount} (KDP 24 minimum: ${preflight.meetsKdpMinimum ? 'met' : 'not met'}) + front/back covers, 8.5×8.5 with bleed.`}
               </p>
             )}
-            <p className="text-xs text-amber-200/90 leading-relaxed">
+            <p className="text-sm text-amber-200/90 leading-relaxed">
               {isAr
                 ? 'ملحوظة صريحة: رسومات المكتبة الحالية دقتها الفعلية حوالي 105–120 DPI عند مقاس الطباعة، مناسبة للنسخة الرقمية وإثبات الطباعة المحلية. دقة 300 DPI وشبه الطفل بالـ AI هييجوا مع مرحلة ربط مفتاح Gemini على السيرفر.'
                 : 'Honest note: current library art is ~105–120 effective DPI at trim size — good for digital and local print proof. 300 DPI and AI child likeness arrive with the server Gemini key phase.'}

@@ -18,7 +18,7 @@ import {
   Sticker,
   QrCode,
 } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useCart } from '@/hooks/useCart';
 import { getStoreConfig } from '@/lib/localStore';
@@ -209,7 +209,6 @@ const steps = [
 ];
 
 const StoryWizard = ({ onBack }: StoryWizardProps) => {
-  const { toast } = useToast();
   const { t, isRTL, language, setLanguage } = useLanguage();
   const { addItem, openCheckout, openCart, totalItems } = useCart();
   const shouldReduceMotion = Boolean(useReducedMotion());
@@ -289,11 +288,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
   const handleNext = () => {
     const errors = validateStep(currentStep);
     if (errors.length > 0) {
-      toast({
-        title: t('validationTitle'),
-        description: t(errors[0]),
-        variant: 'destructive',
-      });
+      toast.error(t('validationTitle'), { description: t(errors[0]) });
       return;
     }
     if (currentStep < steps.length) {
@@ -308,11 +303,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
       for (let i = currentStep; i < stepId; i++) {
         const errors = validateStep(i);
         if (errors.length > 0) {
-          toast({
-            title: t('validationTitle'),
-            description: t(errors[0]),
-            variant: 'destructive',
-          });
+          toast.error(t('validationTitle'), { description: t(errors[0]) });
           return;
         }
       }
@@ -561,32 +552,20 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
   const handleAddToCart = async () => {
     const errors = [1, 2, 3].flatMap(validateStep);
     if (errors.length > 0) {
-      toast({
-        title: t('validationTitle'),
-        description: t(errors[0]),
-        variant: 'destructive',
-      });
+      toast.error(t('validationTitle'), { description: t(errors[0]) });
       return;
     }
     const safeThumbnail = await resolveSafePhotoThumbnail();
     addItem(buildCartPayload(safeThumbnail));
-    toast({
-      title: language === 'ar' ? 'تمت الإضافة للسلة بنجاح' : 'Added to Your Cart',
-      description:
-        language === 'ar'
+    toast.success(language === 'ar' ? 'تمت الإضافة للسلة بنجاح' : 'Added to Your Cart', { description: language === 'ar'
           ? 'حفظنا قصتك المخصّصة وصورة بطلنا الصغير في السلة.'
-          : 'Your custom story and child photo are safely saved in your cart.',
-    });
+          : 'Your custom story and child photo are safely saved in your cart.' });
   };
 
   const handleInstantGuestCheckout = async () => {
     const errors = [1, 2, 3].flatMap(validateStep);
     if (errors.length > 0) {
-      toast({
-        title: t('validationTitle'),
-        description: t(errors[0]),
-        variant: 'destructive',
-      });
+      toast.error(t('validationTitle'), { description: t(errors[0]) });
       return;
     }
     const safeThumbnail = await resolveSafePhotoThumbnail();
@@ -669,7 +648,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                         ? { duration: 0 }
                         : { type: 'spring', stiffness: 420, damping: 24 }
                     }
-                    className="pointer-events-none absolute -top-1.5 -end-1.5 z-20 min-w-5 h-5 px-1 rounded-full bg-gradient-to-r from-[#F472B6] to-purple-600 text-[11px] leading-none font-bold font-numeric text-white flex items-center justify-center shadow-[0_4px_14px_rgba(244,114,182,0.55)] ring-2 ring-background/90 border border-white/30"
+                    className="pointer-events-none absolute -top-1.5 -end-1.5 z-20 min-w-5 h-5 px-1 rounded-full bg-gradient-to-r from-[#F472B6] to-purple-600 text-xs leading-none font-bold font-numeric text-white flex items-center justify-center shadow-[0_4px_14px_rgba(244,114,182,0.55)] ring-2 ring-background/90 border border-white/30"
                   >
                     {totalItems > 99 ? '99+' : totalItems}
                   </motion.span>
@@ -735,7 +714,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
           <p className="text-sm font-semibold text-foreground font-numeric">
             {t('step')} {currentStep} {t('of')} {steps.length}: {t(steps[currentStep - 1].titleKey)}
           </p>
-          <p className="text-xs text-muted-foreground mt-0.5">
+          <p className="text-sm text-muted-foreground mt-0.5">
             {t(steps[currentStep - 1].descKey)}
           </p>
         </div>
@@ -922,7 +901,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                                 <FileText className="w-5 h-5 text-purple-400 shrink-0" />
                               )}
                               {info.badgeAr && (
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-pink-500/20 text-pink-200 border border-pink-400/30">
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-500/20 text-pink-200 border border-pink-400/30">
                                   {language === 'ar' ? info.badgeAr : info.badgeEn}
                                 </span>
                               )}
@@ -930,7 +909,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                             <h4 className="font-bold text-sm text-white">
                               {language === 'ar' ? info.titleAr : info.titleEn}
                             </h4>
-                            <p className="text-xs text-slate-400 leading-relaxed">
+                            <p className="text-sm text-slate-400 leading-relaxed">
                               {language === 'ar' ? info.descAr : info.descEn}
                             </p>
                           </div>
@@ -1071,7 +1050,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                                 <p className="text-xs sm:text-sm font-bold text-white leading-snug">
                                   {language === 'ar' ? addon.titleAr : addon.titleEn}
                                 </p>
-                                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                                <p className="text-sm text-slate-400 mt-1 leading-relaxed">
                                   {language === 'ar' ? addon.descAr : addon.descEn}
                                 </p>
                               </div>
@@ -1088,7 +1067,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                           </div>
 
                           <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
-                            <span className="text-[11px] text-slate-400">
+                            <span className="text-xs text-slate-400">
                               {addon.checked
                                 ? language === 'ar'
                                   ? 'تمت الإضافة'
@@ -1118,7 +1097,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                     </h4>
                     <div className="flex items-center gap-3 pb-3 border-b border-white/10">
                       {heroPhoto ? (
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={heroPhoto}
                           alt={heroName}
                           className="w-12 h-12 rounded-xl object-cover border border-cyan-400/50"
@@ -1209,7 +1188,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-300 pt-3 border-t border-white/10 leading-relaxed">
+                    <p className="text-sm text-slate-300 pt-3 border-t border-white/10 leading-relaxed">
                       {language === 'ar'
                         ? 'الدفع الحالي داخل مصر تحويل يدوي عبر إنستاباي أو فودافون كاش، وبنأكد الطلب والعربون معاك على واتساب (+201000644544).'
                         : 'Payment in Egypt is currently a manual InstaPay or Vodafone Cash transfer, confirmed with you on WhatsApp (+201000644544).'}

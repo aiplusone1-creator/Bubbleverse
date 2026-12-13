@@ -1159,11 +1159,9 @@ export function AdminMerch() {
                     >
                       {/* Thumbnail & Top Badges */}
                       <div className="relative h-48 bg-slate-950/90 overflow-hidden">
-                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                        <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={product.coverImage}
                           alt={primaryName}
-                          loading="lazy"
-                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
@@ -1493,7 +1491,7 @@ export function AdminMerch() {
 
                 {/* Selected Gift Preview + Dropdown */}
                 <div className="glass-card-inner rounded-2xl p-4 flex flex-col sm:flex-row gap-4 items-center">
-                  <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                  <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                     src={draftGwp.coverImage || '/artwork/merch-plush.webp'}
                     alt={isAr ? draftGwp.titleAr : draftGwp.titleEn}
                     className="w-24 h-24 rounded-2xl object-cover border border-pink-400/35 shrink-0 bg-slate-950"
@@ -1955,7 +1953,7 @@ export function AdminMerch() {
                   ) : simEvaluation.unlocked ? (
                     <div className="rounded-2xl p-4 bg-gradient-to-br from-emerald-500/18 via-cyan-500/12 to-pink-500/15 border border-emerald-400/45 space-y-3">
                       <div className="flex items-center gap-3">
-                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                        <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={draftGwp.coverImage || '/artwork/merch-plush.webp'}
                           alt=""
                           className="w-14 h-14 rounded-xl object-cover border border-emerald-400/40 shrink-0"
@@ -2099,7 +2097,7 @@ export function AdminMerch() {
                 {/* Cover Image Path & Verified Presets */}
                 <div className="glass-card-inner rounded-2xl p-4 space-y-3">
                   <div className="flex flex-col sm:flex-row gap-4 items-center">
-                    <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                    <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                       src={editing.coverImage || '/artwork/merch-plush.webp'}
                       alt={isAr ? 'معاينة صورة المنتج' : 'Product preview'}
                       className="w-24 h-24 rounded-2xl object-cover border border-cyan-400/35 shrink-0 bg-slate-950"
@@ -2136,7 +2134,7 @@ export function AdminMerch() {
                                 : 'border-white/10 opacity-75 hover:opacity-100'
                             }`}
                           >
-                            <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                            <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                               src={imgPath}
                               alt=""
                               className="w-full h-full object-cover"

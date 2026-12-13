@@ -83,7 +83,7 @@ const Footer = ({ showMascot = true, onToggleMascot }: FooterProps) => {
             </Link>
           </nav>
 
-          <p className="text-xs text-muted-foreground/70">
+          <p className="text-sm text-muted-foreground/70">
             {isAr
               ? '© 2026 بابل فيرس — كل حكاية بتتعمل بحب.'
               : '© 2026 Bubbleverse — Every story crafted with wonder.'}

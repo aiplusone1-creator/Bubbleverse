@@ -104,7 +104,7 @@ export default function CharacterControlShowcase() {
                 className="relative aspect-[4/3] max-h-[36rem] w-full mx-auto rounded-2xl overflow-hidden border border-white/15 bg-slate-950 shadow-2xl select-none"
               >
                 {/* Base Layer: AFTER (Storybook Hero) */}
-                <img
+                <img loading="lazy" decoding="async"
                   src={faces.secondaryImage || faces.variations[1]?.image || DEFAULT_SHOWCASE_CONFIG.characterCards[0].secondaryImage}
                   alt={
                     isAr
@@ -130,7 +130,7 @@ export default function CharacterControlShowcase() {
                   className="absolute inset-0 overflow-hidden"
                   style={{ clipPath: `inset(0 ${100 - revealPercent}% 0 0)` }}
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={faces.primaryImage || DEFAULT_SHOWCASE_CONFIG.characterCards[0].primaryImage}
                     alt={
                       isAr
@@ -315,7 +315,7 @@ export default function CharacterControlShowcase() {
                         key={v.labelEn}
                         type="button"
                         onClick={() => handleSelectVariation(card.id, vIdx)}
-                        className={`min-h-[44px] xl:min-h-[44px] px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                        className={`min-h-[44px] xl:min-h-[44px] px-2.5 xl:px-3 py-1.5 rounded-full text-xs xl:text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                           isSelected
                             ? 'bg-gradient-to-r from-cyan-500/90 to-purple-600/90 text-white shadow-sm'
                             : 'bg-slate-900/75 text-slate-300 border border-white/10 hover:border-primary/40 hover:text-white'
