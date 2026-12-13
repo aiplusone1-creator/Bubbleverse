@@ -18,7 +18,7 @@ import {
   Sticker,
   QrCode,
 } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useCart } from '@/hooks/useCart';
 import { getStoreConfig } from '@/lib/localStore';
@@ -209,7 +209,6 @@ const steps = [
 ];
 
 const StoryWizard = ({ onBack }: StoryWizardProps) => {
-  const { toast } = useToast();
   const { t, isRTL, language, setLanguage } = useLanguage();
   const { addItem, openCheckout, openCart, totalItems } = useCart();
   const shouldReduceMotion = Boolean(useReducedMotion());
@@ -289,11 +288,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
   const handleNext = () => {
     const errors = validateStep(currentStep);
     if (errors.length > 0) {
-      toast({
-        title: t('validationTitle'),
-        description: t(errors[0]),
-        variant: 'destructive',
-      });
+      toast.error(t('validationTitle'), { description: t(errors[0]) });
       return;
     }
     if (currentStep < steps.length) {
@@ -308,11 +303,7 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
       for (let i = currentStep; i < stepId; i++) {
         const errors = validateStep(i);
         if (errors.length > 0) {
-          toast({
-            title: t('validationTitle'),
-            description: t(errors[0]),
-            variant: 'destructive',
-          });
+          toast.error(t('validationTitle'), { description: t(errors[0]) });
           return;
         }
       }
@@ -561,32 +552,20 @@ const StoryWizard = ({ onBack }: StoryWizardProps) => {
   const handleAddToCart = async () => {
     const errors = [1, 2, 3].flatMap(validateStep);
     if (errors.length > 0) {
-      toast({
-        title: t('validationTitle'),
-        description: t(errors[0]),
-        variant: 'destructive',
-      });
+      toast.error(t('validationTitle'), { description: t(errors[0]) });
       return;
     }
     const safeThumbnail = await resolveSafePhotoThumbnail();
     addItem(buildCartPayload(safeThumbnail));
-    toast({
-      title: language === 'ar' ? 'تمت الإضافة للسلة بنجاح' : 'Added to Your Cart',
-      description:
-        language === 'ar'
+    toast.success(language === 'ar' ? 'تمت الإضافة للسلة بنجاح' : 'Added to Your Cart', { description: language === 'ar'
           ? 'حفظنا قصتك المخصّصة وصورة بطلنا الصغير في السلة.'
-          : 'Your custom story and child photo are safely saved in your cart.',
-    });
+          : 'Your custom story and child photo are safely saved in your cart.' });
   };
 
   const handleInstantGuestCheckout = async () => {
     const errors = [1, 2, 3].flatMap(validateStep);
     if (errors.length > 0) {
-      toast({
-        title: t('validationTitle'),
-        description: t(errors[0]),
-        variant: 'destructive',
-      });
+      toast.error(t('validationTitle'), { description: t(errors[0]) });
       return;
     }
     const safeThumbnail = await resolveSafePhotoThumbnail();

@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import ImmersiveBackground from '@/components/ImmersiveBackground';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -24,7 +24,6 @@ const Profile = () => {
 
   const { setTheme, resolvedTheme } = useTheme();
   const { language, setLanguage, t, isRTL } = useLanguage();
-  const { toast } = useToast();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -64,17 +63,10 @@ const Profile = () => {
       });
       if (error) throw error;
 
-      toast({
-        title: 'Success',
-        description: 'Profile updated successfully',
-      });
+      toast.success('Success', { description: 'Profile updated successfully' });
       setIsEditing(false);
     } catch (error: unknown) {
-      toast({
-        title: 'Error',
-        description: error instanceof Error ? error.message : 'Failed to update profile',
-        variant: 'destructive',
-      });
+      toast.error('Error', { description: error instanceof Error ? error.message : 'Failed to update profile' });
     } finally {
       setSaving(false);
     }

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import ImmersiveBackground from '@/components/ImmersiveBackground';
 import BubbleverseLogo from '@/components/BubbleverseLogo';
 
@@ -21,7 +21,6 @@ const Auth = () => {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const { t, isRTL } = useLanguage();
-  const { toast } = useToast();
   const navigate = useNavigate();
 
   const [params] = useSearchParams();
@@ -40,11 +39,7 @@ const Auth = () => {
     try {
       if (isSignUp) {
         if (password !== confirmPassword) {
-          toast({
-            title: 'Error',
-            description: 'Passwords do not match',
-            variant: 'destructive',
-          });
+          toast.error('Error', { description: 'Passwords do not match' });
           setLoading(false);
           return;
         }
@@ -59,10 +54,7 @@ const Auth = () => {
 
         if (error) throw error;
 
-        toast({
-          title: 'Success!',
-          description: 'Check your email to confirm your account',
-        });
+        toast.success('Success!', { description: 'Check your email to confirm your account' });
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email,
@@ -74,11 +66,7 @@ const Auth = () => {
         navigate(target, { replace: true });
       }
     } catch (error: unknown) {
-      toast({
-        title: 'Error',
-        description: error instanceof Error ? error.message : 'An error occurred',
-        variant: 'destructive',
-      });
+      toast.error('Error', { description: error instanceof Error ? error.message : 'An error occurred' });
     } finally {
       setLoading(false);
     }
@@ -95,11 +83,7 @@ const Auth = () => {
       });
       if (error) throw error;
     } catch (error: unknown) {
-      toast({
-        title: 'Error',
-        description: error instanceof Error ? error.message : 'Failed to sign in with Google',
-        variant: 'destructive',
-      });
+      toast.error('Error', { description: error instanceof Error ? error.message : 'Failed to sign in with Google' });
       setGoogleLoading(false);
     }
   };
