@@ -3,7 +3,7 @@ import { test, mock } from 'node:test';
 import { observeAuth } from '../src/features/auth/authState.ts';
 import { createStorySaver } from '../src/features/stories/storyPersistence.ts';
 import { toStoryRequest } from '../src/features/stories/types.ts';
-import { createTextProvider, createGeminiProvider } from '../supabase/functions/_shared/textProvider.ts';
+import { createTextProvider, createGeminiProvider, createAnthropicProvider, createConfiguredTextProvider } from '../supabase/functions/_shared/textProvider.ts';
 import { createGenerationHandler } from '../supabase/functions/_shared/generationHandler.ts';
 import { generateStory } from '../supabase/functions/_shared/storyGeneration.ts';
 import { buildStoryPrompts } from '../supabase/functions/_shared/storyPrompts.ts';
@@ -162,6 +162,91 @@ test('no request ever reaches a Lovable domain or uses Lovable fallback', async 
   assert.equal(contactedHosts.length, 1);
   assert.equal(contactedHosts[0], 'generativelanguage.googleapis.com');
   assert.ok(!contactedHosts[0].includes('lovable'));
+});
+
+test('anthropic provider sends system separately and resolves logical model tiers', async () => {
+  const seen = [];
+  const provider = createAnthropicProvider('anthropic-test-key', async (url, options) => {
+    seen.push({ url, options, body: JSON.parse(options.body) });
+    return Response.json({ content: [{ type: 'text', text: ' Story ' }, { type: 'text', text: 'text' }] });
+  });
+  const request = {
+    model: 'story', maxTokens: 12000, temperature: 0.8,
+    messages: [{ role: 'system', content: 'System rules' }, { role: 'user', content: 'Write' }],
+  };
+  assert.equal(await provider.generateText(request), 'Story text');
+  assert.equal(seen[0].url, 'https://api.anthropic.com/v1/messages');
+  assert.equal(seen[0].options.headers['x-api-key'], 'anthropic-test-key');
+  assert.equal(seen[0].options.headers['anthropic-version'], '2023-06-01');
+  assert.equal(seen[0].body.model, 'claude-sonnet-4-5');
+  assert.equal(seen[0].body.max_tokens, 12000);
+  assert.equal(seen[0].body.system, 'System rules');
+  assert.deepEqual(seen[0].body.messages, [{ role: 'user', content: 'Write' }]);
+  assert.ok(seen[0].options.signal);
+  await provider.generateText({ ...request, model: 'fast' });
+  assert.equal(seen[1].body.model, 'claude-haiku-4-5');
+});
+
+test('anthropic provider honors configured models and base URL', async () => {
+  let seen;
+  const provider = createAnthropicProvider('test-only', async (url, options) => {
+    seen = { url, body: JSON.parse(options.body) };
+    return Response.json({ content: [{ type: 'text', text: 'Text' }] });
+  }, { baseUrl: 'https://provider.example/', storyModel: 'claude-custom-story' });
+  await provider.generateText({ ...textRequest, model: 'story' });
+  assert.equal(seen.url, 'https://provider.example/v1/messages');
+  assert.equal(seen.body.model, 'claude-custom-story');
+});
+
+for (const [upstream, expected] of [[401, 503], [403, 503], [402, 402], [429, 429], [529, 503], [500, 502]]) {
+  test(`anthropic provider HTTP ${upstream} is classified without exposing its body`, async () => {
+    const provider = createAnthropicProvider('test-only', async () => new Response('private upstream detail', { status: upstream }));
+    await assert.rejects(provider.generateText(textRequest), error => error.status === expected && !error.message.includes('private'));
+  });
+}
+
+test('anthropic provider network, invalid JSON and missing content fail safely without retry', async () => {
+  for (const [fetcher, status] of [
+    [async () => { throw new Error('private network detail'); }, 503],
+    [async () => new Response('{bad}'), 502],
+    [async () => Response.json({ content: [] }), 502],
+    [async () => Response.json({ content: [{ type: 'thinking', thinking: 'private' }] }), 502],
+  ]) {
+    let count = 0;
+    const provider = createAnthropicProvider('test-only', (...args) => { count++; return fetcher(...args); });
+    await assert.rejects(provider.generateText(textRequest), error => error.status === status);
+    assert.equal(count, 1);
+  }
+  let called = false;
+  await assert.rejects(
+    createAnthropicProvider(undefined, async () => { called = true; }).generateText(textRequest),
+    error => error.status === 503 && error.message === 'Text generation is not configured'
+  );
+  assert.equal(called, false);
+});
+
+test('configured provider prefers Claude, supports Gemini rollback and fails closed without keys', async () => {
+  const hosts = [];
+  const fetcher = async url => {
+    hosts.push(new URL(url).hostname);
+    return hosts.at(-1) === 'api.anthropic.com'
+      ? Response.json({ content: [{ type: 'text', text: 'Claude' }] })
+      : Response.json({ choices: [{ message: { content: 'Gemini' } }] });
+  };
+  const env = values => name => values[name];
+  assert.equal(
+    await createConfiguredTextProvider(env({ ANTHROPIC_API_KEY: 'a', GEMINI_API_KEY: 'g' }), fetcher).generateText(textRequest),
+    'Claude'
+  );
+  assert.equal(
+    await createConfiguredTextProvider(env({ TEXT_PROVIDER: 'gemini', ANTHROPIC_API_KEY: 'a', GEMINI_API_KEY: 'g' }), fetcher).generateText(textRequest),
+    'Gemini'
+  );
+  assert.deepEqual(hosts, ['api.anthropic.com', 'generativelanguage.googleapis.com']);
+  assert.throws(
+    () => createConfiguredTextProvider(env({}), fetcher).assertConfigured(),
+    error => error.status === 503
+  );
 });
 
 function handlerFixture(failure) {

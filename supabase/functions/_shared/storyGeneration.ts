@@ -9,7 +9,7 @@ export async function generateStory(input: StoryInput, provider: TextProvider, r
   const count = min + Math.floor(random() * (max - min + 1));
   const prompts = buildStoryPrompts(input, count);
   const content = await provider.generateText({
-    model: 'google/gemini-2.5-flash', maxTokens: 12000, temperature: 0.8,
+    model: 'story', maxTokens: 12000, temperature: 0.8,
     messages: [{ role: 'system', content: prompts.system }, { role: 'user', content: prompts.user }],
   });
   let pages: ReturnType<typeof validateStoryPages>;
@@ -23,7 +23,7 @@ export async function generateStory(input: StoryInput, provider: TextProvider, r
   // A title failure must not discard the already validated book or trigger a paid retry.
   try {
     const text = await provider.generateText({
-      model: 'google/gemini-2.5-flash-lite', maxTokens: 100,
+      model: 'fast', maxTokens: 100,
       messages: [{ role: 'user', content: `Write a catchy title of at most 6 words in ${input.language} only.
 Scene: ${pages[0].sceneDescription}
 Text: ${pages[0].dialogueText}

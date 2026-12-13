@@ -16,7 +16,7 @@ flowchart TD
   Guard --> Domain[Story / plot generation]
   Domain --> Prompt[Prompt builder]
   Domain --> Port[TextProvider interface]
-  Port --> Adapter[Direct Google Gemini API adapter]
+  Port --> Adapter[Claude Messages API adapter, Gemini rollback]
 ```
 
 ## Frontend responsibilities
@@ -71,9 +71,15 @@ flowchart TD
 - `storyGeneration.ts` and `plotGeneration.ts`: domain orchestration, structured page
   validation, bounded title request and localized fallback. Title errors do not discard
   validated pages or automatically regenerate/charge for the whole story.
-- `textProvider.ts`: direct Google Gemini API HTTP transport, timeout, bounded token parameters,
-  content checks and safe error classification. Alternate providers can implement the same
-  interface without changing story logic. No paid provider was changed or invoked here.
+- `textProvider.ts`: direct Claude (Anthropic Messages API) and Google Gemini HTTP transports
+  behind one interface, with timeouts, bounded token parameters, content checks and safe error
+  classification. Domain code requests logical tiers (`story` / `fast`); each adapter resolves
+  them to its own models (Claude defaults: `claude-sonnet-4-5` / `claude-haiku-4-5`, overridable
+  via `CLAUDE_STORY_MODEL` / `CLAUDE_FAST_MODEL`). `createConfiguredTextProvider` selects Claude
+  when `ANTHROPIC_API_KEY` is set, `TEXT_PROVIDER=gemini` forces the Gemini rollback, and no key
+  fails closed with 503 before quota reservation. Keys are Supabase Edge Function secrets only;
+  child photos are never part of a text request. Illustrations remain the separate studio image
+  pipeline (FLUX / Imagen / Pollinations) fed by the generated scene descriptions.
 - Function `index.ts` files only compose these modules. Deno dependencies remain pinned
   by `deno.lock`; root npm dependency removals do not change the Edge SDK version.
 
