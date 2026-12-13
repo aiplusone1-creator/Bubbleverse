@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import {
   Shield,
@@ -27,11 +27,15 @@ export function RequireAdmin() {
   const isAr = language === 'ar';
 
   const [localUnlocked, setLocalUnlocked] = useState<boolean>(() => isLocalAdminUnlocked());
+  // Once admin access is confirmed, keep the admin mounted through any later
+  // auth revalidation instead of unmounting/remounting the whole panel.
+  const [everAdmin, setEverAdmin] = useState(false);
+  useEffect(() => { if (isAdmin) setEverAdmin(true); }, [isAdmin]);
   const [passcode, setPasscode] = useState('');
   const [showPasscode, setShowPasscode] = useState(false);
   const [error, setError] = useState('');
 
-  if (isAdmin || localUnlocked) {
+  if (isAdmin || localUnlocked || (everAdmin && isLoading)) {
     return <Outlet />;
   }
 

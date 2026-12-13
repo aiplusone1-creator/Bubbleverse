@@ -98,6 +98,20 @@ test('unmount unsubscribes and suppresses late session/role responses', async ()
   const count = f.states.length; role.resolve(true); f.initial.resolve({ data: { session: null } }); await tick();
   assert.equal(f.states.length, count); assert.ok(f.unsubscribed());
 });
+test('repeat auth events never downgrade a settled admin (reload-loop regression)', async () => {
+  const f = authFixture(async () => true);
+  f.emit({ user: { id: 'A' }, access_token: 't1' }); await tick();
+  assert.equal(f.states.at(-1).isAdmin, true);
+  const settledCount = f.states.length;
+  // Token refresh + duplicate event, as emitted by storage sync / iframe clients.
+  f.emit({ user: { id: 'A' }, access_token: 't2' }); await tick();
+  f.emit({ user: { id: 'A' }, access_token: 't2' }); await tick();
+  for (const s of f.states.slice(settledCount)) {
+    assert.equal(s.isAdmin, true, 'settled admin must not flip to non-admin');
+    assert.equal(s.isLoading, false, 'settled admin must not flip to loading');
+  }
+  assert.equal(f.states.at(-1).isAdmin, true); f.stop();
+});
 test('role read failure denies admin and leaves loading state', async () => {
   const f = authFixture(async () => { throw new Error('unavailable'); });
   f.initial.resolve({ data: { session: { user: { id: 'A' } } }, error: null }); await tick();

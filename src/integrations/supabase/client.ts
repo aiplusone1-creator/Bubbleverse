@@ -9,10 +9,20 @@ const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
+// The admin homepage editor embeds the storefront in a same-origin preview
+// iframe. Two Supabase clients (parent + iframe) auto-refreshing the same
+// stored session fight over refresh-token rotation and emit repeated auth
+// events, which used to remount the admin in a reload loop. The preview only
+// reads content, so it never refreshes; the parent owns the session.
+const isPreviewIframe =
+  typeof window !== 'undefined' &&
+  window.self !== window.top &&
+  new URLSearchParams(window.location.search).get('preview') === 'draft';
+
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
     storage: brokeredPreviewStorage(),
     persistSession: true,
-    autoRefreshToken: true,
+    autoRefreshToken: !isPreviewIframe,
   }
 });

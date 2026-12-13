@@ -56,7 +56,13 @@ const Index = () => {
   usePageMeta(language === 'ar' ? 'بابل فيرس — قصص أطفال مصورة مخصصة لطفلك' : 'Bubbleverse — Personalized Illustrated Children\'s Stories', language === 'ar' ? 'قصة مصورة مخصصة باسم طفلك وبطل مستوحى من ملامحه: رقمية 250 جنيه، مطبوعة 490/740 جنيه. مراجعة مسودة قبل الطباعة وتوصيل داخل مصر.' : 'A personalized illustrated storybook starring your child: digital 250 EGP, printed 490/740 EGP. Draft approval before printing, delivery within Egypt.');
   const shouldReduceMotion = Boolean(useReducedMotion());
   const { isAdmin } = useAuth();
-  const previewMode = params.get('preview') === 'draft' && isAdmin;
+  // Latch preview mode once admin is confirmed so a transient auth
+  // revalidation cannot tear down the editor bridge and reload the preview.
+  const [previewArmed, setPreviewArmed] = useState(false);
+  useEffect(() => {
+    if (params.get('preview') === 'draft' && isAdmin) setPreviewArmed(true);
+  }, [params, isAdmin]);
+  const previewMode = params.get('preview') === 'draft' && (isAdmin || previewArmed);
   const fetchedContent = useHomepageContent(previewMode);
   const [liveContent, setLiveContent] = useState<HomepageContent | null>(null);
   const [highlight, setHighlight] = useState<string | null>(null);
