@@ -38,6 +38,9 @@ const AdminShowcase = lazy(() => import("./pages/admin/AdminShowcase"));
 const AdminGrowth = lazy(() => import("./pages/admin/AdminGrowth"));
 const AdminIntegrations = lazy(() => import("./pages/admin/AdminIntegrations"));
 const AdminConfig = lazy(() => import("./pages/admin/AdminConfig"));
+const NewAdminDashboard = lazy(() => import("./pages/admin/new/NewAdmin").then((m) => ({ default: m.NewAdminDashboard })));
+const NewAdminHomepage = lazy(() => import("./pages/admin/new/NewAdmin").then((m) => ({ default: m.NewAdminHomepage })));
+const NewAdminMedia = lazy(() => import("./pages/admin/new/NewAdmin").then((m) => ({ default: m.NewAdminMedia })));
 
 const CartDrawer = lazy(() => import("@/components/cart/CartDrawer"));
 const GuestCheckoutModal = lazy(() => import("@/components/cart/GuestCheckoutModal"));
@@ -99,7 +102,10 @@ const App = () => (
                     <Route path="/auth" element={<Auth />} />
                     <Route path="/profile" element={<Profile />} />
                     <Route element={<RequireAdmin />}>
-                      <Route path="/admin" element={<AdminOverview />} />
+                      <Route path="/admin" element={<NewAdminDashboard />} />
+                      <Route path="/admin/homepage" element={<NewAdminHomepage />} />
+                      <Route path="/admin/media" element={<NewAdminMedia />} />
+                      <Route path="/admin/legacy" element={<AdminOverview />} />
                       <Route path="/admin/orders" element={<AdminOrders />} />
                       <Route path="/admin/catalog" element={<AdminCatalog />} />
                       <Route path="/admin/merch" element={<AdminMerch />} />

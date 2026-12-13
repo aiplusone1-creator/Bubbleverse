@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { BookOpen, Building2, ChevronDown, Gift, Globe, Home, Menu, Package, ShoppingBag, Store, X } from 'lucide-react';
+import { BookOpen, Building2, ChevronDown, Gift, Globe, Home, Menu, Package, ShoppingBag, Store, UserRound, X } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useCart } from '@/hooks/useCart';
+import { useAuth } from '@/hooks/useAuth';
 import BubbleverseLogo from './BubbleverseLogo';
 import { Button } from './ui/button';
 
@@ -16,6 +17,7 @@ export interface HeaderProps {
 const Header: React.FC<HeaderProps> = () => {
   const { language, setLanguage, isRTL } = useLanguage();
   const { openCart, totalItems } = useCart();
+  const { user } = useAuth();
   const location = useLocation();
   const shouldReduceMotion = Boolean(useReducedMotion());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -216,6 +218,19 @@ const Header: React.FC<HeaderProps> = () => {
             <span>{language === 'en' ? 'العربية' : 'English'}</span>
           </Button>
 
+
+          {/* Account entry: sign in / my account */}
+          <Link
+            to={user ? '/profile' : '/auth'}
+            aria-label={user ? (language === 'ar' ? 'حسابي' : 'My account') : (language === 'ar' ? 'تسجيل الدخول' : 'Sign in')}
+            className={`min-h-[44px] h-11 px-2.5 sm:px-3 xl:px-4 rounded-full border hover:border-primary/40 hover:bg-primary/10 text-foreground/90 hover:text-foreground text-xs xl:text-sm font-semibold inline-flex items-center gap-1.5 touch-manipulation transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 ${
+              isScrolled ? 'bg-white/5 border-white/12' : 'bg-background/55 backdrop-blur-xl border-white/12'
+            }`}
+          >
+            <UserRound className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">{user ? (language === 'ar' ? 'حسابي' : 'My account') : (language === 'ar' ? 'تسجيل الدخول' : 'Sign in')}</span>
+          </Link>
+
           {/* Shopping Cart Button */}
           <div className="relative inline-flex">
             <Button
@@ -325,6 +340,14 @@ const Header: React.FC<HeaderProps> = () => {
                   </>
                 );
               })}
+              <Link
+                to={user ? '/profile' : '/auth'}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors min-h-[44px] text-foreground/85 hover:text-foreground hover:bg-white/5"
+              >
+                <UserRound className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span>{user ? (language === 'ar' ? 'حسابي' : 'My account') : (language === 'ar' ? 'تسجيل الدخول / إنشاء حساب' : 'Sign in / Create account')}</span>
+              </Link>
             </div>
           </motion.nav>
         )}

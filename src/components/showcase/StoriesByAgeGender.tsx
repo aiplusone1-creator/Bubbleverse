@@ -17,6 +17,7 @@ import type { CatalogStory } from '@/features/stories/catalogStories';
 import TiltBookCard from '@/components/ui/TiltBookCard';
 import FilterSelect from '@/components/ui/FilterSelect';
 import BubbleButton from '@/components/BubbleButton';
+import { DEFAULT_HOMEPAGE_CONTENT, pick, type HomepageContent } from '@/features/siteContent/homepageContent';
 
 type StoryFilterId = 'all' | 'career' | 'boy' | 'girl' | '2-4' | '5+';
 
@@ -55,7 +56,7 @@ function getAgeRangeLabel(ageRange: CatalogStory['ageRange'], isAr: boolean) {
   );
 }
 
-export default function StoriesByAgeGender() {
+export default function StoriesByAgeGender({ content = DEFAULT_HOMEPAGE_CONTENT.stories }: { content?: HomepageContent['stories'] }) {
   const { language, isRTL } = useLanguage();
   const isAr = language === 'ar';
   const navigate = useNavigate();
@@ -137,28 +138,16 @@ export default function StoriesByAgeGender() {
           <div className="inline-flex items-center justify-center gap-2.5 text-primary">
             <BookOpen className="w-6 h-6 text-primary shrink-0" aria-hidden="true" />
             <span className="text-sm sm:text-base font-semibold text-cyan-200/95">
-              {isAr ? 'مكتبة لكل عمر وحلم' : 'Stories for Every Age & Dream'}
+              {pick(content.eyebrow, isAr)}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-editorial leading-tight text-white text-balance">
-            {isAr ? (
-              <>
-                اختار المغامرة{' '}
-                <span className="text-magical">اللي شبه طفلك</span>
-              </>
-            ) : (
-              <>
-                Pick an Adventure{' '}
-                <span className="text-magical">Made Just for Them</span>
-              </>
-            )}
+            {pick(content.title.before, isAr)}{' '}<span className="text-magical">{pick(content.title.accent, isAr)}</span>
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            {isAr
-              ? 'سواء بيحلم يكون رائد فضاء، دكتور حيوانات، أو بطل خارق — اختار القصة حسب عمره وشغفه وابدأ التخصيص في ثواني.'
-              : 'Whether they dream of flying rockets, caring for animals, or exploring deep oceans — filter by age, interest, or future career and personalize in seconds.'}
+            {pick(content.subtitle, isAr)}
           </p>
         </motion.div>
 

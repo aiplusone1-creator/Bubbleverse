@@ -16,159 +16,21 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { useLanguage } from '@/hooks/useLanguage';
+import { DEFAULT_HOMEPAGE_CONTENT, pick, type HomepageContent } from '@/features/siteContent/homepageContent';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-interface PrivacyPillar {
-  id: string;
-  icon: typeof EyeOff;
-  accentClass: string;
-  titleAr: string;
-  titleEn: string;
-  descAr: string;
-  descEn: string;
-}
 
-interface FaqEntry {
-  id: string;
-  icon: typeof ShieldCheck;
-  badgeAr: string;
-  badgeEn: string;
-  questionAr: string;
-  questionEn: string;
-  answerAr: string;
-  answerEn: string;
-}
-
-const PRIVACY_PILLARS: PrivacyPillar[] = [
-  {
-    id: 'no-ads',
-    icon: EyeOff,
-    accentClass: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300',
-    titleAr: 'بدون استخدام في أي إعلان',
-    titleEn: 'Zero Public Ads Usage',
-    descAr:
-      'لن نستخدم صورة طفلك أو كتابه في أي إعلان أبداً بدون موافقة كتابية صريحة منك.',
-    descEn:
-      "We never use your child's photo or custom storybook in any advertisement or public showcase without your explicit written consent.",
-  },
-  {
-    id: 'no-training',
-    icon: Lock,
-    accentClass: 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300',
-    titleAr: 'بدون تدريب نماذج ذكاء عام',
-    titleEn: 'No Public AI Model Training',
-    descAr:
-      'حالياً في مرحلة التجربة الصورة بتفضل على جهازك ولا تُرفع لخادم عندنا، ولا تُستخدم في تدريب أي نماذج عامة.',
-    descEn:
-      'During the current trial the photo stays on your device and is not uploaded to our server, and it is never used for public AI model training.',
-  },
-  {
-    id: 'on-device',
-    icon: Trash2,
-    accentClass: 'bg-purple-500/15 border-purple-400/35 text-purple-300',
-    titleAr: 'الصورة على جهازك حالياً',
-    titleEn: 'Photo Stays on Your Device (Trial)',
-    descAr:
-      'في الوضع الحالي الصورة لا تغادر جهازك أصلاً. ولو فعّلنا الرفع للخادم مستقبلاً، هنحذفها بعد التسليم أو فور طلبك — التفاصيل في سياسة الخصوصية.',
-    descEn:
-      'Right now the photo never leaves your device. If server upload launches later, photos will be deleted after delivery or immediately on request — see our Privacy Policy.',
-  },
-  {
-    id: 'pre-print-approval',
-    icon: CheckCircle2,
-    accentClass: 'bg-pink-500/15 border-pink-400/35 text-pink-300',
-    titleAr: 'موافقة 100% قبل الطباعة',
-    titleEn: '100% Pre-Print Approval',
-    descAr:
-      'تراجع المسودة الكاملة لكل صفحة وتوافق على شكل طفلك وتفاصيل القصة قبل ما تبدأ الطباعة.',
-    descEn:
-      'You review the complete page-by-page draft and approve every illustration and line of text before we ever send your book to print.',
-  },
+const PILLAR_STYLES = [
+  { icon: EyeOff, accentClass: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300' },
+  { icon: Lock, accentClass: 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300' },
+  { icon: Trash2, accentClass: 'bg-purple-500/15 border-purple-400/35 text-purple-300' },
+  { icon: CheckCircle2, accentClass: 'bg-pink-500/15 border-pink-400/35 text-pink-300' },
 ];
 
-const FAQ_ITEMS: FaqEntry[] = [
-  {
-    id: 'faq-privacy',
-    icon: ShieldCheck,
-    badgeAr: 'الخصوصية وحذف الصور',
-    badgeEn: 'Photo Privacy',
-    questionAr: 'هل صور طفلي في أمان؟ وهل بتتشارك في إعلانات أو تفضل محفوظة عندكم؟',
-    questionEn:
-      "Are my child's photos safe? Are they ever shared in ads or kept indefinitely?",
-    answerAr:
-      'أمان صور أطفالك خط أحمر عندنا. حالياً في مرحلة التجربة الصورة بتفضل على جهازك ولا تُرفع لخادم عندنا. ولا تُستخدم أبداً في أي إعلان أو تدريب نماذج عامة بدون موافقة كتابية صريحة. ولو فعّلنا الرفع مستقبلاً، سياستنا حذف الصورة بعد التسليم وتأكيد رضاك أو فور طلبك — راجع صفحة الخصوصية.',
-    answerEn:
-      "Your child's privacy is non-negotiable. During the current trial the photo stays on your device and is not uploaded to our server. It is never used in advertisements or public AI training without explicit written consent. If server upload launches later, our policy is deletion after delivery and your confirmation, or immediately on request — see the Privacy Policy page.",
-  },
-  {
-    id: 'faq-likeness',
-    icon: Sparkles,
-    badgeAr: 'ثبات الملامح والجودة',
-    badgeEn: 'Artisan Quality',
-    questionAr: 'إزاي بتحافظوا على شبه طفلي في صفحات الكتاب (15–25 صفحة)؟',
-    questionEn:
-      "How do you keep my child recognisable across the 15–25 illustrated pages?",
-    answerAr:
-      'بنجهّز لوحة شخصية مرجعية مستوحاة من صورة طفلك (شكل الشعر والابتسامة والملابس) ونرسم المشاهد بالاعتماد عليها مع مراجعة فنية، بهدف إن طفلك يتعرف على نفسه في القصة. دي رسومات فنية مستوحاة من ملامحه، مش نسخة فوتوغرافية في كل صفحة — وعشان كده بتراجع المسودة كاملة وتوافق عليها قبل الطباعة، وتطلب تعديل أي تفصيلة.',
-    answerEn:
-      "We build a character reference sheet inspired by your child's photo (hair, smile, outfit) and illustrate scenes against it with art-direction review, aiming for a hero your child recognises as themselves. These are artistic illustrations inspired by their features, not a photographic copy on every page — which is why you review and approve the full draft before printing and can request tweaks.",
-  },
-  {
-    id: 'faq-delivery',
-    icon: Truck,
-    badgeAr: 'مواعيد التوصيل التقديرية',
-    badgeEn: 'Delivery Estimates',
-    questionAr: 'الكتاب بيوصل في قد إيه داخل مصر؟',
-    questionEn:
-      'How fast is delivery within Egypt?',
-    answerAr:
-      'دي مواعيد تقديرية مش وعد ملزم: النسخة الرقمية عادةً خلال 1–2 يوم عمل بعد موافقتك على المسودة، والكتاب المطبوع تقديرياً 3–5 أيام عمل داخل مصر بعد موافقتك على المسودة وبدء الطباعة. الموعد النهائي بنأكده معاك على واتساب قبل التنفيذ، وممكن يتغير حسب المحافظة وضغط الطباعة.',
-    answerEn:
-      'These are estimates, not a binding promise: digital editions usually arrive within 1–2 business days after draft approval, and printed hardcovers are estimated at 3–5 business days within Egypt after draft approval and print start. We confirm the final timing with you on WhatsApp before production; it can vary by governorate and print load.',
-  },
-  {
-    id: 'faq-payment',
-    icon: Lock,
-    badgeAr: 'الدفع والعربون',
-    badgeEn: 'Deposit & Payments',
-    questionAr: 'ليه في عربون 50% للنسخة المطبوعة؟ وإيه طرق الدفع المتاحة؟',
-    questionEn:
-      'Why is there a 50% deposit for printed books, and which payment methods are supported?',
-    answerAr:
-      'لأن كل كتاب يُرسم ويُطبع خصيصاً باسم وملامح طفلك فقط ولا يمكن إعادة بيعه لحد تاني، عربون الـ 50% بيحجز جلسة الرسم المخصصة ودورك في الطباعة مع الاحتفاظ بحقك الكامل في مراجعة المسودة قبل التنفيذ، والباقي عند تأكيد الطباعة أو الاستلام. الدفع الحالي داخل مصر تحويل يدوي عبر إنستاباي (InstaPay) أو فودافون كاش، وبنأكد الاستلام والطلب معاك على واتساب. الدفع بالكروت غير متاح حالياً.',
-    answerEn:
-      "Because every hardcover book is custom-illustrated and individually printed with your child's name and likeness, it can never be resold. The 50% deposit reserves your dedicated illustration session and print slot while keeping your 100% pre-print review protection, with the remaining balance settled at print confirmation or delivery. Payment in Egypt is currently a manual InstaPay or Vodafone Cash transfer, confirmed with you on WhatsApp. Card payment is not available yet.",
-  },
-  {
-    id: 'faq-approval',
-    icon: CheckCircle2,
-    badgeAr: 'مراجعة وتعديلات مجانية',
-    badgeEn: '100% Draft Approval',
-    questionAr: 'لو حبيت أعدّل تعبير أو تفصيلة في رسمة أو نص قبل الطباعة، هل التعديلات متاحة؟',
-    questionEn:
-      'Can I request tweaks to an illustration or wording before my book goes to print?',
-    answerAr:
-      'أكيد! مش بنطبع أي نسخة إلا بعد ما تشوف المسودة الكاملة صفحة بصفحة وتبعتلنا موافقتك الواضحة بنسبة 100%. لو حسّيت إن في تفصيلة في الملامح أو لون أو جملة محتاجة لمسة بسيطة، بنعدلها مجاناً لحد ما تكون راضي ومطمن تماماً إن النتيجة هتفرح طفلك.',
-    answerEn:
-      'Yes — we never send a book to print without your explicit 100% sign-off. You receive the full digital draft page by page and can request free tweaks to likeness details, expressions, or wording until every spread feels just right.',
-  },
-  {
-    id: 'faq-languages',
-    icon: HelpCircle,
-    badgeAr: 'اللغات والنسخ الثنائية',
-    badgeEn: 'Languages & Editions',
-    questionAr: 'هل القصص متاحة بالعربي والإنجليزي أو بنسخة ثنائية اللغة؟',
-    questionEn:
-      'Are stories available in Arabic, English, or Bilingual editions?',
-    answerAr:
-      'نعم! تقدر تختار لغة كتاب طفلك باللغة العربية السلسة الدافئة، أو الإنجليزية الطبيعية، أو نسخة ثنائية اللغة (عربي + إنجليزي) تساعد طفلك يربط بين اللغتين بمتعة في نفس القصة، مع تنسيق طباعة احترافي يراعي اتجاه القراءة الصحيح لكل لغة.',
-    answerEn:
-      'Yes! Choose warm, natural Arabic, fluent English, or a Bilingual (Arabic + English) edition — perfect for bilingual households and building reading confidence in both languages with proper directional typography and layout.',
-  },
-];
+const FAQ_ICONS = [ShieldCheck, Sparkles, Truck, Lock, CheckCircle2, HelpCircle];
 
-export default function PrivacyAndFaqSection() {
+export default function PrivacyAndFaqSection({ content = DEFAULT_HOMEPAGE_CONTENT.faq }: { content?: HomepageContent['faq'] }) {
   const { language, isRTL } = useLanguage();
   const isAr = language === 'ar';
   const shouldReduceMotion = Boolean(useReducedMotion());
@@ -209,7 +71,7 @@ export default function PrivacyAndFaqSection() {
               <div className="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/35 text-emerald-200">
                 <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" aria-hidden="true" />
                 <span className="text-xs sm:text-sm font-semibold">
-                  {isAr ? 'ميثاق الأمان والخصوصية للأهل' : 'Parent Photo Privacy Pledge'}
+                  {pick(content.privacyEyebrow, isAr)}
                 </span>
               </div>
 
@@ -217,32 +79,19 @@ export default function PrivacyAndFaqSection() {
                 id="privacy-shield-heading"
                 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-editorial leading-tight text-white text-balance"
               >
-                {isAr ? (
-                  <>
-                    درع خصوصية صور أطفالك{' '}
-                    <span className="font-numeric text-magical" dir="ltr">
-                      100%
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="font-numeric text-magical">100%</span> Child Photo{' '}
-                    <span className="text-magical">Privacy Shield</span>
-                  </>
-                )}
+                {pick(content.privacyTitle.before, isAr)}{' '}<span className="font-numeric text-magical" dir="ltr">{pick(content.privacyTitle.accent, isAr)}</span>{' '}{pick(content.privacyTitle.after, isAr)}
               </h2>
 
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-                {isAr
-                  ? 'أنت بتأتمنّا على صورة طفلك عشان نصنع له ذكرى جميلة — عشان كده بنوضح لك بصراحة الصورة بتروح فين حالياً وإيه التزامنا.'
-                  : "You trust us with your child's photo to craft a lifelong keepsake — so here is plainly where the photo goes today and what we commit to."}
+                {pick(content.privacyBody, isAr)}
               </p>
             </div>
 
             {/* 4 Verifiable Privacy Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6">
-              {PRIVACY_PILLARS.map((pillar, index) => {
-                const Icon = pillar.icon;
+              {content.pillars.map((pillar, index) => {
+                const style = PILLAR_STYLES[index % PILLAR_STYLES.length];
+                const Icon = style.icon;
                 return (
                   <motion.div
                     key={pillar.id}
@@ -257,17 +106,17 @@ export default function PrivacyAndFaqSection() {
                     className="glass-card-inner rounded-2xl p-4 xl:p-5 flex flex-col gap-3 xl:gap-3.5 text-start border-white/10 bg-slate-950/55"
                   >
                     <div
-                      className={`w-10 h-10 xl:w-11 xl:h-11 rounded-2xl border flex items-center justify-center shrink-0 ${pillar.accentClass}`}
+                      className={`w-10 h-10 xl:w-11 xl:h-11 rounded-2xl border flex items-center justify-center shrink-0 ${style.accentClass}`}
                     >
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
 
                     <div className="space-y-1.5">
                       <h3 className="text-sm lg:text-base xl:text-lg font-bold font-editorial text-white leading-snug">
-                        {isAr ? pillar.titleAr : pillar.titleEn}
+                        {pick(pillar.title, isAr)}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        {isAr ? pillar.descAr : pillar.descEn}
+                        {pick(pillar.body, isAr)}
                       </p>
                     </div>
                   </motion.div>
@@ -354,53 +203,35 @@ business days after draft approval and print start — confirmed on WhatsApp.
             <div className="inline-flex items-center gap-2 text-cyan-300">
               <HelpCircle className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
               <span className="text-sm font-semibold text-cyan-200/95">
-                {isAr ? 'أسئلة تهم كل أم وأب' : 'Answers Parents Ask First'}
+                {pick(content.eyebrow, isAr)}
               </span>
             </div>
 
             <h3 className="text-2xl sm:text-3xl xl:text-4xl font-extrabold font-editorial leading-tight text-white text-balance">
-              {isAr ? (
-                <>
-                  كل إجابة واضحة{' '}
-                  <span className="text-magical">قبل ما تطلب</span>
-                </>
-              ) : (
-                <>
-                  Clear Answers{' '}
-                  <span className="text-magical">Before You Order</span>
-                </>
-              )}
+              {pick(content.title.before, isAr)}{' '}<span className="text-magical">{pick(content.title.accent, isAr)}</span>
             </h3>
 
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              {isAr
-                ? 'جمعنالك أهم 6 أسئلة بتسألها العائلات عن خصوصية الصور، جودة الرسومات، سرعة الشحن، وطرق الدفع — بإجابات صريحة ومباشرة.'
-                : 'Straightforward answers to the 6 questions families care about most — photo privacy, likeness, delivery estimates, payment, and languages.'}
+              {pick(content.subtitle, isAr)}
             </p>
 
             <div className="glass-card-inner rounded-2xl p-4 sm:p-5 space-y-2.5 border-white/10 bg-slate-950/50">
               <div className="flex items-center gap-2.5 text-xs sm:text-sm text-emerald-200 font-medium">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                 <span>
-                  {isAr
-                    ? 'حالياً الصورة على جهازك — التفاصيل في الخصوصية'
-                    : 'Photo currently stays on your device — see Privacy'}
+                  {pick(content.trustLines[0], isAr)}
                 </span>
               </div>
               <div className="flex items-center gap-2.5 text-xs sm:text-sm text-cyan-200 font-medium">
                 <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
                 <span>
-                  {isAr
-                    ? 'مراجعة كاملة للمسودة مع تعديلات مجانية قبل الطباعة'
-                    : 'Full draft review with free tweaks before printing'}
+                  {pick(content.trustLines[1], isAr)}
                 </span>
               </div>
               <div className="flex items-center gap-2.5 text-xs sm:text-sm text-purple-200 font-medium">
                 <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0" aria-hidden="true" />
                 <span>
-                  {isAr
-                    ? 'عربي • إنجليزي • نسخ ثنائية اللغة'
-                    : 'Arabic • English • Bilingual editions'}
+                  {pick(content.trustLines[2], isAr)}
                 </span>
               </div>
             </div>
@@ -414,8 +245,8 @@ business days after draft approval and print start — confirmed on WhatsApp.
               defaultValue="faq-privacy"
               className="space-y-3.5"
             >
-              {FAQ_ITEMS.map((item) => {
-                const Icon = item.icon;
+              {content.items.map((item, itemIndex) => {
+                const Icon = FAQ_ICONS[itemIndex % FAQ_ICONS.length];
                 return (
                   <AccordionItem
                     key={item.id}
@@ -432,10 +263,10 @@ business days after draft approval and print start — confirmed on WhatsApp.
                         </span>
                         <span className="flex flex-col items-start gap-1 min-w-0">
                           <span className="text-xs sm:text-xs font-semibold text-cyan-300/90">
-                            {isAr ? item.badgeAr : item.badgeEn}
+                            {pick(item.badge, isAr)}
                           </span>
                           <span className="text-sm sm:text-base font-bold font-editorial text-white leading-snug">
-                            {isAr ? item.questionAr : item.questionEn}
+                            {pick(item.question, isAr)}
                           </span>
                         </span>
                       </span>
@@ -443,7 +274,7 @@ business days after draft approval and print start — confirmed on WhatsApp.
 
                     <AccordionContent className="pb-5 pt-1 text-start">
                       <div className="pt-3 border-t border-white/10 text-sm sm:text-base text-slate-300 leading-relaxed">
-                        {isAr ? item.answerAr : item.answerEn}
+                        {pick(item.answer, isAr)}
                       </div>
                     </AccordionContent>
                   </AccordionItem>

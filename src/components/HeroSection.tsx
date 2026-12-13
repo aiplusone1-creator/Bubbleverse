@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -16,52 +16,28 @@ import BubbleButton from './BubbleButton';
 import Header from './Header';
 import TiltBookCard from '@/components/ui/TiltBookCard';
 import { useLanguage } from '@/hooks/useLanguage';
-import {
-  DEFAULT_HERO_BOOKS,
-  getShowcaseConfig,
-  type HeroBookSlide,
-} from '@/lib/showcaseConfig';
+import { DEFAULT_HERO_BOOKS, type HeroBookSlide } from '@/lib/showcaseConfig';
+import { DEFAULT_HOMEPAGE_CONTENT, pick, type HomepageContent } from '@/features/siteContent/homepageContent';
 
 interface HeroSectionProps {
   onStartCreating: () => void;
+  content?: HomepageContent;
   showMascot?: boolean;
   onToggleMascot?: () => void;
 }
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-function readHeroBooks(): HeroBookSlide[] {
-  const slides = getShowcaseConfig().heroBooks;
-  return Array.isArray(slides) && slides.length > 0 ? slides : DEFAULT_HERO_BOOKS;
-}
-
-const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
+const HeroSection = ({ onStartCreating, content = DEFAULT_HOMEPAGE_CONTENT }: HeroSectionProps) => {
+  const hero = content.hero;
   const { isRTL, language } = useLanguage();
   const navigate = useNavigate();
   const shouldReduceMotion = Boolean(useReducedMotion());
   const isAr = language === 'ar';
 
-  const [heroBooks, setHeroBooks] = useState<HeroBookSlide[]>(() => readHeroBooks());
+  const heroBooks: HeroBookSlide[] = content.showcase.heroBooks.length > 0 ? content.showcase.heroBooks : DEFAULT_HERO_BOOKS;
   const [[activeIndex, direction], setSlide] = useState<[number, number]>([0, 1]);
 
-  // Live-sync hero slides whenever Admin Showcase updates config
-  useEffect(() => {
-    const syncSlides = () => {
-      const latest = readHeroBooks();
-      setHeroBooks(latest);
-      setSlide(([currentIdx, currentDir]) => [
-        currentIdx >= latest.length ? 0 : currentIdx,
-        currentDir,
-      ]);
-    };
-
-    window.addEventListener('bubbleverse:showcase-updated', syncSlides);
-    window.addEventListener('storage', syncSlides);
-    return () => {
-      window.removeEventListener('bubbleverse:showcase-updated', syncSlides);
-      window.removeEventListener('storage', syncSlides);
-    };
-  }, []);
 
   const totalSlides = heroBooks.length;
   const safeIndex = totalSlides > 0 ? activeIndex % totalSlides : 0;
@@ -160,17 +136,8 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
     },
   };
 
-  const trustHighlights = isAr
-    ? [
-        { icon: ShieldCheck, text: 'مراجعة المسودة ', accent: '100%', suffix: ' قبل الطباعة' },
-        { icon: Languages, text: 'قصص بالعربي أو الإنجليزي', accent: '', suffix: '' },
-        { icon: BookMarked, text: 'غلاف مقوى فاخر أو نسخة رقمية', accent: '', suffix: '' },
-      ]
-    : [
-        { icon: ShieldCheck, text: '', accent: '100%', suffix: ' Draft Approval Before Print' },
-        { icon: Languages, text: 'English & Arabic Editions', accent: '', suffix: '' },
-        { icon: BookMarked, text: 'Luxury Hardcover or Digital', accent: '', suffix: '' },
-      ];
+  const trustIcons = [ShieldCheck, Languages, BookMarked];
+  const trustHighlights = hero.trust.map((text, i) => ({ icon: trustIcons[i] ?? ShieldCheck, text: pick(text, isAr) }));
 
   const activeTitle = isAr ? activeBook.titleAr : activeBook.titleEn;
   const activeBadge = isAr ? activeBook.badgeAr : activeBook.badgeEn;
@@ -197,9 +164,7 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
           <motion.div {...reveal(0.05)} className="inline-flex items-center gap-2 text-primary">
             <Sparkles className="w-5 h-5 lg:w-6 lg:h-6 text-primary shrink-0" aria-hidden="true" />
             <span className="text-xs sm:text-sm lg:text-base font-semibold text-cyan-200/95">
-              {isAr
-                ? 'حكاية مرسومة مستوحاة من ملامح طفلك'
-                : "Handcrafted Around Your Child's Real Smile"}
+              {pick(hero.eyebrow, isAr)}
             </span>
           </motion.div>
 
@@ -207,28 +172,14 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
             {...reveal(0.12)}
             className="text-[clamp(2.1rem,4.1vw,4.35rem)] font-extrabold leading-[1.13] font-editorial text-white text-balance max-w-[16ch] mx-auto md:mx-0 md:max-w-none"
           >
-            {isAr ? (
-              <>
-                خلّي طفلك{' '}
-                <span className="text-magical">بطل حكايته</span>{' '}
-                بشكله واسمه الحقيقي!
-              </>
-            ) : (
-              <>
-                Make Your Child the{' '}
-                <span className="text-magical">Real Hero</span>{' '}
-                of Their Own Story!
-              </>
-            )}
+            {pick(hero.title.before, isAr)}{' '}<span className="text-magical">{pick(hero.title.accent, isAr)}</span>{' '}{pick(hero.title.after, isAr)}
           </motion.h1>
 
           <motion.p
             {...reveal(0.2)}
             className="text-sm sm:text-base lg:text-xl text-slate-300 max-w-xl lg:max-w-2xl mx-auto md:mx-0 leading-relaxed"
           >
-            {isAr
-              ? 'من صورة واحدة بس على موبايلك، بنحوّل طفلك لبطل كتاب مصوّر فاخر يفضل ذكرى عمره كله — وبتشوف المسودة كاملة وتوافق عليها قبل ما نطبع.'
-              : 'From one simple phone photo, we illustrate your little one into a luminous hardcover keepsake — and you approve every single page before we ever print.'}
+            {pick(hero.subtitle, isAr)}
           </motion.p>
 
           {/* One primary CTA (create); catalog demoted to a quiet text link */}
@@ -243,7 +194,7 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
               className="w-full sm:w-auto min-h-[44px] xl:min-h-[54px] px-5 lg:px-7 xl:px-8 py-2.5 xl:py-3.5 text-sm lg:text-base gap-2 whitespace-nowrap shadow-[0_0_28px_rgba(0,217,255,0.4)]"
             >
               <Wand2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{isAr ? 'صمّم قصتك من الصفر' : 'Create Custom Story'}</span>
+              <span>{pick(hero.ctaLabel, isAr)}</span>
               <ArrowRight
                 className={`w-4 h-4 shrink-0 ${isRTL ? 'rotate-180' : ''}`}
                 aria-hidden="true"
@@ -252,16 +203,16 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
 
             <button
               type="button"
-              onClick={() => navigate('/stories')}
+              onClick={() => navigate(hero.secondaryLink || '/stories')}
               className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm font-semibold text-cyan-200/90 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full"
             >
               <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{isAr ? 'أو تصفح مكتبة القصص' : 'or explore the story catalog'}</span>
+              <span>{pick(hero.secondaryLabel, isAr)}</span>
             </button>
           </motion.div>
 
           <motion.p {...reveal(0.32)} className="text-sm font-semibold text-cyan-200/90">
-            {isAr ? 'ابتداءً من 250 جنيه — وبتوافق على المسودة كاملة قبل الطباعة' : 'From 250 EGP — approve the full draft before printing'}
+            {pick(hero.priceLine, isAr)}
           </motion.p>
 
 {/* Trust highlights: one quiet line instead of three cards */}
@@ -272,13 +223,9 @@ const HeroSection = ({ onStartCreating }: HeroSectionProps) => {
             {trustHighlights.map((item) => {
               const Icon = item.icon;
               return (
-                <li key={`${item.text}-${item.accent}-${item.suffix}`} className="inline-flex items-center gap-1.5">
+                <li key={item.text} className="inline-flex items-center gap-1.5">
                   <Icon className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-                  <span>
-                    {item.text}
-                    {item.accent && <span className="font-numeric font-bold text-primary">{item.accent}</span>}
-                    {item.suffix}
-                  </span>
+                  <span>{item.text}</span>
                 </li>
               );
             })}

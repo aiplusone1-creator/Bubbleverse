@@ -1,40 +1,22 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { BookHeart, MoonStar, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
+import { DEFAULT_HOMEPAGE_CONTENT, pick, type HomepageContent } from '@/features/siteContent/homepageContent';
 
 /**
  * Warm, light section that breaks the all-dark homepage rhythm and shows
  * the moment the product is really for: a parent reading the story with
  * their child. Copy stays bilingual; pricing elsewhere is EGP only.
  */
-const WarmReadingSection = () => {
+const WarmReadingSection = ({ content = DEFAULT_HOMEPAGE_CONTENT.warm }: { content?: HomepageContent['warm'] }) => {
   const { language, isRTL } = useLanguage();
   const isAr = language === 'ar';
   const shouldReduceMotion = Boolean(useReducedMotion());
 
-  const points = [
-    {
-      icon: BookHeart,
-      title: isAr ? 'ذكرى بتفضل معاه' : 'A keepsake that lasts',
-      body: isAr
-        ? 'كتاب باسمه وملامحه، يرجعله وهو كبير ويفتكر إنه كان البطل.'
-        : 'A book with their name and face, to rediscover years later as the hero.',
-    },
-    {
-      icon: MoonStar,
-      title: isAr ? 'حكاية قبل النوم' : 'A bedtime ritual',
-      body: isAr
-        ? 'قصة هادية ومبهجة تخلي وقت القراءة أحلى وقت في اليوم.'
-        : 'A gentle, joyful story that makes reading time the best part of the day.',
-    },
-    {
-      icon: Sparkles,
-      title: isAr ? 'ثقة بتكبر معاه' : 'Confidence that grows',
-      body: isAr
-        ? 'لما الطفل يشوف نفسه بطل، بيصدق إنه يقدر يعمل أي حاجة.'
-        : 'When a child sees themselves as the hero, they believe they can do anything.',
-    },
-  ];
+  const pointIcons = [BookHeart, MoonStar, Sparkles];
+  const points = content.points.map((point, i) => ({
+    icon: pointIcons[i] ?? Sparkles, title: pick(point.title, isAr), body: pick(point.body, isAr),
+  }));
 
   return (
     <section
@@ -52,12 +34,8 @@ const WarmReadingSection = () => {
               className="relative h-72 sm:h-96 lg:h-full lg:min-h-[30rem]"
             >
               <img
-                src="/showcase/reviews/review-seif.webp"
-                alt={
-                  isAr
-                    ? 'أم مصرية تقرأ قصة مصوّرة مع ابنها والفقاعات تخرج من صفحات الكتاب'
-                    : 'An Egyptian mother reading a personalized storybook with her son as bubbles float from the pages'
-                }
+                src={content.image}
+                alt={pick(content.imageAlt, isAr)}
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
@@ -77,17 +55,13 @@ const WarmReadingSection = () => {
                 className="space-y-3"
               >
                 <p className="text-sm font-bold uppercase tracking-[0.18em] text-amber-700">
-                  {isAr ? 'اللحظة اللي بنعملها عشانها' : 'The moment we make it for'}
+                  {pick(content.eyebrow, isAr)}
                 </p>
                 <h2 className="font-editorial text-3xl font-extrabold leading-tight text-balance sm:text-4xl">
-                  {isAr
-                    ? 'مش مجرد كتاب… دي اللحظة اللي عينيه هتلمع فيها'
-                    : 'Not just a book — the moment their eyes light up'}
+                  {pick(content.title, isAr)}
                 </h2>
                 <p className="leading-relaxed text-slate-700">
-                  {isAr
-                    ? 'أول ما يفتح الكتاب ويلاقي نفسه البطل، هتحس إن كل صفحة اتعملت عشانه هو بس. إحنا بنصمم الحكاية، وانت بتعيش اللحظة معاه.'
-                    : 'The first time they open the book and find themselves as the hero, every page feels made only for them. We craft the story; you live the moment together.'}
+                  {pick(content.body, isAr)}
                 </p>
               </motion.div>
 

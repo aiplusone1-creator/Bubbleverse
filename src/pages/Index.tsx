@@ -15,6 +15,8 @@ const StoryWizard = lazy(() => import('../components/StoryWizard'));
 import { useMascotVisibility } from '@/hooks/useMascotVisibility';
 import { useLanguage } from '@/hooks/useLanguage';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useHomepageContent } from '@/features/siteContent/siteContentService';
+import { useAuth } from '@/hooks/useAuth';
 
 const Index = () => {
   const [params, setParams] = useSearchParams();
@@ -23,6 +25,8 @@ const Index = () => {
   const { isRTL, language } = useLanguage();
   usePageMeta(language === 'ar' ? 'بابل فيرس — قصص أطفال مصورة مخصصة لطفلك' : 'Bubbleverse — Personalized Illustrated Children\'s Stories', language === 'ar' ? 'قصة مصورة مخصصة باسم طفلك وبطل مستوحى من ملامحه: رقمية 250 جنيه، مطبوعة 490/740 جنيه. مراجعة مسودة قبل الطباعة وتوصيل داخل مصر.' : 'A personalized illustrated storybook starring your child: digital 250 EGP, printed 490/740 EGP. Draft approval before printing, delivery within Egypt.');
   const shouldReduceMotion = Boolean(useReducedMotion());
+  const { isAdmin } = useAuth();
+  const content = useHomepageContent(params.get('preview') === 'draft' && isAdmin);
 
   const openWizard = () => {
     setShowWizard(true);
@@ -58,26 +62,31 @@ const Index = () => {
               transition={viewTransition}
             >
               {/* 1. Hero Funnel */}
-              <HeroSection onStartCreating={openWizard} />
+              {content.banner.enabled && content.banner.text.ar && (
+                <a href={content.banner.link || '#'} className="relative z-20 block bg-gradient-to-r from-cyan-500/25 via-purple-500/25 to-pink-500/25 border-b border-white/10 px-4 py-2.5 text-center text-sm font-semibold text-cyan-100">
+                  {language === 'ar' ? content.banner.text.ar : content.banner.text.en}
+                </a>
+              )}
+              <HeroSection onStartCreating={openWizard} content={content} />
 
               <Suspense fallback={<div aria-hidden="true" className="min-h-[40vh]" />}>
               {/* 2. Before / After Real Photo -> Storybook Hero */}
-              <CharacterControlShowcase />
+              <CharacterControlShowcase config={content.showcase} heading={content.transformation} />
 
               {/* 3. Featured Stories by Age / Gender + Career Adventures */}
-              <StoriesByAgeGender />
+              <StoriesByAgeGender content={content.stories} />
 
               {/* 4. How It Works (3 Steps) + 100% Draft Review Guarantee */}
-              <FeatureCards />
+              <FeatureCards content={content.features} />
 
               {/* 5. Warm light moment: reading the story together */}
-              <WarmReadingSection />
+              <WarmReadingSection content={content.warm} />
 
               {/* 6. Parent Testimonials + Closing Conversion CTA */}
-              <CustomerReviewsSection onStartCreating={openWizard} />
+              <CustomerReviewsSection onStartCreating={openWizard} config={content.showcase} closing={content.reviewsClosing} heading={content.reviewsHeading} />
 
               {/* 7. Child Photo Privacy & FAQ */}
-              <PrivacyAndFaqSection />
+              <PrivacyAndFaqSection content={content.faq} />
 
               </Suspense>
 

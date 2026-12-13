@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -12,11 +11,15 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
-import { getShowcaseConfig, CustomerReviewConfig } from '@/features/showcase/showcaseConfig';
+import { DEFAULT_SHOWCASE_CONFIG, type CustomerReviewConfig, type HomepageShowcaseConfig } from '@/features/showcase/showcaseConfig';
+import { DEFAULT_HOMEPAGE_CONTENT, pick, type HomepageContent } from '@/features/siteContent/homepageContent';
 import BubbleButton from '@/components/BubbleButton';
 
 interface CustomerReviewsSectionProps {
   onStartCreating?: () => void;
+  config?: HomepageShowcaseConfig;
+  closing?: HomepageContent['reviewsClosing'];
+  heading?: HomepageContent['reviewsHeading'];
 }
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -57,12 +60,14 @@ function getLocalizedParentName(rev: CustomerReviewConfig, isAr: boolean): strin
 
 export default function CustomerReviewsSection({
   onStartCreating,
+  config = DEFAULT_SHOWCASE_CONFIG,
+  closing = DEFAULT_HOMEPAGE_CONTENT.reviewsClosing,
+  heading = DEFAULT_HOMEPAGE_CONTENT.reviewsHeading,
 }: CustomerReviewsSectionProps) {
   const { language, isRTL } = useLanguage();
   const isAr = language === 'ar';
   const navigate = useNavigate();
   const shouldReduceMotion = Boolean(useReducedMotion());
-  const [config] = useState(() => getShowcaseConfig());
 
   const paymentMethods = isAr
     ? ['فودافون كاش (يدوي)', 'إنستاباي (يدوي)', 'تأكيد الطلب على واتساب']
@@ -90,28 +95,16 @@ export default function CustomerReviewsSection({
           <div className="inline-flex items-center justify-center gap-2.5 text-emerald-300">
             <Heart className="w-6 h-6 text-emerald-400 shrink-0" aria-hidden="true" />
             <span className="text-sm sm:text-base font-semibold text-emerald-200/95">
-              {isAr ? 'نماذج توضيحية لآراء الأهالي' : 'Sample Parent Reviews'}
+              {pick(heading.eyebrow, isAr)}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-editorial leading-tight text-white text-balance">
-            {isAr ? (
-              <>
-                نماذج توضيحية:{' '}
-                <span className="text-magical">كلام أمهات وآباء</span>
-              </>
-            ) : (
-              <>
-                Sample Reviews:{' '}
-                <span className="text-magical">What Parents Say</span>
-              </>
-            )}
+            {pick(heading.title.before, isAr)}{' '}<span className="text-magical">{pick(heading.title.accent, isAr)}</span>
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            {isAr
-              ? 'دي أمثلة توضيحية لشكل الآراء، مش تقييمات شراء موثّقة — هننشر آراء حقيقية موثّقة لما توصلنا.'
-              : 'These are illustrative sample reviews, not verified purchases — verified customer reviews will replace them as they arrive.'}
+            {pick(heading.subtitle, isAr)}
           </p>
         </motion.div>
 
@@ -250,7 +243,7 @@ export default function CustomerReviewsSection({
             <div className="inline-flex items-center justify-center gap-2.5 text-primary">
               <Sparkles className="w-6 h-6 text-primary shrink-0" aria-hidden="true" />
               <span className="text-sm sm:text-base font-semibold text-cyan-200">
-                {isAr ? 'هدية هتفضل ذكرى العمر كله' : 'A Keepsake They Will Treasure Forever'}
+                {pick(closing.eyebrow, isAr)}
               </span>
             </div>
 
@@ -269,18 +262,7 @@ export default function CustomerReviewsSection({
             </h2>
 
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              {isAr ? (
-                <>
-                  اختار حكايته دلوقتي أو صمّم قصة مخصوصة من الصفر — وبتراجع المسودة كاملة{' '}
-                  <span className="font-numeric font-bold text-white">100%</span> قبل الطباعة.
-                </>
-              ) : (
-                <>
-                  Pick their adventure today or craft a custom tale from scratch — with{' '}
-                  <span className="font-numeric font-bold text-white">100%</span> draft approval
-                  before we ever print.
-                </>
-              )}
+              {pick(closing.body, isAr)}
             </p>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 justify-center items-stretch sm:items-center pt-2">
@@ -291,7 +273,7 @@ export default function CustomerReviewsSection({
                 className="w-full sm:w-auto min-h-[46px] xl:min-h-[54px] px-5 lg:px-6 xl:px-8 py-2.5 lg:py-3 xl:py-3.5 text-sm xl:text-base gap-2 xl:gap-2.5 whitespace-nowrap shadow-[0_0_32px_rgba(0,217,255,0.4)]"
               >
                 <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{isAr ? 'تصفح مكتبة القصص' : 'Explore Story Catalog'}</span>
+                <span>{pick(closing.catalogLabel, isAr)}</span>
                 <ArrowRight
                   className={`w-4 h-4 shrink-0 ${isRTL ? 'rotate-180' : ''}`}
                   aria-hidden="true"
@@ -305,7 +287,7 @@ export default function CustomerReviewsSection({
                 className="w-full sm:w-auto min-h-[46px] xl:min-h-[54px] px-5 lg:px-6 xl:px-8 py-2.5 lg:py-3 xl:py-3.5 text-sm xl:text-base gap-2 xl:gap-2.5 whitespace-nowrap"
               >
                 <Wand2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{isAr ? 'صمّم قصتك من الصفر' : 'Create Custom Story'}</span>
+                <span>{pick(closing.createLabel, isAr)}</span>
               </BubbleButton>
             </div>
           </div>

@@ -11,18 +11,18 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
-import { DEFAULT_SHOWCASE_CONFIG, getShowcaseConfig } from '@/features/showcase/showcaseConfig';
+import { DEFAULT_SHOWCASE_CONFIG, type HomepageShowcaseConfig } from '@/features/showcase/showcaseConfig';
+import { DEFAULT_HOMEPAGE_CONTENT, pick, type HomepageContent } from '@/features/siteContent/homepageContent';
 
 const proofIcons = { expressions: Smile, angles: Compass, styles: Palette };
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-export default function CharacterControlShowcase() {
+export default function CharacterControlShowcase({ config = DEFAULT_SHOWCASE_CONFIG, heading = DEFAULT_HOMEPAGE_CONTENT.transformation }: { config?: HomepageShowcaseConfig; heading?: HomepageContent['transformation'] }) {
   const { language, isRTL } = useLanguage();
   const isAr = language === 'ar';
   const shouldReduceMotion = Boolean(useReducedMotion());
 
-  const [config] = useState(getShowcaseConfig);
   const faces = config.characterCards.find((card) => card.id === 'faces') ?? DEFAULT_SHOWCASE_CONFIG.characterCards[0];
   const cards = config.characterCards.filter((card) => card.id !== 'faces' && card.variations.length > 0);
   const [revealPercent, setRevealPercent] = useState(48);
@@ -69,22 +69,12 @@ export default function CharacterControlShowcase() {
           <div className="inline-flex items-center justify-center gap-2.5 text-primary">
             <Sparkles className="w-6 h-6 text-primary shrink-0" aria-hidden="true" />
             <span className="text-sm sm:text-base font-semibold text-cyan-200/95">
-              {isAr ? 'سحر التحوّل من أول نظرة' : 'See the Storybook Transformation'}
+              {pick(heading.eyebrow, isAr)}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-editorial leading-tight text-white text-balance">
-            {isAr ? (
-              <>
-                من صورة على موبايلك...{' '}
-                <span className="text-magical">لبطل في كتاب حقيقي!</span>
-              </>
-            ) : (
-              <>
-                From a Phone Snapshot...{' '}
-                <span className="text-magical">to a Storybook Star!</span>
-              </>
-            )}
+            {pick(heading.title.before, isAr)}{' '}<span className="text-magical">{pick(heading.title.accent, isAr)}</span>
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">

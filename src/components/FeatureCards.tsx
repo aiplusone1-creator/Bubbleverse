@@ -1,64 +1,27 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Camera, Eye, Gift, ShieldCheck, Wand2, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
+import { DEFAULT_HOMEPAGE_CONTENT, pick, type HomepageContent } from '@/features/siteContent/homepageContent';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-const FeatureCards = () => {
+const FeatureCards = ({ content = DEFAULT_HOMEPAGE_CONTENT.features }: { content?: HomepageContent['features'] }) => {
   const { language, isRTL } = useLanguage();
   const isAr = language === 'ar';
   const shouldReduceMotion = Boolean(useReducedMotion());
 
-  const steps = [
-    {
-      number: '01',
-      icon: Camera,
-      accentClass: 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300',
-      badgeClass: 'text-cyan-300',
-      titleAr: 'اختار القصة وارفع صورة',
-      titleEn: 'Pick a Story & Add a Photo',
-      descAr:
-        'اختار المغامرة اللي شبه طفلك، اكتب اسمه وعمره، وارفع صورة واحدة واضحة لوشه الجميل من موبايلك.',
-      descEn:
-        'Choose the adventure they will adore, add their name and age, and upload one clear photo right from your phone.',
-    },
-    {
-      number: '02',
-      icon: Eye,
-      accentClass: 'bg-purple-500/15 border-purple-400/35 text-purple-300',
-      badgeClass: 'text-purple-300',
-      titleAr: 'راجع المسودة ووافق عليها',
-      titleEn: 'Review & Approve Your Draft',
-      descAr:
-        'بنرسم بطلاً مستوحى من ملامح طفلك ونبعتلك المسودة تراجع كل صفحة براحتك وتطلب أي تعديل قبل ما نطبع.',
-      descEn:
-        'We illustrate your child into every spread and send you the complete draft so you can review and tweak freely before printing.',
-    },
-    {
-      number: '03',
-      icon: Gift,
-      accentClass: 'bg-pink-500/15 border-pink-400/35 text-pink-300',
-      badgeClass: 'text-pink-300',
-      titleAr: 'طباعة فاخرة لباب البيت',
-      titleEn: 'Heirloom Print to Your Door',
-      descAr:
-        'أول ما توافق على المسودة، بنطبع الكتاب بغلاف مقوى فاخر وألوان زاهية ونوصّله لحد عندك — أو تستلم النسخة الرقمية فوراً.',
-      descEn:
-        'Once you love every single page, we print your hardcover keepsake with vivid colors and ship it to your door — or deliver an instant digital copy.',
-    },
+  const stepIcons = [Camera, Eye, Gift];
+  const stepStyles = [
+    { accentClass: 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300', badgeClass: 'text-cyan-300' },
+    { accentClass: 'bg-purple-500/15 border-purple-400/35 text-purple-300', badgeClass: 'text-purple-300' },
+    { accentClass: 'bg-pink-500/15 border-pink-400/35 text-pink-300', badgeClass: 'text-pink-300' },
   ];
+  const steps = content.steps.map((step, i) => ({
+    number: step.id, icon: stepIcons[i] ?? Camera, ...stepStyles[i % stepStyles.length],
+    title: pick(step.title, isAr), desc: pick(step.body, isAr),
+  }));
 
-  const guaranteePoints = isAr
-    ? [
-        'بتراجع المسودة كاملة وتوافق عليها قبل الطباعة',
-        'تعديلات مرنة لحد ما تطمن وتفرح بالنتيجة',
-        'مفيش أي مفاجآت — اللي بتوافق عليه هو اللي بيوصلك',
-      ]
-    : [
-        'Preview every illustrated page before printing',
-        'Flexible tweaks until every smile feels just right',
-        'Zero surprises — what you approve is what arrives',
-      ];
+  const guaranteePoints = content.guaranteePoints.map((point) => pick(point, isAr));
 
   return (
     <section
@@ -77,28 +40,16 @@ const FeatureCards = () => {
           <div className="inline-flex items-center justify-center gap-2.5 text-primary">
             <Wand2 className="w-6 h-6 text-primary shrink-0" aria-hidden="true" />
             <span className="text-sm sm:text-base font-semibold text-cyan-200/95">
-              {isAr ? 'إزاي بتعمل قصتك؟' : 'How It Works'}
+              {pick(content.eyebrow, isAr)}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-editorial leading-tight text-white text-balance">
-            {isAr ? (
-              <>
-                في <span className="font-numeric text-magical">3</span> خطوات بسيطة...{' '}
-                <span className="text-magical">حكاية طفلك جاهزة!</span>
-              </>
-            ) : (
-              <>
-                <span className="font-numeric text-magical">3</span> Simple Steps to{' '}
-                <span className="text-magical">Their Forever Book</span>
-              </>
-            )}
+            {pick(content.title.before, isAr)}{' '}<span className="text-magical">{pick(content.title.accent, isAr)}</span>
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            {isAr
-              ? 'سهّلنا عليك كل حاجة من أول اختيار القصة لحد ما طفلك يفتحها ويبتسم — وخطوة بخطوة معاك لحد باب البيت.'
-              : 'Simple from start to unboxing — share a photo, approve every page, and watch your child beam when their book arrives.'}
+            {pick(content.subtitle, isAr)}
           </p>
         </motion.div>
 
@@ -135,10 +86,10 @@ const FeatureCards = () => {
 
                   <div className="space-y-2 lg:space-y-2.5">
                     <h3 className="text-lg lg:text-xl xl:text-2xl font-bold font-editorial text-white leading-snug">
-                      {isAr ? step.titleAr : step.titleEn}
+                      {step.title}
                     </h3>
                     <p className="text-sm xl:text-base text-slate-300 leading-relaxed">
-                      {isAr ? step.descAr : step.descEn}
+                      {step.desc}
                     </p>
                   </div>
                 </div>
@@ -163,22 +114,10 @@ const FeatureCards = () => {
 
               <div className="space-y-2">
                 <h3 className="text-xl sm:text-2xl font-extrabold font-editorial text-white leading-snug">
-                  {isAr ? (
-                    <>
-                      ضمان مراجعة المسودة{' '}
-                      <span className="font-numeric text-emerald-300">100%</span> قبل الطباعة
-                    </>
-                  ) : (
-                    <>
-                      <span className="font-numeric text-emerald-300">100%</span> Draft Review
-                      Guarantee Before Printing
-                    </>
-                  )}
+                  {pick(content.guaranteeTitle.before, isAr)}{' '}<span className="font-numeric text-emerald-300">{pick(content.guaranteeTitle.accent, isAr)}</span>{' '}{pick(content.guaranteeTitle.after, isAr)}
                 </h3>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  {isAr
-                    ? 'حقك تشوف المسودة كاملة صفحة صفحة وتطمن لكل تفصيلة قبل ما ندخل المطبعة. رضاك وفرحة طفلك أهم حاجة عندنا.'
-                    : 'You review every single illustrated page first and approve your child’s likeness before we ever start printing. Zero risk, pure joy.'}
+                  {pick(content.guaranteeBody, isAr)}
                 </p>
               </div>
             </div>
