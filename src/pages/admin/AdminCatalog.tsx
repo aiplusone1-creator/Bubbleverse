@@ -544,7 +544,7 @@ export default function AdminCatalog() {
                 >
                   {/* Cover Preview */}
                   <div className="relative h-52 bg-slate-950/90 overflow-hidden">
-                    <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                    <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                       src={story.coverImage}
                       alt={primaryTitle}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -718,7 +718,7 @@ export default function AdminCatalog() {
                 {/* Cover Upload & Quick Presets */}
                 <div className="glass-card-inner p-4 space-y-3">
                   <div className="flex flex-col sm:flex-row gap-4 items-center">
-                    <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                    <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                       src={editing.coverImage || '/artwork/career-astronaut.webp'}
                       alt={isAr ? 'معاينة الغلاف' : 'Cover preview'}
                       className="w-28 h-28 rounded-2xl object-cover border border-cyan-400/35 shrink-0 bg-slate-950"
@@ -772,7 +772,7 @@ export default function AdminCatalog() {
                             }`}
                             aria-label={preset}
                           >
-                            <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }} src={preset} alt="" className="w-full h-full object-cover" />
+                            <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }} src={preset} alt="" className="w-full h-full object-cover" />
                           </button>
                         ))}
                       </div>

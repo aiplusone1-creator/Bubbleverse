@@ -409,19 +409,19 @@ export default function TrackOrder() {
                   </div>
 
                   <div className="text-start sm:text-end space-y-1 font-numeric">
-                    <p className="text-xs text-slate-400">
+                    <p className="text-sm text-slate-400">
                       {language === 'ar' ? 'إجمالي الطلب' : 'Total Amount'}
                     </p>
                     <p className="text-lg font-extrabold text-white">
                       {formatMoney(order.totalAmount, resolvedCurrency, language)}
                     </p>
                     {discountAmount > 0 && (
-                      <p className="text-xs text-emerald-300 font-semibold">
+                      <p className="text-sm text-emerald-300 font-semibold">
                         {language === 'ar' ? 'تم توفير: ' : 'Saved: '}
                         {formatMoney(discountAmount, resolvedCurrency, language)}
                       </p>
                     )}
-                    <p className="text-xs text-cyan-300 font-semibold">
+                    <p className="text-sm text-cyan-300 font-semibold">
                       {language === 'ar'
                         ? `العربون: ${formatMoney(order.depositAmount, resolvedCurrency, language)}`
                         : `Deposit: ${formatMoney(order.depositAmount, resolvedCurrency, language)}`}
@@ -498,7 +498,7 @@ export default function TrackOrder() {
                             >
                               {language === 'ar' ? step.labelAr : step.labelEn}
                             </h4>
-                            <p className="text-xs text-slate-400 leading-relaxed">
+                            <p className="text-sm text-slate-400 leading-relaxed">
                               {language === 'ar' ? step.descAr : step.descEn}
                             </p>
                           </div>
@@ -579,7 +579,7 @@ export default function TrackOrder() {
                               )}
                             </div>
 
-                            <p className="text-xs text-cyan-300">
+                            <p className="text-sm text-cyan-300">
                               {subtitleLabel} •{' '}
                               <span className="font-numeric">×{item.quantity}</span>
                               {gwp && retailVal > 0 && (

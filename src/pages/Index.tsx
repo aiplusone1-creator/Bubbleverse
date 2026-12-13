@@ -1,17 +1,17 @@
 import { useSearchParams } from 'react-router-dom';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import ImmersiveBackground from '../components/ImmersiveBackground';
 import InteractiveBub from '../components/InteractiveBub';
 import HeroSection from '../components/HeroSection';
-import CharacterControlShowcase from '../components/showcase/CharacterControlShowcase';
-import StoriesByAgeGender from '../components/showcase/StoriesByAgeGender';
-import FeatureCards from '../components/FeatureCards';
-import CustomerReviewsSection from '../components/showcase/CustomerReviewsSection';
-import WarmReadingSection from '../components/showcase/WarmReadingSection';
-import PrivacyAndFaqSection from '../components/showcase/PrivacyAndFaqSection';
+const CharacterControlShowcase = lazy(() => import('../components/showcase/CharacterControlShowcase'));
+const StoriesByAgeGender = lazy(() => import('../components/showcase/StoriesByAgeGender'));
+const FeatureCards = lazy(() => import('../components/FeatureCards'));
+const CustomerReviewsSection = lazy(() => import('../components/showcase/CustomerReviewsSection'));
+const WarmReadingSection = lazy(() => import('../components/showcase/WarmReadingSection'));
+const PrivacyAndFaqSection = lazy(() => import('../components/showcase/PrivacyAndFaqSection'));
 import Footer from '../components/Footer';
-import StoryWizard from '../components/StoryWizard';
+const StoryWizard = lazy(() => import('../components/StoryWizard'));
 import { useMascotVisibility } from '@/hooks/useMascotVisibility';
 import { useLanguage } from '@/hooks/useLanguage';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -60,6 +60,7 @@ const Index = () => {
               {/* 1. Hero Funnel */}
               <HeroSection onStartCreating={openWizard} />
 
+              <Suspense fallback={<div aria-hidden="true" className="min-h-[40vh]" />}>
               {/* 2. Before / After Real Photo -> Storybook Hero */}
               <CharacterControlShowcase />
 
@@ -78,6 +79,8 @@ const Index = () => {
               {/* 7. Child Photo Privacy & FAQ */}
               <PrivacyAndFaqSection />
 
+              </Suspense>
+
               <Footer showMascot={showMascot} onToggleMascot={setShowMascot} />
             </motion.div>
           ) : (
@@ -88,7 +91,9 @@ const Index = () => {
               exit={{ opacity: 0, x: slideOffset }}
               transition={viewTransition}
             >
-              <StoryWizard onBack={closeWizard} />
+              <Suspense fallback={<div role="status" aria-live="polite" className="min-h-[60vh] grid place-items-center text-sm text-slate-300">جاري التحميل… · Loading…</div>}>
+                <StoryWizard onBack={closeWizard} />
+              </Suspense>
             </motion.div>
           )}
         </AnimatePresence>

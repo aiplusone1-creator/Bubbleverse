@@ -132,7 +132,7 @@ const Profile = () => {
                 }}
               >
                 {user?.user_metadata?.avatar_url ? (
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={user.user_metadata.avatar_url}
                     alt="Profile"
                     className="w-full h-full rounded-full object-cover"

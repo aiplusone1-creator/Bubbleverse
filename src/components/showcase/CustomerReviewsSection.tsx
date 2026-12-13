@@ -164,11 +164,11 @@ export default function CustomerReviewsSection({
                           aria-hidden="true"
                         />
                       </div>
-                      <span className="text-[11px] lg:text-xs text-slate-400 block truncate">{city}</span>
+                      <span className="text-xs lg:text-xs text-slate-400 block truncate">{city}</span>
                     </div>
                   </div>
 
-                  <span className="text-[11px] lg:text-xs text-slate-400 font-numeric shrink-0">{dateText}</span>
+                  <span className="text-xs lg:text-xs text-slate-400 font-numeric shrink-0">{dateText}</span>
                 </div>
 
                 {/* Quote Body */}

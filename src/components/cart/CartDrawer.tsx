@@ -494,7 +494,7 @@ export default function CartDrawer() {
                         </span>
                       )}
                     </h3>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-sm text-slate-400">
                       {language === 'ar'
                         ? 'طلب سريع ومباشر بدون تسجيل حساب'
                         : 'Fast guest checkout — no account needed'}
@@ -547,7 +547,7 @@ export default function CartDrawer() {
 
                   {/* Dynamic Tier Milestones */}
                   {totalBooks > 0 ? (
-                    <div className="flex items-center justify-between gap-1 text-[11px] font-numeric">
+                    <div className="flex items-center justify-between gap-1 text-xs font-numeric">
                       <span
                         className={
                           totalBooks >= 1 ? 'text-cyan-300 font-semibold' : 'text-slate-500'
@@ -581,7 +581,7 @@ export default function CartDrawer() {
                       </span>
                     </div>
                   ) : (
-                    <div className="flex items-center justify-between text-[11px] font-numeric">
+                    <div className="flex items-center justify-between text-xs font-numeric">
                       <span className="text-cyan-300 font-semibold">
                         {language === 'ar'
                           ? `${paidItemCount} ${paidItemCount === 1 ? 'قطعة' : 'قطع'}`
@@ -608,17 +608,17 @@ export default function CartDrawer() {
                 <div className="px-5 py-3 bg-gradient-to-r from-cyan-950/75 via-purple-950/75 to-pink-950/60 border-b border-cyan-400/25 space-y-2">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-xl overflow-hidden border border-cyan-300/40 bg-slate-900 shrink-0 shadow-md shadow-cyan-500/20">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={gwpConfig.coverImage || '/artwork/merch-plush.webp'}
                         alt={language === 'ar' ? gwpConfig.titleAr : gwpConfig.titleEn}
                         className="w-full h-full object-cover"
                       />
                     </div>
                     <div className="flex-1 min-w-0 space-y-1">
-                      <p className="text-xs font-bold text-white leading-snug">
+                      <p className="text-sm font-bold text-white leading-snug">
                         {language === 'ar' ? gwpStatus.messageAr : gwpStatus.messageEn}
                       </p>
-                      <p className="text-[11px] text-cyan-200/85 font-numeric">
+                      <p className="text-sm text-cyan-200/85 font-numeric">
                         {language === 'ar'
                           ? `قيمة الهدية: ${gwpConfig.retailValueEgp} ج.م`
                           : `Gift Value: ${gwpConfig.retailValueEgp} EGP`}
@@ -697,19 +697,19 @@ export default function CartDrawer() {
                       >
                         <div className="flex items-start gap-3">
                           <div className="w-16 h-16 rounded-xl overflow-hidden bg-slate-900 border border-emerald-300/45 shrink-0 shadow-md relative">
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={gwpConfig.coverImage || '/artwork/merch-plush.webp'}
                               alt={language === 'ar' ? gwpConfig.titleAr : gwpConfig.titleEn}
                               className="w-full h-full object-cover"
                             />
-                            <span className="absolute bottom-1 inset-x-1 text-center rounded-md bg-emerald-500/90 text-slate-950 text-[10px] font-extrabold py-0.5 leading-none">
+                            <span className="absolute bottom-1 inset-x-1 text-center rounded-md bg-emerald-500/90 text-slate-950 text-xs font-extrabold py-0.5 leading-none">
                               {language === 'ar' ? 'مجانية' : 'FREE'}
                             </span>
                           </div>
 
                           <div className="flex-1 min-w-0 space-y-1">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold">
+                              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
                                 <Gift className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                                 <span>
                                   {language === 'ar'
@@ -724,7 +724,7 @@ export default function CartDrawer() {
                                     ? `كمية الهدية مقفلة ${gwpQty}`
                                     : `Locked gift quantity ${gwpQty}`
                                 }
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-400/35 text-emerald-200 text-[11px] font-extrabold font-numeric shrink-0"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-400/35 text-emerald-200 text-xs font-extrabold font-numeric shrink-0"
                               >
                                 <Lock className="w-3 h-3 text-emerald-300 shrink-0" />
                                 <span dir="ltr">×{gwpQty}</span>
@@ -737,7 +737,7 @@ export default function CartDrawer() {
                                 : `🎁 ${gwpConfig.titleEn}`}
                             </h4>
 
-                            <p className="text-[11px] text-cyan-200 font-medium">
+                            <p className="text-sm text-cyan-200 font-medium">
                               {language === 'ar'
                                 ? gwpConfig.variantLabelAr
                                 : gwpConfig.variantLabelEn}
@@ -784,7 +784,7 @@ export default function CartDrawer() {
                                 isMerch ? 'h-16' : 'h-20'
                               } rounded-xl overflow-hidden bg-slate-900 border border-white/10 shrink-0 shadow relative`}
                             >
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={item.coverImage}
                                 alt={itemTitle}
                                 className="w-full h-full object-cover"
@@ -822,7 +822,7 @@ export default function CartDrawer() {
 
                               {isMerch ? (
                                 <>
-                                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
+                                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs">
                                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 font-semibold">
                                       <Sparkles className="w-3 h-3 shrink-0" />
                                       <span>
@@ -842,7 +842,7 @@ export default function CartDrawer() {
                                   </div>
 
                                   {item.ribbonName?.trim() && (
-                                    <div className="inline-flex items-center gap-1.5 mt-1 px-2.5 py-1 rounded-lg bg-pink-500/15 border border-pink-400/30 text-pink-200 text-[11px] font-medium">
+                                    <div className="inline-flex items-center gap-1.5 mt-1 px-2.5 py-1 rounded-lg bg-pink-500/15 border border-pink-400/30 text-pink-200 text-xs font-medium">
                                       <Ribbon className="w-3.5 h-3.5 text-pink-300 shrink-0" />
                                       <span>
                                         {language === 'ar' ? 'شريط باسم: ' : 'Gift Ribbon: '}
@@ -853,7 +853,7 @@ export default function CartDrawer() {
                                 </>
                               ) : (
                                 <>
-                                  <p className="text-xs text-cyan-300 font-semibold font-numeric">
+                                  <p className="text-sm text-cyan-300 font-semibold font-numeric">
                                     {item.format === 'hardcover_book'
                                       ? language === 'ar'
                                         ? `كتاب ورقي فاخر (${item.pagesCount || 15} صفحة)`
@@ -864,7 +864,7 @@ export default function CartDrawer() {
                                   </p>
 
                                   {/* Personalization, Co-Hero & Occasion Pills (Book-only) */}
-                                  <div className="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+                                  <div className="flex flex-wrap gap-1.5 pt-1 text-xs">
                                     <span className="px-2 py-0.5 rounded-lg bg-purple-500/15 border border-purple-400/25 text-purple-200">
                                       {language === 'ar' ? 'البطل: ' : 'Hero: '}
                                       <bdi>{item.childName}</bdi>
@@ -926,7 +926,7 @@ export default function CartDrawer() {
                                         : 'Matching Coloring Book'}
                                     </span>
                                   </span>
-                                  <span className="text-[11px] font-bold font-numeric shrink-0">
+                                  <span className="text-xs font-bold font-numeric shrink-0">
                                     {formatMultiCurrencyAddon(ADDON_PRICING.coloring, language)}
                                   </span>
                                 </div>
@@ -939,7 +939,7 @@ export default function CartDrawer() {
                                       {language === 'ar' ? 'علبة هدايا فاخرة' : 'Luxury Gift Box'}
                                     </span>
                                   </span>
-                                  <span className="text-[11px] font-bold font-numeric shrink-0">
+                                  <span className="text-xs font-bold font-numeric shrink-0">
                                     {formatMultiCurrencyAddon(ADDON_PRICING.giftBox, language)}
                                   </span>
                                 </div>
@@ -954,7 +954,7 @@ export default function CartDrawer() {
                                         : '24 Custom Hero Stickers'}
                                     </span>
                                   </span>
-                                  <span className="text-[11px] font-bold font-numeric shrink-0">
+                                  <span className="text-xs font-bold font-numeric shrink-0">
                                     {formatMultiCurrencyAddon(ADDON_PRICING.stickers, language)}
                                   </span>
                                 </div>
@@ -969,7 +969,7 @@ export default function CartDrawer() {
                                         : 'QR Audio Story Narration'}
                                     </span>
                                   </span>
-                                  <span className="text-[11px] font-bold font-numeric shrink-0">
+                                  <span className="text-xs font-bold font-numeric shrink-0">
                                     {formatMultiCurrencyAddon(ADDON_PRICING.audioStory, language)}
                                   </span>
                                 </div>
@@ -984,7 +984,7 @@ export default function CartDrawer() {
                                         : `Co-Hero Add-on${item.coHeroName ? ` (${item.coHeroName})` : ''}`}
                                     </span>
                                   </span>
-                                  <span className="text-[11px] font-bold font-numeric shrink-0">
+                                  <span className="text-xs font-bold font-numeric shrink-0">
                                     {formatMultiCurrencyAddon(ADDON_PRICING.coHero, language)}
                                   </span>
                                 </div>
@@ -1020,7 +1020,7 @@ export default function CartDrawer() {
                               <span className="text-sm font-extrabold text-white block">
                                 {formatMoney(itemTotalEgp, 'EGP', language)}
                               </span>
-                              <span className="text-[11px] text-slate-400 block">
+                              <span className="text-xs text-slate-400 block">
                               </span>
                             </div>
                           </div>
@@ -1053,7 +1053,7 @@ export default function CartDrawer() {
                               className="min-h-[52px] w-full px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-950/70 to-purple-950/70 hover:from-cyan-900/70 hover:to-purple-900/70 border border-cyan-400/40 hover:border-cyan-300 text-xs font-semibold text-white flex items-center justify-between gap-2.5 transition-colors cursor-pointer"
                             >
                               <span className="flex items-center gap-2.5 text-start min-w-0">
-                                <img
+                                <img loading="lazy" decoding="async"
                                   src={bubPlushUpsell.product.coverImage}
                                   alt={
                                     language === 'ar'
@@ -1068,7 +1068,7 @@ export default function CartDrawer() {
                                       ? 'أضف كورة Bub القطيفة (كلاسيك 20 سم)'
                                       : 'Add Bub Plush Ball (Classic 20cm)'}
                                   </span>
-                                  <span className="block text-[11px] text-cyan-200 font-numeric">
+                                  <span className="block text-xs text-cyan-200 font-numeric">
                                     {language === 'ar'
                                       ? `+${bubPlushUpsell.variant?.priceEgp ?? bubPlushUpsell.product.priceEgp} ج.م`
                                       : `+${bubPlushUpsell.variant?.priceEgp ?? bubPlushUpsell.product.priceEgp} EGP`}
@@ -1099,7 +1099,7 @@ export default function CartDrawer() {
                                       ? 'أضف علبة هدايا فاخرة للكتاب'
                                       : 'Add Luxury Gift Box to Book'}
                                   </span>
-                                  <span className="block text-[11px] text-purple-200/90 font-numeric">
+                                  <span className="block text-xs text-purple-200/90 font-numeric">
                                     {formatMultiCurrencyAddon(ADDON_PRICING.giftBox, language)}
                                   </span>
                                 </span>
@@ -1128,7 +1128,7 @@ export default function CartDrawer() {
                                       ? 'أضف 24 ستيكر مخصص للكتاب'
                                       : 'Add 24 Custom Stickers to Book'}
                                   </span>
-                                  <span className="block text-[11px] text-amber-200/90 font-numeric">
+                                  <span className="block text-xs text-amber-200/90 font-numeric">
                                     {formatMultiCurrencyAddon(ADDON_PRICING.stickers, language)}
                                   </span>
                                 </span>
@@ -1203,7 +1203,7 @@ export default function CartDrawer() {
                       {promoFeedback && (
                         <p
                           role={promoFeedback.type === 'error' ? 'alert' : 'status'}
-                          className={`text-xs flex items-center gap-1.5 ${
+                          className={`text-sm flex items-center gap-1.5 ${
                             promoFeedback.type === 'error'
                               ? 'text-red-300'
                               : 'text-emerald-300'
@@ -1340,7 +1340,7 @@ export default function CartDrawer() {
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-400">
+                    <p className="text-sm text-slate-400">
                       {totalBooks > 0
                         ? language === 'ar'
                           ? 'شامل الرسم المخصّص ومراجعة المسودة قبل الطباعة.'

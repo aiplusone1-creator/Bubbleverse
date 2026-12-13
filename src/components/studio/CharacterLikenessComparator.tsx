@@ -99,7 +99,7 @@ export const CharacterLikenessComparator: React.FC<CharacterLikenessComparatorPr
                   {childName} ({childGender === 'girl' ? (isAr ? 'بنت' : 'Girl') : (isAr ? 'ولد' : 'Boy')})
                 </Badge>
               </div>
-              <p className="text-xs text-slate-300 mt-0.5">
+              <p className="text-sm text-slate-300 mt-0.5">
                 {isAr
                   ? 'قارن صورة الطفل الأصلية مع بدائل ورقة الشخصية، واختر النسخة الأكثر شبهاً بملامحه.'
                   : 'Compare real reference photo with character sheets and lock the best likeness.'}
@@ -170,7 +170,7 @@ export const CharacterLikenessComparator: React.FC<CharacterLikenessComparatorPr
                       }`}
                     >
                       <div className="w-5 h-5 rounded-md overflow-hidden bg-slate-950 border border-white/20 shrink-0">
-                        <img src={cand.url} alt="" className="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src={cand.url} alt="" className="w-full h-full object-cover" />
                       </div>
                       <span className="font-numeric">
                         {isAr ? `بديل 0${idx + 1}` : `Candidate 0${idx + 1}`}
@@ -258,7 +258,7 @@ export const CharacterLikenessComparator: React.FC<CharacterLikenessComparatorPr
 
                 <div className="relative flex-1 min-h-[340px] max-h-[500px] rounded-xl overflow-hidden bg-slate-950 border border-white/10 flex items-center justify-center">
                   {childPhotoUrl ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={childPhotoUrl}
                       alt={`Real photo of ${childName}`}
                       style={{ transform: `scale(${photoZoom})` }}
@@ -266,14 +266,14 @@ export const CharacterLikenessComparator: React.FC<CharacterLikenessComparatorPr
                     />
                   ) : (
                     <div className="p-8 text-center space-y-2 text-slate-400">
-                      <p className="text-xs">
+                      <p className="text-sm">
                         {isAr
                           ? 'لم يتم رفع صورة مرجعية للطفل بعد في هذا الطلب.'
                           : 'No reference photo uploaded for this order yet.'}
                       </p>
                     </div>
                   )}
-                  <div className="absolute bottom-2.5 start-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-amber-400/30 text-[10px] text-amber-200 font-bold">
+                  <div className="absolute bottom-2.5 start-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-amber-400/30 text-xs text-amber-200 font-bold">
                     {isAr ? 'الوجه والشعر الطبيعي' : 'Natural Hair & Face'}
                   </div>
                 </div>
@@ -320,7 +320,7 @@ export const CharacterLikenessComparator: React.FC<CharacterLikenessComparatorPr
 
                 <div className="relative flex-1 min-h-[340px] max-h-[500px] rounded-xl overflow-hidden bg-slate-950 border border-white/10 flex items-center justify-center">
                   {currentCandidate?.url ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={currentCandidate.url}
                       alt={`Character sheet for ${childName}`}
                       style={{ transform: `scale(${sheetZoom})` }}
@@ -328,14 +328,14 @@ export const CharacterLikenessComparator: React.FC<CharacterLikenessComparatorPr
                     />
                   ) : (
                     <div className="p-8 text-center space-y-2 text-slate-400">
-                      <p className="text-xs">
+                      <p className="text-sm">
                         {isAr
                           ? 'اضغط على زر التوليد بالأعلى لإنشاء ورقة الشخصية.'
                           : 'Click Generate above to create the 3-pose character sheet.'}
                       </p>
                     </div>
                   )}
-                  <div className="absolute bottom-2.5 start-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-cyan-400/30 text-[10px] text-cyan-200 font-bold">
+                  <div className="absolute bottom-2.5 start-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-cyan-400/30 text-xs text-cyan-200 font-bold">
                     {isAr ? '3 وضعيات: أمامية، حركية، جانبية' : '3 Poses: Front, 3/4 Action, Profile'}
                   </div>
                 </div>
@@ -346,7 +346,7 @@ export const CharacterLikenessComparator: React.FC<CharacterLikenessComparatorPr
             <div className="relative w-full h-[460px] rounded-2xl overflow-hidden border border-cyan-400/40 bg-slate-950 select-none">
               {/* Background Layer: Character Sheet */}
               {currentCandidate?.url && (
-                <img
+                <img loading="lazy" decoding="async"
                   src={currentCandidate.url}
                   alt="Character Sheet"
                   className="absolute inset-0 w-full h-full object-contain"
@@ -361,7 +361,7 @@ export const CharacterLikenessComparator: React.FC<CharacterLikenessComparatorPr
                     clipPath: `polygon(0 0, ${sliderPos}% 0, ${sliderPos}% 100%, 0 100%)`,
                   }}
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={childPhotoUrl}
                     alt="Real Child Photo"
                     className="w-full h-full object-contain"

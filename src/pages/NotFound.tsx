@@ -88,7 +88,7 @@ const NotFound = () => {
             </p>
 
             {location.pathname && location.pathname !== '/' && (
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-400">
                 <span>{isAr ? 'المسار المطلوب: ' : 'Requested path: '}</span>
                 <code
                   dir="ltr"

@@ -133,12 +133,12 @@ export const DEFAULT_PRODUCTION_CHECKLIST: StudioProductionChecklist = {
 };
 
 export const DEFAULT_STORY_FALLBACK_IMAGES: readonly string[] = [
-  '/showcase/career/career-astronaut.jpg',
+  '/showcase/career/career-astronaut.webp',
   '/bubble-books/space.webp',
   '/bubble-books/jungle.webp',
   '/bubble-books/ocean.webp',
-  '/catalog/bedtime-magic.jpg',
-  '/catalog/dinosaur-valley.jpg',
+  '/catalog/bedtime-magic.webp',
+  '/catalog/dinosaur-valley.webp',
 ];
 
 const KDP_COMPOSITION_DIRECTIVE =

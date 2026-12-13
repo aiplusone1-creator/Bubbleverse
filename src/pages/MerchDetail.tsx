@@ -441,7 +441,7 @@ export default function MerchDetail() {
                 {/* Top Floating Badges */}
                 <div className="absolute top-2.5 lg:top-3.5 inset-x-2.5 lg:inset-x-3.5 z-20 flex items-center justify-between gap-2 pointer-events-none">
                   {localizedBadge ? (
-                    <span className="inline-flex items-center gap-1 lg:gap-1.5 px-2.5 py-1 lg:px-3 lg:py-1.5 rounded-full text-[11px] lg:text-xs font-bold bg-slate-950/80 backdrop-blur-md border border-cyan-400/40 text-cyan-200 shadow-lg">
+                    <span className="inline-flex items-center gap-1 lg:gap-1.5 px-2.5 py-1 lg:px-3 lg:py-1.5 rounded-full text-xs lg:text-xs font-bold bg-slate-950/80 backdrop-blur-md border border-cyan-400/40 text-cyan-200 shadow-lg">
                       <Sparkles className="w-3 h-3 lg:w-3.5 lg:h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
                       <span>{localizedBadge}</span>
                     </span>
@@ -450,7 +450,7 @@ export default function MerchDetail() {
                   )}
 
                   {compareAtSavingsPct !== null && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 lg:px-3 lg:py-1.5 rounded-full text-[11px] lg:text-xs font-extrabold bg-pink-500/90 text-white shadow-lg font-numeric">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 lg:px-3 lg:py-1.5 rounded-full text-xs lg:text-xs font-extrabold bg-pink-500/90 text-white shadow-lg font-numeric">
                       <Tag className="w-3 h-3 lg:w-3.5 lg:h-3.5 shrink-0" aria-hidden="true" />
                       <span>
                         {language === 'ar'
@@ -649,7 +649,7 @@ export default function MerchDetail() {
 
                   <span
                     dir="ltr"
-                    className="inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300"
+                    className="inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-slate-300"
                   >
                     SKU: {activeSku}
                   </span>
@@ -665,7 +665,7 @@ export default function MerchDetail() {
                         <Gift className="w-5 h-5 text-emerald-300" aria-hidden="true" />
                       </div>
                       <div className="space-y-1 min-w-0">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-300">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-300">
                           <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span>
                             {language === 'ar'
@@ -755,7 +755,7 @@ export default function MerchDetail() {
                               {variant.diameterCm ? (
                                 <span
                                   dir="ltr"
-                                  className={`inline-flex items-center justify-center rounded-full px-2.5 py-0.5 text-[11px] font-extrabold font-numeric border ${
+                                  className={`inline-flex items-center justify-center rounded-full px-2.5 py-0.5 text-xs font-extrabold font-numeric border ${
                                     isSelected
                                       ? 'bg-cyan-500/25 border-cyan-300/60 text-cyan-100'
                                       : 'bg-white/5 border-white/15 text-slate-300'
@@ -768,7 +768,7 @@ export default function MerchDetail() {
                               )}
 
                               {variantBadge && (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/35">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/35">
                                   {variantBadge}
                                 </span>
                               )}
@@ -778,7 +778,7 @@ export default function MerchDetail() {
                               {language === 'ar' ? variant.labelAr : variant.labelEn}
                             </p>
 
-                            <p className="text-xs text-slate-300 leading-relaxed">
+                            <p className="text-sm text-slate-300 leading-relaxed">
                               {language === 'ar'
                                 ? variant.dimensionsAr
                                 : variant.dimensionsEn}
@@ -789,7 +789,7 @@ export default function MerchDetail() {
                             <p className="text-xs sm:text-sm font-extrabold text-cyan-300 font-numeric">
                               {formatMoney(variant.priceEgp, 'EGP', language)}
                             </p>
-                            <p className="text-[11px] font-semibold text-slate-400 font-numeric">
+                            <p className="text-sm font-semibold text-slate-400 font-numeric">
                             </p>
                           </div>
                         </button>
@@ -818,12 +818,12 @@ export default function MerchDetail() {
                       </span>
                     </label>
 
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">
                       {language === 'ar' ? 'مجاناً مع المنتج' : 'Included Free'}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     {language === 'ar'
                       ? 'أضف اسم البطل لنطبعه بحب على بطاقة الستان المرفقة مع المنتج لتبقى ذكرى لا تُنسى.'
                       : "Add your child's name and we'll print it on the keepsake satin gift ribbon attached to Bub — completely free."}
@@ -879,7 +879,7 @@ export default function MerchDetail() {
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <span className="text-[11px] font-semibold text-emerald-300 block">
+                    <span className="text-xs font-semibold text-emerald-300 block">
                       {language === 'ar'
                         ? 'موعد التوصيل المتوقّع للمنتجات'
                         : 'Estimated Merch Delivery'}
@@ -1053,7 +1053,7 @@ export default function MerchDetail() {
                     <BookOpen className="w-5 h-5 text-cyan-300" aria-hidden="true" />
                   </div>
                   <div className="space-y-1 min-w-0">
-                    <span className="text-[11px] font-bold text-cyan-300 block">
+                    <span className="text-xs font-bold text-cyan-300 block">
                       {language === 'ar'
                         ? 'طقس القراءة والاحتضان الكامل'
                         : 'The Complete Bedtime Story Ritual'}
@@ -1114,14 +1114,14 @@ export default function MerchDetail() {
       >
         <div className="bv-container px-4 pt-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="text-[11px] text-slate-400 block truncate">
+            <span className="text-xs text-slate-400 block truncate">
               {activeVariantShortLabel}
             </span>
             <div className="flex flex-wrap items-baseline gap-x-1.5 font-numeric">
               <span className="text-base sm:text-lg font-extrabold text-white">
                 {formatMoney(totalEgp, 'EGP', language)}
               </span>
-              <span className="text-[11px] font-semibold text-cyan-300">
+              <span className="text-xs font-semibold text-cyan-300">
               </span>
             </div>
           </div>

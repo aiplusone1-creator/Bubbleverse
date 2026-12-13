@@ -815,7 +815,7 @@ export default function ProductDetail() {
                         : 'border-white/10 opacity-75 hover:opacity-100'
                     }`}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={img}
                       alt={
                         language === 'ar'
@@ -903,7 +903,7 @@ export default function ProductDetail() {
                     {localizedValuesTags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-500/15 border border-purple-400/25 text-purple-200"
+                        className="px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-500/15 border border-purple-400/25 text-purple-200"
                       >
                         ✦ {tag}
                       </span>
@@ -931,7 +931,7 @@ export default function ProductDetail() {
                   <div className="flex items-start sm:items-center gap-2.5 min-w-0">
                     <Truck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
                     <div className="min-w-0">
-                      <span className="text-[11px] font-semibold text-emerald-300 block">
+                      <span className="text-xs font-semibold text-emerald-300 block">
                         {language === 'ar' ? 'موعد التسليم المتوقّع' : 'Estimated Delivery'}
                       </span>
                       <span className="text-xs sm:text-sm font-bold text-white font-numeric block">
@@ -995,7 +995,7 @@ export default function ProductDetail() {
                     <span
                       className={`absolute top-2.5 ${
                         isRTL ? 'left-2.5' : 'right-2.5'
-                      } px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30`}
+                      } px-2 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30`}
                     >
                       {language === 'ar' ? 'الأكثر طلباً' : 'Popular'}
                     </span>
@@ -1003,7 +1003,7 @@ export default function ProductDetail() {
                       <p className="text-sm font-bold text-white font-display">
                         {language === 'ar' ? 'كتاب ورقي فاخر' : 'Hardcover Book'}
                       </p>
-                      <p className="text-xs text-slate-400 font-numeric">
+                      <p className="text-sm text-slate-400 font-numeric">
                         {language === 'ar' ? '15 صفحة مصوّرة' : '15 Illustrated Pages'}
                       </p>
                     </div>
@@ -1029,7 +1029,7 @@ export default function ProductDetail() {
                       <p className="text-sm font-bold text-white font-display">
                         {language === 'ar' ? 'النسخة المطوّلة' : 'Deluxe Extended'}
                       </p>
-                      <p className="text-xs text-slate-400 font-numeric">
+                      <p className="text-sm text-slate-400 font-numeric">
                         {language === 'ar' ? '25 صفحة مصوّرة' : '25 Illustrated Pages'}
                       </p>
                     </div>
@@ -1054,7 +1054,7 @@ export default function ProductDetail() {
                     <span
                       className={`absolute top-2.5 ${
                         isRTL ? 'left-2.5' : 'right-2.5'
-                      } px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/25 text-purple-200 border border-purple-400/30`}
+                      } px-2 py-0.5 rounded-full text-xs font-bold bg-purple-500/25 text-purple-200 border border-purple-400/30`}
                     >
                       {language === 'ar' ? 'فوري' : 'Instant'}
                     </span>
@@ -1062,7 +1062,7 @@ export default function ProductDetail() {
                       <p className="text-sm font-bold text-white font-display">
                         {language === 'ar' ? 'نسخة رقمية' : 'Digital PDF'}
                       </p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-sm text-slate-400">
                         {language === 'ar' ? 'للقراءة والطباعة فوراً' : 'Instant Download'}
                       </p>
                     </div>
@@ -1097,7 +1097,7 @@ export default function ProductDetail() {
                     <span className="text-emerald-400 block font-bold">
                       {language === 'ar' ? 'إضاءة واضحة' : 'Clear Light'}
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       {language === 'ar' ? 'بدون فلاتر' : 'No heavy filters'}
                     </span>
                   </div>
@@ -1105,7 +1105,7 @@ export default function ProductDetail() {
                     <span className="text-emerald-400 block font-bold">
                       {language === 'ar' ? 'طفل واحد' : 'Solo Portrait'}
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       {language === 'ar' ? 'في وسط الصورة' : 'Centered face'}
                     </span>
                   </div>
@@ -1113,7 +1113,7 @@ export default function ProductDetail() {
                     <span className="text-emerald-400 block font-bold">
                       {language === 'ar' ? 'ملامح واضحة' : 'Facing Front'}
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       {language === 'ar' ? 'ينظر للأمام' : 'Clear expression'}
                     </span>
                   </div>
@@ -1147,7 +1147,7 @@ export default function ProductDetail() {
                             ? 'اضغط هنا عشان تختار صورة طفلك من جهازك'
                             : 'Tap to choose your child’s photo'}
                       </p>
-                      <p className="text-xs text-slate-400 mt-0.5">
+                      <p className="text-sm text-slate-400 mt-0.5">
                         {language === 'ar'
                           ? 'صورة واضحة بصيغة JPG أو PNG أو WEBP حتى 10 ميجابايت — أو ابعتها لاحقاً على واتساب'
                           : 'Any clear JPG, PNG, or WEBP up to 10MB — or send later via WhatsApp'}
@@ -1158,7 +1158,7 @@ export default function ProductDetail() {
                   <div className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-950/80 border border-cyan-500/40">
                     <div className="flex items-center gap-3">
                       <div className="w-14 h-14 rounded-2xl overflow-hidden border border-white/15 shrink-0">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={uploadedPhoto}
                           alt={language === 'ar' ? 'صورة الطفل المرفوعة' : 'Uploaded child portrait'}
                           className="w-full h-full object-cover"
@@ -1200,7 +1200,7 @@ export default function ProductDetail() {
                 {photoError && (
                   <p
                     role="alert"
-                    className="rounded-xl px-3.5 py-2.5 bg-red-950/45 border border-red-400/40 text-xs text-red-200 flex items-start gap-2"
+                    className="rounded-xl px-3.5 py-2.5 bg-red-950/45 border border-red-400/40 text-sm text-red-200 flex items-start gap-2"
                   >
                     <AlertCircle className="w-4 h-4 text-red-300 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{photoError}</span>
@@ -1256,7 +1256,7 @@ export default function ProductDetail() {
                     {nameError && (
                       <p
                         role="alert"
-                        className="text-xs text-red-300 flex items-center gap-1.5 pt-0.5"
+                        className="text-sm text-red-300 flex items-center gap-1.5 pt-0.5"
                       >
                         <AlertCircle className="w-4 h-4 shrink-0" />
                         <span>
@@ -1365,7 +1365,7 @@ export default function ProductDetail() {
                               : 'Add a Co-Hero (Sibling / Best Friend / Pet)'}
                           </span>
                           {story.supportsCoHero && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/30">
+                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/30">
                               {language === 'ar' ? 'مناسب جداً لهذه القصة' : 'Great for this story'}
                             </span>
                           )}
@@ -1501,7 +1501,7 @@ export default function ProductDetail() {
                               <span className="text-xs sm:text-sm font-bold text-white block leading-snug">
                                 {language === 'ar' ? addon.titleAr : addon.titleEn}
                               </span>
-                              <span className="text-[11px] text-slate-400 block mt-1 leading-relaxed">
+                              <span className="text-xs text-slate-400 block mt-1 leading-relaxed">
                                 {language === 'ar' ? addon.descAr : addon.descEn}
                               </span>
                             </div>
@@ -1518,7 +1518,7 @@ export default function ProductDetail() {
                         </div>
 
                         <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-xs text-slate-400">
                             {addon.checked
                               ? language === 'ar'
                                 ? 'تمت الإضافة'
@@ -1558,14 +1558,14 @@ export default function ProductDetail() {
                         decoding="async"
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
-                      <span className="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-slate-950 shadow-md">
+                      <span className="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-slate-950 shadow-md">
                         {language === 'ar' ? 'مجانية' : 'FREE'}
                       </span>
                     </Link>
 
                     <div className="flex-1 min-w-0 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-cyan-400/20 to-pink-400/20 border border-cyan-300/40 text-cyan-200">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-cyan-400/20 to-pink-400/20 border border-cyan-300/40 text-cyan-200">
                           <Gift className="w-3.5 h-3.5 text-pink-300 shrink-0" aria-hidden="true" />
                           <span>
                             {language === 'ar'
@@ -1575,7 +1575,7 @@ export default function ProductDetail() {
                         </span>
 
                         {currentSelectionQualifiesForGwp && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             <span>
                               {language === 'ar'
@@ -1593,7 +1593,7 @@ export default function ProductDetail() {
                       </p>
 
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                        <span className="text-[11px] text-slate-300">
+                        <span className="text-xs text-slate-300">
                           {language === 'ar'
                             ? 'تُضاف تلقائياً في السلة عند استيفاء الشرط'
                             : 'Automatically unlocked in your cart when eligible'}
@@ -1710,7 +1710,7 @@ export default function ProductDetail() {
               <div className="space-y-4 my-2">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-950 p-4 rounded-2xl border border-white/10">
                   <div className="aspect-square rounded-2xl overflow-hidden border border-white/10">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={story.sampleSpreads[activeSpreadIndex]?.imageUrl || '/placeholder.svg'}
                       alt={
                         language === 'ar'
@@ -1784,7 +1784,7 @@ export default function ProductDetail() {
       >
         <div className="bv-container px-4 pt-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="text-[11px] text-slate-400 block truncate">
+            <span className="text-xs text-slate-400 block truncate">
               {selectedFormatShortLabel}
             </span>
             <div className="flex flex-wrap items-baseline gap-x-1.5 font-numeric">

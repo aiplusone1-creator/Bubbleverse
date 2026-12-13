@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -6,10 +6,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { CartProvider } from "@/contexts/CartContext";
+import { useCart } from "@/hooks/useCart";
 import { RequireAdmin } from "@/features/auth/RequireAdmin";
 import { AuthProvider } from "@/contexts/AuthProvider";
-import CartDrawer from "@/components/cart/CartDrawer";
-import GuestCheckoutModal from "@/components/cart/GuestCheckoutModal";
 import Index from "./pages/Index";
 
 const Stories = lazy(() => import("./pages/Stories"));
@@ -40,6 +39,25 @@ const AdminGrowth = lazy(() => import("./pages/admin/AdminGrowth"));
 const AdminIntegrations = lazy(() => import("./pages/admin/AdminIntegrations"));
 const AdminConfig = lazy(() => import("./pages/admin/AdminConfig"));
 
+const CartDrawer = lazy(() => import("@/components/cart/CartDrawer"));
+const GuestCheckoutModal = lazy(() => import("@/components/cart/GuestCheckoutModal"));
+
+// Cart/checkout code loads on first open, not with the landing page.
+const CartOverlays = () => {
+  const { isOpen, isCheckoutOpen } = useCart();
+  const [everOpened, setEverOpened] = useState(false);
+  useEffect(() => {
+    if (isOpen || isCheckoutOpen) setEverOpened(true);
+  }, [isOpen, isCheckoutOpen]);
+  if (!everOpened) return null;
+  return (
+    <Suspense fallback={null}>
+      <CartDrawer />
+      <GuestCheckoutModal />
+    </Suspense>
+  );
+};
+
 const queryClient = new QueryClient();
 
 const RouteFallback = () => (
@@ -60,8 +78,7 @@ const App = () => (
           <AuthProvider>
             <CartProvider>
               <BrowserRouter>
-                <CartDrawer />
-                <GuestCheckoutModal />
+                <CartOverlays />
                 <Suspense fallback={<RouteFallback />}>
                   <Routes>
                     <Route path="/" element={<Index />} />

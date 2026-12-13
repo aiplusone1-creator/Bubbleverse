@@ -150,7 +150,7 @@ function PolicyPage({ id }: { id: keyof typeof PAGES }) {
               {isAr ? page.titleAr : page.titleEn}
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{isAr ? page.introAr : page.introEn}</p>
-            <p className="text-xs text-slate-400">{isAr ? UPDATED_AR : UPDATED_EN}</p>
+            <p className="text-sm text-slate-400">{isAr ? UPDATED_AR : UPDATED_EN}</p>
           </header>
           {page.sections.map((s) => (
             <section key={s.hEn} className="space-y-2">

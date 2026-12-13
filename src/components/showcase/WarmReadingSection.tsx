@@ -52,7 +52,7 @@ const WarmReadingSection = () => {
               className="relative h-72 sm:h-96 lg:h-full lg:min-h-[30rem]"
             >
               <img
-                src="/showcase/reviews/review-seif.jpg"
+                src="/showcase/reviews/review-seif.webp"
                 alt={
                   isAr
                     ? 'أم مصرية تقرأ قصة مصوّرة مع ابنها والفقاعات تخرج من صفحات الكتاب'
@@ -76,7 +76,7 @@ const WarmReadingSection = () => {
                 transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.23, 1, 0.32, 1] }}
                 className="space-y-3"
               >
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">
+                <p className="text-sm font-bold uppercase tracking-[0.18em] text-amber-700">
                   {isAr ? 'اللحظة اللي بنعملها عشانها' : 'The moment we make it for'}
                 </p>
                 <h2 className="font-editorial text-3xl font-extrabold leading-tight text-balance sm:text-4xl">

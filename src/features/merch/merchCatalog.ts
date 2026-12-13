@@ -92,11 +92,11 @@ const originalMerchProducts: MerchProduct[] = [
       'قبل إطفاء النور، يمسك طفلك بـ«باب» ويحكي له أجمل لحظة في يومه، ثم تقرآن معاً صفحة من قصته المخصّصة ليشعر بالأمان والهدوء قبل النوم.',
     bedtimeRitualEn:
       'Before lights out, invite your child to hug Bub and whisper their favorite moment of the day, then read a page from their personalized book together for a calm, screen-free bedtime wind-down.',
-    coverImage: '/merch/bub-plush-ball.jpg',
+    coverImage: '/merch/bub-plush-ball.webp',
     galleryImages: [
-      '/merch/bub-plush-ball.jpg',
-      '/merch/story-bub-giftbox.jpg',
-      '/merch/hero-backpack.jpg',
+      '/merch/bub-plush-ball.webp',
+      '/merch/story-bub-giftbox.webp',
+      '/merch/hero-backpack.webp',
     ],
     badgeAr: 'هدية مع القصص',
     badgeEn: 'GWP Gift Star',
@@ -192,11 +192,11 @@ const originalMerchProducts: MerchProduct[] = [
       'استخدموا الصندوق المغناطيسي كـ«صندوق الكنوز الليلي» لترتيب القصة وكورة باب بداخله بعد الانتهاء من القراءة كل مساء.',
     bedtimeRitualEn:
       'Reuse the magnetic keepsake box as a nightly "Story Treasure Chest" where your child tucks their book and Bub safely to sleep after storytime.',
-    coverImage: '/merch/story-bub-giftbox.jpg',
+    coverImage: '/merch/story-bub-giftbox.webp',
     galleryImages: [
-      '/merch/story-bub-giftbox.jpg',
-      '/merch/bub-plush-ball.jpg',
-      '/showcase/zain-sample/cover.jpg',
+      '/merch/story-bub-giftbox.webp',
+      '/merch/bub-plush-ball.webp',
+      '/showcase/zain-sample/cover.webp',
     ],
     badgeAr: 'وفّر 18%',
     badgeEn: 'Save 18%',
@@ -278,8 +278,8 @@ const originalMerchProducts: MerchProduct[] = [
       'دع طفلك يختار «لون حلمه» بضغطة خفيفة على أباجورة باب قبل قراءة القصة، ثم فعّل مؤقّت الـ30 دقيقة ليغفو بسلام دون وهج مزعج.',
     bedtimeRitualEn:
       'Let your child tap Bub to pick their "dream color" for storytime, then set the 30-minute auto-sleep timer to drift off under a calm, eye-safe glow.',
-    coverImage: '/merch/bub-night-lamp.jpg',
-    galleryImages: ['/merch/bub-night-lamp.jpg', '/merch/bub-plush-ball.jpg'],
+    coverImage: '/merch/bub-night-lamp.webp',
+    galleryImages: ['/merch/bub-night-lamp.webp', '/merch/bub-plush-ball.webp'],
     badgeAr: '7 ألوان باللمس',
     badgeEn: '7 Touch Glow Modes',
     ageRatingAr: '0+ سيليكون غذائي آمن',
@@ -344,11 +344,11 @@ const originalMerchProducts: MerchProduct[] = [
       'اجعلوا تجهيز شنطة الحضانة في المساء طقساً ممتعاً يختار فيه طفلك الكتاب الذي سيأخذه معه في مغامرة الغد.',
     bedtimeRitualEn:
       'Turn evening backpack prep into a cheerful routine where your child picks tomorrow’s adventure story and clips Bub into place.',
-    coverImage: '/merch/hero-backpack.jpg',
+    coverImage: '/merch/hero-backpack.webp',
     galleryImages: [
-      '/merch/hero-backpack.jpg',
-      '/merch/bub-plush-ball.jpg',
-      '/merch/story-bub-giftbox.jpg',
+      '/merch/hero-backpack.webp',
+      '/merch/bub-plush-ball.webp',
+      '/merch/story-bub-giftbox.webp',
     ],
     badgeAr: 'تشمل ميدالية باب',
     badgeEn: 'Includes Mini Bub Clip',
@@ -429,10 +429,10 @@ const originalMerchProducts: MerchProduct[] = [
       '15 دقيقة من التلوين الهادئ بعد العشاء تساعد طفلك على تفريغ طاقته والانتقال بسلاسة إلى وقت القصة والنوم بدون شاشات.',
     bedtimeRitualEn:
       '15 quiet minutes of coloring after dinner helps little minds unwind smoothly from busy play into cozy, screen-free storytime.',
-    coverImage: '/showcase/zain-sample/scene-01.jpg',
+    coverImage: '/showcase/zain-sample/scene-01.webp',
     galleryImages: [
-      '/showcase/zain-sample/scene-01.jpg',
-      '/showcase/zain-sample/cover.jpg',
+      '/showcase/zain-sample/scene-01.webp',
+      '/showcase/zain-sample/cover.webp',
     ],
     badgeAr: 'نشاط بدون شاشات',
     badgeEn: 'Screen-Free Fun',
@@ -510,8 +510,8 @@ const originalMerchProducts: MerchProduct[] = [
       'مثالية للأخوة الذين يتشاركون الغرفة أو لإنشاء «ركن قراءة بابل فيرس» مبهج يربط الطفل بحب الكتب كل يوم.',
     bedtimeRitualEn:
       'Perfect for siblings sharing storytime or building a dedicated Bubbleverse Reading Nook that makes reaching for a book the best part of every day.',
-    coverImage: '/merch/bub-plush-ball.jpg',
-    galleryImages: ['/merch/bub-plush-ball.jpg', '/merch/story-bub-giftbox.jpg'],
+    coverImage: '/merch/bub-plush-ball.webp',
+    galleryImages: ['/merch/bub-plush-ball.webp', '/merch/story-bub-giftbox.webp'],
     badgeAr: 'وفّر 22%',
     badgeEn: 'Save 22%',
     ageRatingAr: '0+ آمن للرضّع والأطفال',

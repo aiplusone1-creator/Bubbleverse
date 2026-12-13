@@ -1138,7 +1138,7 @@ export default function GiftClub() {
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-slate-400 flex items-start gap-1.5 leading-relaxed">
+                  <p className="text-sm text-slate-400 flex items-start gap-1.5 leading-relaxed">
                     <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>
                       {isAr
@@ -1473,7 +1473,7 @@ export default function GiftClub() {
                     </div>
 
                     {clubError && (
-                      <p role="alert" className="text-xs text-rose-300 font-medium">
+                      <p role="alert" className="text-sm text-rose-300 font-medium">
                         {clubError}
                       </p>
                     )}
@@ -1635,7 +1635,7 @@ export default function GiftClub() {
                     </div>
 
                     {refError && (
-                      <p role="alert" className="text-xs text-rose-300 font-medium">
+                      <p role="alert" className="text-sm text-rose-300 font-medium">
                         {refError}
                       </p>
                     )}

@@ -2603,7 +2603,7 @@ export default function AdminStudio() {
 
                   {childRefPhoto ? (
                     <div className="flex items-center gap-3.5">
-                      <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                      <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                         src={childRefPhoto}
                         alt={childName}
                         className="w-20 h-20 rounded-2xl object-cover border-2 border-cyan-400/60 shrink-0"
@@ -2716,7 +2716,7 @@ export default function AdminStudio() {
                     <div className="space-y-3">
                       {/* Active Character Sheet Preview */}
                       <div className="relative aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden border border-emerald-400/40 bg-slate-900 group">
-                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                        <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={characterSheetPreview}
                           alt={
                             isAr
@@ -2764,7 +2764,7 @@ export default function AdminStudio() {
                                   onClick={() => handleSelectCandidate(cand.id)}
                                 >
                                   <div className="w-14 h-14 rounded-lg overflow-hidden bg-slate-950 border border-white/10">
-                                    <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }} src={cand.url} alt="" className="w-full h-full object-cover" />
+                                    <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }} src={cand.url} alt="" className="w-full h-full object-cover" />
                                   </div>
                                   <div className="flex items-center justify-between w-full px-1">
                                     <span className="text-[11px] font-numeric text-slate-200">
@@ -3891,7 +3891,7 @@ export default function AdminStudio() {
                             : 'bg-slate-950/55 border-white/10 text-slate-300 hover:border-white/25 hover:text-white'
                         }`}
                       >
-                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                        <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={p.imageUrl}
                           alt={isAr ? `صفحة ${p.pageNumber}` : `Page ${p.pageNumber}`}
                           className="w-11 h-11 rounded-xl object-cover shrink-0 border border-white/15"
@@ -4034,7 +4034,7 @@ export default function AdminStudio() {
                           </Button>
                         </div>
 
-                        <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
+                        <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                           src={activePreviewImageUrl}
                           alt={
                             isAr
@@ -4307,7 +4307,7 @@ export default function AdminStudio() {
                                 : 'border-white/15 opacity-75 hover:opacity-100'
                             }`}
                           >
-                            <img onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }} src={imgPath} alt="" className="w-full h-full object-cover" />
+                            <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }} src={imgPath} alt="" className="w-full h-full object-cover" />
                           </button>
                         ))}
                       </div>

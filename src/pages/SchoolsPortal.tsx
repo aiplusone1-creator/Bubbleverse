@@ -753,7 +753,7 @@ export default function SchoolsPortal() {
                         <span className="text-xs sm:text-sm font-bold">
                           {isAr ? item.nameAr : item.nameEn}
                         </span>
-                        <span className="text-[11px] font-numeric text-cyan-300/90">
+                        <span className="text-xs font-numeric text-cyan-300/90">
                           {isAr ? item.currencyAr : item.currencyEn}
                         </span>
                       </button>
@@ -864,7 +864,7 @@ export default function SchoolsPortal() {
                     aria-label={text('Select quantity of books', 'اختر عدد الكتب')}
                     className="cursor-pointer py-2"
                   />
-                  <div className="flex justify-between text-[11px] font-numeric text-muted-foreground mt-1">
+                  <div className="flex justify-between text-xs font-numeric text-muted-foreground mt-1">
                     <span>20</span>
                     <span>100</span>
                     <span>250</span>
@@ -907,7 +907,7 @@ export default function SchoolsPortal() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
                   {/* Unit Price */}
                   <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 space-y-1">
-                    <div className="text-[11px] font-medium text-muted-foreground">
+                    <div className="text-xs font-medium text-muted-foreground">
                       {text('Unit Price / Child', 'سعر النسخة للطفل')}
                     </div>
                     <div className="flex items-baseline gap-2 flex-wrap font-numeric">
@@ -924,7 +924,7 @@ export default function SchoolsPortal() {
 
                   {/* Total Investment */}
                   <div className="p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-400/30 space-y-1">
-                    <div className="text-[11px] font-medium text-cyan-200/90">
+                    <div className="text-xs font-medium text-cyan-200/90">
                       {text('Total Investment', 'الإجمالي التقديري')}
                     </div>
                     <div className="text-xl sm:text-2xl font-extrabold text-cyan-200 font-numeric">
@@ -934,7 +934,7 @@ export default function SchoolsPortal() {
 
                   {/* Total Savings */}
                   <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 space-y-1">
-                    <div className="text-[11px] font-medium text-emerald-200/90">
+                    <div className="text-xs font-medium text-emerald-200/90">
                       {text('Total Savings', 'إجمالي التوفير')}
                     </div>
                     <div className="text-xl sm:text-2xl font-extrabold text-emerald-300 font-numeric">
@@ -983,7 +983,7 @@ export default function SchoolsPortal() {
                             : 'bg-slate-950/45 border-white/10 text-muted-foreground hover:border-white/25 hover:text-foreground'
                         }`}
                       >
-                        <span className="text-[11px] font-numeric">
+                        <span className="text-xs font-numeric">
                           {isAr ? tier.rangeLabelAr : tier.rangeLabelEn}
                         </span>
                         <span
@@ -1310,7 +1310,7 @@ export default function SchoolsPortal() {
                         {text('Get Instant Reference & Proposal', 'احصل على رقم مرجعي وعرض سعر فوري')}
                       </span>
                     </Button>
-                    <p className="text-center text-xs text-muted-foreground">
+                    <p className="text-center text-sm text-muted-foreground">
                       {text(
                         'Zero upfront obligation • Child photos are never used in ads; during the current trial photos stay on the device (see Privacy Policy).',
                         'بدون أي التزام مالي مسبق • صور الأطفال لا تُستخدم في الإعلانات، وحالياً تفضل على الجهاز في مرحلة التجربة (راجع سياسة الخصوصية).'
