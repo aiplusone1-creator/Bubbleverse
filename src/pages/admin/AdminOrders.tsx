@@ -2897,8 +2897,6 @@ export default function AdminOrders() {
                               <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                                 src={item.coverImage || '/placeholder.svg'}
                                 alt={itemTitle}
-                                loading="lazy"
-                                decoding="async"
                                 className="w-24 h-24 rounded-2xl object-cover border-2 border-emerald-400/50"
                               />
                             </div>
@@ -2963,8 +2961,6 @@ export default function AdminOrders() {
                               <img loading="lazy" decoding="async" onError={(e) => { if (!e.currentTarget.src.endsWith('/placeholder.svg')) e.currentTarget.src = '/placeholder.svg'; }}
                                 src={item.coverImage || '/placeholder.svg'}
                                 alt={itemTitle}
-                                loading="lazy"
-                                decoding="async"
                                 className="w-24 h-24 rounded-2xl object-cover border-2 border-fuchsia-400/40"
                               />
                             </div>
