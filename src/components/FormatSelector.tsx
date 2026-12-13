@@ -13,7 +13,7 @@ export default function FormatSelector({ value, onChange }: { value: string; onC
         onChange={onChange}
         options={ids.map((id) => ({ value: id, label: t('inquiryOption_' + id) }))}
       />
-      <p className="mt-1.5 text-xs text-muted-foreground">{t('inquiryDescription_' + value)}</p>
+      <p className="mt-1.5 text-sm text-muted-foreground">{t('inquiryDescription_' + value)}</p>
     </div>
   );
 }

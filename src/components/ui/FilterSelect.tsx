@@ -22,7 +22,7 @@ export default function FilterSelect({ label, value, options, onChange, classNam
   const id = `filter-${label.replace(/\s+/g, '-').toLowerCase()}-${options[0]?.value ?? 'x'}`;
   return (
     <label htmlFor={id} className={`flex min-w-0 flex-col gap-1 ${className}`}>
-      <span className="text-[11px] font-semibold text-muted-foreground">{label}</span>
+      <span className="text-xs font-semibold text-muted-foreground">{label}</span>
       <span className="relative block">
         <select
           id={id}

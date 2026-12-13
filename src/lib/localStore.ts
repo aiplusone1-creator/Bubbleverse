@@ -1869,7 +1869,7 @@ function normalizeGwpConfig(
         ? merged.variantLabelEn.trim()
         : base.variantLabelEn,
     coverImage:
-      merged.giftMerchId === base.giftMerchId && merged.coverImage === '/merch/bub-plush-ball.jpg'
+      merged.giftMerchId === base.giftMerchId && merged.coverImage === '/merch/bub-plush-ball.webp'
         ? base.coverImage
         : typeof merged.coverImage === 'string' && merged.coverImage.trim()
         ? merged.coverImage.trim()
