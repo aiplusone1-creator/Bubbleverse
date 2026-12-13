@@ -5,6 +5,8 @@ import {
   LogOut,
   Wand2,
   Store,
+  LayoutTemplate,
+  Images,
 } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { useAuth } from '@/hooks/useAuth';
@@ -25,8 +27,8 @@ import {
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 
-// Five sections only. Grouped pages (catalog/merch/growth/showcase and
-// config/integrations) stay reachable via AdminSectionTabs + deep links.
+// Grouped pages (catalog/merch/growth/showcase and config/integrations)
+// stay reachable via AdminSectionTabs + deep links.
 const MENU_ITEMS = [
   {
     url: '/admin',
@@ -55,6 +57,20 @@ const MENU_ITEMS = [
     titleAr: 'المتجر',
     titleEn: 'Store',
     match: ['/admin/catalog', '/admin/merch', '/admin/growth', '/admin/showcase'],
+  },
+  {
+    url: '/admin/homepage',
+    icon: LayoutTemplate,
+    titleAr: 'محرر الرئيسية',
+    titleEn: 'Homepage Editor',
+    match: ['/admin/homepage'],
+  },
+  {
+    url: '/admin/media',
+    icon: Images,
+    titleAr: 'مكتبة الصور',
+    titleEn: 'Media Library',
+    match: ['/admin/media'],
   },
   {
     url: '/admin/config',

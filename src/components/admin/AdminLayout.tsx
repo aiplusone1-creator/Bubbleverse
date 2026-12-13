@@ -21,6 +21,8 @@ const ROUTE_TITLES: Record<string, { ar: string; en: string }> = {
   '/admin/showcase': { ar: 'المتجر — واجهة الموقع', en: 'Store — Storefront' },
   '/admin/integrations': { ar: 'الإعدادات — الربط', en: 'Settings — Integrations' },
   '/admin/config': { ar: 'الإعدادات', en: 'Settings' },
+  '/admin/homepage': { ar: 'محرر الصفحة الرئيسية', en: 'Homepage Editor' },
+  '/admin/media': { ar: 'مكتبة الصور', en: 'Media Library' },
 };
 
 export function AdminLayout({ children }: AdminLayoutProps) {

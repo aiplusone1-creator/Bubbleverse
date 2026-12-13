@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
-  Copy, Eye, Home, Image as ImageIcon, LayoutDashboard, Loader2, Plus,
-  Rocket, Save, Trash2, Undo2, Upload, ExternalLink, AlertTriangle,
+  Copy, Eye, Image as ImageIcon, Loader2, Monitor, Plus,
+  Rocket, Save, Smartphone, Trash2, Undo2, Upload, AlertTriangle, MapPin,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
+import { AdminLayout } from '@/components/admin/AdminLayout';
 import {
   DEFAULT_HOMEPAGE_CONTENT,
   type HomepageContent, type LocalizedText, type TitleParts,
@@ -21,40 +22,11 @@ const btnCls = 'inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full te
 const primaryBtn = 'inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 shadow-[0_8px_28px_rgba(124,58,237,0.35)] hover:brightness-110 disabled:opacity-50 disabled:pointer-events-none';
 
 export function NewAdminShell({ title, children }: { title: string; children: ReactNode }) {
-  const nav = [
-    { to: '/admin', label: 'لوحة التحكم', icon: LayoutDashboard, end: true },
-    { to: '/admin/homepage', label: 'محرر الرئيسية', icon: Home, end: false },
-    { to: '/admin/media', label: 'مكتبة الصور', icon: ImageIcon, end: false },
-    { to: '/admin/legacy', label: 'الأدمن القديم', icon: ExternalLink, end: false },
-  ];
+  void title;
   return (
-    <div dir="rtl" className="min-h-screen bg-[#080c1c] bg-[radial-gradient(ellipse_at_top,_rgba(124,58,237,0.16),_rgba(8,12,28,1)_55%)] text-slate-100">
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#090e21]/85 backdrop-blur-md">
-        <div className="bv-container-wide flex flex-wrap items-center gap-3 px-4 sm:px-6 py-3">
-          <div className="flex items-center gap-3 me-auto">
-            <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center shadow-[0_0_24px_rgba(0,217,255,0.28)]">
-              <span className="text-white font-extrabold font-editorial">B</span>
-            </div>
-            <div>
-              <p className="font-bold font-editorial text-white leading-tight">بابل فيرس</p>
-              <p className="text-xs text-cyan-300">{title}</p>
-            </div>
-          </div>
-          <nav aria-label="أقسام الأدمن" className="flex flex-wrap items-center gap-1.5">
-            {nav.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.end}
-                className={({ isActive }) => `inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-sm font-semibold border transition-colors ${isActive ? 'bg-primary/15 text-primary border-cyan-400/35' : 'text-slate-300 border-transparent hover:bg-white/5 hover:text-white'}`}>
-                <item.icon className="w-4 h-4" aria-hidden="true" />{item.label}
-              </NavLink>
-            ))}
-            <Link to="/" className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-sm font-semibold text-cyan-200 hover:bg-white/5">
-              عرض الموقع
-            </Link>
-          </nav>
-        </div>
-      </header>
-      <main className="bv-container-wide px-4 sm:px-6 py-6 sm:py-8">{children}</main>
-    </div>
+    <AdminLayout>
+      <div dir="rtl">{children}</div>
+    </AdminLayout>
   );
 }
 
@@ -70,35 +42,6 @@ function AdminAccountWarning() {
         إيميلك عشان نفعّل الصلاحية. تقدر تتفرج على المحرر دلوقتي، بس الحفظ هيترفض من قاعدة البيانات.
       </p>
     </div>
-  );
-}
-
-export function NewAdminDashboard() {
-  const cards = [
-    { to: '/admin/homepage', icon: Home, title: 'محرر الصفحة الرئيسية', body: 'عدّل نصوص وصور الهيرو والأقسام والأسئلة الشائعة، احفظ مسودة، عاين، وبعدين انشر.' },
-    { to: '/admin/media', icon: ImageIcon, title: 'مكتبة الصور', body: 'ارفع صور جديدة — بتتضغط وتتحول WebP لوحدها — واستخدمها في أي مكان في الرئيسية.' },
-    { to: '/admin/orders', icon: LayoutDashboard, title: 'الطلبات (الأدمن القديم)', body: 'إدارة الطلبات والكتالوج والاستوديو لسه في الأدمن القديم لحد المراحل الجاية.' },
-    { to: '/admin/legacy', icon: ExternalLink, title: 'الأدمن القديم', body: 'كل الصفحات القديمة زي ما هي، لحد ما ننقلها قسم قسم.' },
-  ];
-  return (
-    <NewAdminShell title="لوحة التحكم الجديدة">
-      <div className="space-y-6">
-        <AdminAccountWarning />
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-editorial text-white">أهلاً بيك في لوحة بابل فيرس 🫧</h1>
-          <p className="text-slate-300 mt-2 max-w-2xl">من هنا هتعدّل محتوى الموقع وتنشره في ثواني من غير كود. المرحلة دي: الصفحة الرئيسية ومكتبة الصور. اللي جاي: المنتجات والأسعار والعروض والخصومات.</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {cards.map((card) => (
-            <Link key={card.to} to={card.to} className="glass-card rounded-3xl p-5 sm:p-6 border-white/12 hover:border-cyan-400/35 transition-colors group">
-              <card.icon className="w-7 h-7 text-cyan-300 mb-3" aria-hidden="true" />
-              <h2 className="font-bold font-editorial text-white text-lg group-hover:text-cyan-200">{card.title}</h2>
-              <p className="text-sm text-slate-300 mt-1 leading-relaxed">{card.body}</p>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </NewAdminShell>
   );
 }
 
@@ -171,10 +114,25 @@ function ImageField({ ctx, label, path, value }: { ctx: EditorCtx; label: string
   );
 }
 
-function Section({ title, children, open }: { title: string; children: ReactNode; open?: boolean }) {
+function Section({ id, title, hint, children, open, active, onActivate, onToggle }: {
+  id: string; title: string; hint: string; children: ReactNode;
+  open?: boolean; active?: boolean;
+  onActivate: (id: string) => void; onToggle: (id: string, open: boolean) => void;
+}) {
   return (
-    <details open={open} className="glass-card rounded-3xl border-white/12 p-4 sm:p-6 group">
+    <details
+      id={`editor-section-${id}`}
+      open={open}
+      onToggle={(e) => onToggle(id, (e.target as HTMLDetailsElement).open)}
+      onMouseEnter={() => onActivate(id)}
+      onFocusCapture={() => onActivate(id)}
+      className={`glass-card rounded-3xl p-4 sm:p-6 group scroll-mt-28 transition-shadow ${active ? 'border-amber-300/70 shadow-[0_0_0_2px_rgba(245,197,66,0.55)]' : 'border-white/12'}`}
+    >
       <summary className="cursor-pointer font-bold font-editorial text-white text-lg min-h-[44px] flex items-center">{title}</summary>
+      <p className="mt-1.5 flex items-start gap-1.5 text-sm text-amber-200/90">
+        <MapPin className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+        <span>بيظهر فين: {hint}</span>
+      </p>
       <div className="mt-4 space-y-5">{children}</div>
     </details>
   );
@@ -299,6 +257,63 @@ export function NewAdminHomepage() {
   const [hasDraft, setHasDraft] = useState(false);
   const [busy, setBusy] = useState('');
   const [picker, setPicker] = useState<((url: string) => void) | null>(null);
+  const [activeSection, setActiveSection] = useState<string>('hero');
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({ hero: true });
+  const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
+  const previewRef = useRef<HTMLIFrameElement>(null);
+  const activeRef = useRef(activeSection);
+  activeRef.current = activeSection;
+
+  const postToPreview = useCallback((msg: Record<string, unknown>) => {
+    previewRef.current?.contentWindow?.postMessage(msg, window.location.origin);
+  }, []);
+
+  const activateSection = useCallback((id: string) => {
+    if (activeRef.current !== id) setActiveSection(id);
+    postToPreview({ type: 'bv-preview-highlight', section: id });
+  }, [postToPreview]);
+
+  // Instant draft reflection in the live preview.
+  useEffect(() => {
+    if (!loaded) return;
+    const t = window.setTimeout(() => {
+      postToPreview({ type: 'bv-preview-content', content });
+      postToPreview({ type: 'bv-preview-highlight', section: activeRef.current });
+    }, 150);
+    return () => window.clearTimeout(t);
+  }, [content, loaded, postToPreview]);
+
+  // Clicking an element in the preview opens its editor section.
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin) return;
+      const data = e.data as { type?: string; section?: string };
+      if (data?.type === 'bv-preview-ready') {
+        postToPreview({ type: 'bv-preview-content', content });
+        postToPreview({ type: 'bv-preview-highlight', section: activeRef.current });
+      } else if (data?.type === 'bv-preview-select' && data.section) {
+        const id = data.section;
+        setActiveSection(id);
+        setOpenSections((prev) => ({ ...prev, [id]: true }));
+        window.setTimeout(() => {
+          const el = document.getElementById(`editor-section-${id}`);
+          el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el?.querySelector<HTMLElement>('input, textarea, select, button')?.focus({ preventScroll: true });
+        }, 80);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [content, postToPreview]);
+
+  const sectionProps = (id: string) => ({
+    id,
+    open: Boolean(openSections[id]),
+    active: activeSection === id,
+    onActivate: activateSection,
+    onToggle: (sid: string, open: boolean) =>
+      setOpenSections((prev) => (prev[sid] === open ? prev : { ...prev, [sid]: open })),
+  });
 
   useEffect(() => {
     (async () => {
@@ -360,7 +375,9 @@ export function NewAdminHomepage() {
           </button>
         </div>
 
-        <Section title="شريط إعلاني (بانر فوق الهيرو)" open={c.banner.enabled}>
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-5 items-start">
+        <div className="space-y-5 min-w-0">
+        <Section {...sectionProps('banner')} title="شريط إعلاني" hint="شريط رفيع في أعلى الصفحة الرئيسية، فوق أول شاشة على طول.">
           <label className="flex items-center gap-3 text-sm font-semibold text-slate-200 min-h-[44px]">
             <input type="checkbox" className="w-5 h-5 accent-cyan-400" checked={c.banner.enabled}
               onChange={(e) => ctx.update(['banner', 'enabled'], e.target.checked)} />
@@ -374,7 +391,7 @@ export function NewAdminHomepage() {
           </label>
         </Section>
 
-        <Section title="الهيرو — أول شاشة" open>
+        <Section {...sectionProps('hero')} title="الهيرو — أول شاشة" hint="أول حاجة الزائر بيشوفها: العنوان الكبير والزرار وشرائح الكتب.">
           <LocalizedField ctx={ctx} label="السطر الصغير فوق العنوان" path={['hero', 'eyebrow']} value={c.hero.eyebrow} />
           <TitleField ctx={ctx} label="العنوان الرئيسي" path={['hero', 'title']} value={c.hero.title} />
           <LocalizedField ctx={ctx} label="الوصف" path={['hero', 'subtitle']} value={c.hero.subtitle} multiline />
@@ -419,7 +436,7 @@ export function NewAdminHomepage() {
           </button>
         </Section>
 
-        <Section title="قسم التحوّل (قبل / بعد)">
+        <Section {...sectionProps('transformation')} title="قسم التحوّل (قبل / بعد)" hint="تاني قسم بعد أول شاشة: صورة الطفل قبل وبعد ما تبقى رسم قصصي.">
           <LocalizedField ctx={ctx} label="السطر الصغير" path={['transformation', 'eyebrow']} value={c.transformation.eyebrow} />
           <TitleField ctx={ctx} label="العنوان" path={['transformation', 'title']} value={c.transformation.title} />
           <LocalizedField ctx={ctx} label="الوصف" path={['transformation', 'subtitle']} value={c.transformation.subtitle} multiline />
@@ -448,13 +465,13 @@ export function NewAdminHomepage() {
           ))}
         </Section>
 
-        <Section title="قسم مكتبة القصص (العنوان فقط — المنتجات في المرحلة الجاية)">
+        <Section {...sectionProps('stories')} title="قسم مكتبة القصص" hint="قسم القصص الجاهزة في نص الرئيسية — هنا بتعدّل عنوانه بس، والقصص نفسها من الكتالوج.">
           <LocalizedField ctx={ctx} label="السطر الصغير" path={['stories', 'eyebrow']} value={c.stories.eyebrow} />
           <TitleField ctx={ctx} label="العنوان" path={['stories', 'title']} value={c.stories.title} />
           <LocalizedField ctx={ctx} label="الوصف" path={['stories', 'subtitle']} value={c.stories.subtitle} multiline />
         </Section>
 
-        <Section title="إزاي بتعمل قصتك؟ + ضمان المسودة">
+        <Section {...sectionProps('features')} title="إزاي بتعمل قصتك؟ + ضمان المسودة" hint="قسم الخطوات الثلاثة وبطاقة ضمان مراجعة المسودة، بعد مكتبة القصص.">
           <LocalizedField ctx={ctx} label="السطر الصغير" path={['features', 'eyebrow']} value={c.features.eyebrow} />
           <TitleField ctx={ctx} label="العنوان" path={['features', 'title']} value={c.features.title} />
           <LocalizedField ctx={ctx} label="الوصف" path={['features', 'subtitle']} value={c.features.subtitle} multiline />
@@ -471,7 +488,7 @@ export function NewAdminHomepage() {
           ))}
         </Section>
 
-        <Section title="لحظة القراءة الدافئة">
+        <Section {...sectionProps('warm')} title="لحظة القراءة الدافئة" hint="القسم اللي فيه صورة الأهل بيقرأوا مع طفلهم، قبل آراء الأهالي.">
           <ImageField ctx={ctx} label="صورة القسم" path={['warm', 'image']} value={c.warm.image} />
           <LocalizedField ctx={ctx} label="وصف الصورة (لإمكانية الوصول)" path={['warm', 'imageAlt']} value={c.warm.imageAlt} />
           <LocalizedField ctx={ctx} label="السطر الصغير" path={['warm', 'eyebrow']} value={c.warm.eyebrow} />
@@ -485,7 +502,7 @@ export function NewAdminHomepage() {
           ))}
         </Section>
 
-        <Section title="آراء الأهالي + الدعوة الختامية">
+        <Section {...sectionProps('reviews')} title="آراء الأهالي + الدعوة الختامية" hint="بطاقات آراء الأهالي والدعوة اللي تحتها، قرب آخر الصفحة.">
           <LocalizedField ctx={ctx} label="السطر الصغير" path={['reviewsHeading', 'eyebrow']} value={c.reviewsHeading.eyebrow} />
           <TitleField ctx={ctx} label="العنوان" path={['reviewsHeading', 'title']} value={c.reviewsHeading.title} />
           <LocalizedField ctx={ctx} label="الوصف" path={['reviewsHeading', 'subtitle']} value={c.reviewsHeading.subtitle} multiline />
@@ -512,7 +529,7 @@ export function NewAdminHomepage() {
           <LocalizedField ctx={ctx} label="الدعوة الختامية — الوصف" path={['reviewsClosing', 'body']} value={c.reviewsClosing.body} multiline />
         </Section>
 
-        <Section title="الخصوصية والأسئلة الشائعة">
+        <Section {...sectionProps('faq')} title="الخصوصية والأسئلة الشائعة" hint="آخر قسم في الرئيسية: وعد الخصوصية والأسئلة اللي بتتفتح وتتقفل.">
           <LocalizedField ctx={ctx} label="شارة الخصوصية" path={['faq', 'privacyEyebrow']} value={c.faq.privacyEyebrow} />
           <TitleField ctx={ctx} label="عنوان الخصوصية" path={['faq', 'privacyTitle']} value={c.faq.privacyTitle} />
           <LocalizedField ctx={ctx} label="وصف الخصوصية" path={['faq', 'privacyBody']} value={c.faq.privacyBody} multiline />
@@ -537,6 +554,41 @@ export function NewAdminHomepage() {
             </div>
           ))}
         </Section>
+
+        </div>
+        <aside aria-label="معاينة حية للصفحة الرئيسية" className="lg:sticky lg:top-24 min-w-0">
+          <div className="glass-card rounded-3xl border-white/12 p-3 sm:p-4 space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="font-bold font-editorial text-white me-auto">المعاينة الحية</p>
+              <span className="text-xs text-slate-300">دوس على أي جزء فيها عشان تعدّله</span>
+              <div className="flex rounded-full border border-white/15 overflow-hidden" role="group" aria-label="حجم المعاينة">
+                <button type="button" aria-pressed={device === 'desktop'} onClick={() => setDevice('desktop')}
+                  className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 text-sm font-semibold ${device === 'desktop' ? 'bg-primary/20 text-cyan-100' : 'text-slate-300 hover:bg-white/5'}`}>
+                  <Monitor className="w-4 h-4" aria-hidden="true" /> كمبيوتر
+                </button>
+                <button type="button" aria-pressed={device === 'mobile'} onClick={() => setDevice('mobile')}
+                  className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 text-sm font-semibold ${device === 'mobile' ? 'bg-primary/20 text-cyan-100' : 'text-slate-300 hover:bg-white/5'}`}>
+                  <Smartphone className="w-4 h-4" aria-hidden="true" /> موبايل
+                </button>
+              </div>
+            </div>
+            <div className="rounded-2xl overflow-hidden border border-amber-300/25 bg-[#080c1c]">
+              <iframe
+                ref={previewRef}
+                title="معاينة الصفحة الرئيسية"
+                src="/?preview=draft"
+                className="block h-[70vh] lg:h-[calc(100vh-220px)] min-h-[520px] mx-auto transition-[width] duration-300"
+                style={{ width: device === 'mobile' ? 'min(390px, 100%)' : '100%' }}
+                onLoad={() => {
+                  postToPreview({ type: 'bv-preview-content', content });
+                  postToPreview({ type: 'bv-preview-highlight', section: activeRef.current });
+                }}
+              />
+            </div>
+            <p className="text-xs text-slate-400">الجزء اللي بتعدّله بيتنور بإطار دهبي هنا. التعديل بيبان فورًا، بس مش بيتنشر غير لما تدوس «نشر».</p>
+          </div>
+        </aside>
+        </div>
 
         <div className="flex flex-wrap gap-3 sticky bottom-4 glass-card rounded-full border-white/15 p-2.5 justify-center">
           <button type="button" className={btnCls} disabled={!!busy} onClick={saveDraft}><Save className="w-4 h-4" /> حفظ مسودة</button>

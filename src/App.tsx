@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { CartProvider } from "@/contexts/CartContext";
@@ -38,7 +38,6 @@ const AdminShowcase = lazy(() => import("./pages/admin/AdminShowcase"));
 const AdminGrowth = lazy(() => import("./pages/admin/AdminGrowth"));
 const AdminIntegrations = lazy(() => import("./pages/admin/AdminIntegrations"));
 const AdminConfig = lazy(() => import("./pages/admin/AdminConfig"));
-const NewAdminDashboard = lazy(() => import("./pages/admin/new/NewAdmin").then((m) => ({ default: m.NewAdminDashboard })));
 const NewAdminHomepage = lazy(() => import("./pages/admin/new/NewAdmin").then((m) => ({ default: m.NewAdminHomepage })));
 const NewAdminMedia = lazy(() => import("./pages/admin/new/NewAdmin").then((m) => ({ default: m.NewAdminMedia })));
 
@@ -102,10 +101,10 @@ const App = () => (
                     <Route path="/auth" element={<Auth />} />
                     <Route path="/profile" element={<Profile />} />
                     <Route element={<RequireAdmin />}>
-                      <Route path="/admin" element={<NewAdminDashboard />} />
+                      <Route path="/admin" element={<AdminOverview />} />
                       <Route path="/admin/homepage" element={<NewAdminHomepage />} />
                       <Route path="/admin/media" element={<NewAdminMedia />} />
-                      <Route path="/admin/legacy" element={<AdminOverview />} />
+                      <Route path="/admin/legacy" element={<Navigate to="/admin" replace />} />
                       <Route path="/admin/orders" element={<AdminOrders />} />
                       <Route path="/admin/catalog" element={<AdminCatalog />} />
                       <Route path="/admin/merch" element={<AdminMerch />} />
